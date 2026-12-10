@@ -1,0 +1,4 @@
+CREATE TABLE analisis_preliminar (id UUID PRIMARY KEY, version_informe_id UUID NOT NULL, solicitado_por UUID NOT NULL, estado VARCHAR(30) NOT NULL CHECK(estado IN ('PENDIENTE','EN_PROCESO','COMPLETADO','FALLIDO')), proveedor VARCHAR(80) NOT NULL, modelo VARCHAR(100) NOT NULL, guia_version VARCHAR(80) NOT NULL, prompt_version VARCHAR(80) NOT NULL, error TEXT, creado_en TIMESTAMPTZ NOT NULL DEFAULT now(), finalizado_en TIMESTAMPTZ);
+CREATE TABLE hallazgo_ia (id UUID PRIMARY KEY, analisis_id UUID NOT NULL REFERENCES analisis_preliminar(id), criterio VARCHAR(150) NOT NULL, sugerencia TEXT NOT NULL, referencia TEXT);
+CREATE TABLE outbox_event (id UUID PRIMARY KEY, aggregate_id UUID NOT NULL, event_type VARCHAR(150) NOT NULL, payload JSONB NOT NULL, creado_en TIMESTAMPTZ NOT NULL DEFAULT now(), publicado_en TIMESTAMPTZ);
+CREATE INDEX idx_outbox_pendiente ON outbox_event(creado_en) WHERE publicado_en IS NULL;

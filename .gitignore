@@ -1,0 +1,9 @@
+**/target/
+.env
+.env.*
+!.env.example
+.local/
+**/.local/
+.idea/
+.vscode/
+*.log
