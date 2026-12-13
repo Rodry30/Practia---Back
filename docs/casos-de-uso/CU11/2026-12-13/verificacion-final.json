@@ -1,0 +1,12 @@
+{
+  "unitarias": 5,
+  "http": 12,
+  "compilacionJava21Docker": true,
+  "compilacionAngularProduccion": true,
+  "catalogoCorregido": true,
+  "fixturesRetiradas": 1,
+  "cuentasTecnicasRetiradas": 1,
+  "archivosRespaldadosYRetirados": 7,
+  "notificacionesPublicadas": 0,
+  "regresionCompletaEjecutada": false
+}

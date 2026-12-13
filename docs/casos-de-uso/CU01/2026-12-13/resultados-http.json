@@ -1,0 +1,113 @@
+{
+  "fecha": "2026-12-13T10:21:54.545441-05:00",
+  "total": 15,
+  "correctos": 15,
+  "pruebas": [
+    {
+      "id": "CU01-HTTP-01",
+      "prueba": "Consulta de estudiante",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-02",
+      "prueba": "Se identifica el borrador y su fuente",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-03",
+      "prueba": "La consulta no expone rutas privadas",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-04",
+      "prueba": "No se ofrecen formatos no publicados",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-05",
+      "prueba": "Requisitos ordenados",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-06",
+      "prueba": "Respuesta privada sin caché",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-07",
+      "prueba": "La Escuela se obtiene del token, no del parámetro",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-08",
+      "prueba": "Sin token",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-ROL-docente",
+      "prueba": "Rol no autorizado: docente",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-ROL-secretaria",
+      "prueba": "Rol no autorizado: secretaria",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-ROL-comision",
+      "prueba": "Rol no autorizado: comision",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-09",
+      "prueba": "Formato no publicado",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-10",
+      "prueba": "Requisito ajeno o inexistente",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-11",
+      "prueba": "Identificador inválido",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-HTTP-12",
+      "prueba": "Firma alterada",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "nota": "Lecturas y acceso con cuentas demo. Sin contraseñas ni tokens en la evidencia. No se publicaron archivos oficiales ficticios."
+}

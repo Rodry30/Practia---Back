@@ -1,0 +1,81 @@
+{
+  "fecha": "2026-12-13T18:24:59.049415-05:00",
+  "total": 10,
+  "correctos": 10,
+  "pruebas": [
+    {
+      "prueba": "Consulta identifica la version recibida sin revision previa",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Registro sin sesion denegado",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Un estudiante no puede registrar la revision del docente",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "No permite registrar observaciones sin adjuntar PDF",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Registra observaciones y PDF firmado declarado sobre la version correcta",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Reintento identico recupera la misma revision",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otra clave no reemplaza la revision",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Docente y Comision descargan el PDF de observaciones intacto",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "El original del estudiante permanece intacto y descargable",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro docente no consulta el PDF ni registra revisiones del informe ajeno",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "persistencia": {
+    "estado": "OBSERVADO_DOCENTE",
+    "versiones": 1,
+    "revisiones": 1,
+    "historial": 3,
+    "outbox": 3,
+    "publicados": 0
+  },
+  "originalIntacto": true,
+  "pdfObservacionesIntacto": true,
+  "expedienteId": "7b701c3a-bd2e-4c10-9dfe-e0b78ebab0ca",
+  "informeId": "c86dbf11-57c9-48b0-bdc9-9157c42f355f",
+  "revisionId": "559b4292-749b-4d01-a8d5-d5f6a7d2f8ab",
+  "nota": "Una sola solicitud tecnica; el PDF de prueba no es una firma certificada. Se verifica carga y declaracion de firma, no autenticidad ni validez criptografica. Outbox sin publicar. Sin regresion completa."
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "suite": "pe.edu.untels.practia.expedientes.ConsultarRequisitosTest",
+    "total": 10,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "requisitoAjenoNoPermiteDescargaAunqueElArchivoExista",
+      "nombresDeDescargaNoContienenSeparadoresNiSaltosDeLinea",
+      "consultaUsaLaEscuelaDelContextoYOrdenaSinExponerRutas",
+      "rutasExternasAbsolutasYDirectoriosNoSeExponen",
+      "descargaFormatoValidadoConBytesYNombreEsperados",
+      "controladorRechazaRolNoEstudianteYEscuelaAusente",
+      "catalogoVacioSeDevuelveSinInventarRequisitos",
+      "escuelaSinCatalogoNoRecibeElCatalogoDeOtraEscuela",
+      "archivoFaltanteNoSePublicaNiSeDescarga",
+      "borradorNuncaPublicaUnArchivoAunqueExista"
+    ]
+  },
+  {
+    "suite": "pe.edu.untels.practia.expedientes.DerivarExpedienteTest",
+    "total": 16,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "comisionNoAccedeAntesDeDerivar",
+      "conformidadCompletaPermiteDerivarConEscuelaYActor",
+      "observacionLimitadaYNormalizada",
+      "rechazoNoSeDeriva",
+      "mismaClaveConOtraObservacionNoSobrescribe",
+      "faltaDeRevisionNoSeDeriva",
+      "otroActorNoReutilizaLaClave",
+      "versionObsoletaDaConflicto",
+      "otraEscuelaNoConsultaDatosNiDeriva",
+      "noAceptaRevisionDeOtroExpedienteNiDocumentosAjenos",
+      "presentadoNoPuedeSaltarseRevision",
+      "comisionNoAccedeAArchivosFueraDelExpediente",
+      "nuevaClaveNoRepiteDerivacion",
+      "contextoComisionRequiereRolYEscuela",
+      "estadoConformeNoSustituyeLasSeisDecisiones",
+      "replayIdenticoDevuelveRegistroSinEscribir"
+    ]
+  },
+  {
+    "suite": "pe.edu.untels.practia.expedientes.PresentarSolicitudTest",
+    "total": 14,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "mismaClaveConOtrosDatosDaConflicto",
+      "limitaArchivoADiezMB",
+      "persisteReciboConTitularYEstadoCorrectos",
+      "duplicadosONoConfiguradosNoCompletanExpediente",
+      "reintentoIdenticoDevuelveReciboSinNuevosArchivos",
+      "declaracionYAsuntoObligatorios",
+      "falloDePersistenciaRevierteLosArchivos",
+      "jwtDebeSerEstudianteYContenerEscuela",
+      "volumenNoAbreArchivosExternosNiDirectorios",
+      "politicaModificadaNoCreaArchivos",
+      "seisAdjuntosUnaVezCadaUno",
+      "huellaIgnoraOrdenPeroDistingueContenido",
+      "rechazaVacioExtensionFalsaYCabeceraInvalida",
+      "saneaNombreSinCambiarBytes"
+    ]
+  },
+  {
+    "suite": "pe.edu.untels.practia.expedientes.RevisarRequisitosTest",
+    "total": 14,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "todosLosDocumentosDebenTenerDecision",
+      "escuelaAjenaNoConsultaRevisionNiDocumentos",
+      "huellaIgnoraOrdenYDetectaCambiosDeActorOVersion",
+      "guardaResultadoConActorEscuelaYVersion",
+      "bandejaPaginaYEscuelaSonControladas",
+      "limitaMotivosAMilQuinientosCaracteres",
+      "todosConformesHabilitanRequisitosConformes",
+      "documentoNoConformeRechazaConMotivoNormalizado",
+      "noAdmiteDocumentosDuplicadosONoPertenecientes",
+      "versionObsoletaNoGuarda",
+      "contextoSoloAdmiteSecretariaConEscuela",
+      "noConformeExigeMotivo",
+      "noSobrescribeUnaRevisionAnterior",
+      "reintentoMismoIdYContenidoNoVuelveAGuardar"
+    ]
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "migracionV5": true,
+  "expedientes": [
+    {
+      "expedienteId": "039cdb25-7260-4c58-8980-e6f660d8a150",
+      "estado": "PRESENTADO",
+      "version": 0,
+      "derivaciones": 0,
+      "historial": 1,
+      "outbox": 1,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "a5ce71f4-0428-466c-9671-6fd3ee834b03",
+      "estado": "RECHAZADO",
+      "version": 1,
+      "derivaciones": 0,
+      "historial": 2,
+      "outbox": 2,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "98443db7-bec7-47cc-9c0d-ad9105202d1d",
+      "estado": "DERIVADO_COMISION",
+      "version": 2,
+      "derivaciones": 1,
+      "historial": 3,
+      "outbox": 3,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "e40d361f-5fdf-40a7-9800-16910827bc58",
+      "estado": "DERIVADO_COMISION",
+      "version": 2,
+      "derivaciones": 1,
+      "historial": 3,
+      "outbox": 3,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "ec1a189b-1205-494b-96bc-d86169035293",
+      "estado": "DERIVADO_COMISION",
+      "version": 2,
+      "derivaciones": 1,
+      "historial": 3,
+      "outbox": 3,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "derivacionesComprobadas": 3,
+  "limpiezaConRespaldo": true,
+  "nota": "Un solo registro, incremento de versión, historial y evento por derivación; no se publicaron notificaciones. Solo se retiraron cinco expedientes técnicos CU07, con originales respaldados."
+}

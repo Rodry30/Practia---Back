@@ -1,0 +1,37 @@
+{
+  "migracionV4": true,
+  "expedientes": [
+    {
+      "expedienteId": "33e5c699-5241-47bc-9b62-144a02b7ef4a",
+      "estado": "REQUISITOS_CONFORMES",
+      "version": 1,
+      "revisiones": 1,
+      "items": 6,
+      "historial": 2,
+      "outbox": 2,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "1d176cd5-0784-4848-ba11-954abb2b2d9c",
+      "estado": "RECHAZADO",
+      "version": 1,
+      "revisiones": 1,
+      "items": 6,
+      "historial": 2,
+      "outbox": 2,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "ebb3df6b-e6b2-4b60-b8c5-4bc163120e90",
+      "estado": "RECHAZADO",
+      "version": 1,
+      "revisiones": 1,
+      "items": 6,
+      "historial": 2,
+      "outbox": 2,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "limpiezaConRespaldo": true,
+  "nota": "Un historial y un outbox de presentación más uno de revisión por expediente; ningún evento publicado. Se retiraron solo las tres solicitudes técnicas CU06."
+}

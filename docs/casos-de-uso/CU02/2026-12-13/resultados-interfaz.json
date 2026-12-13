@@ -1,0 +1,27 @@
+{
+  "correctas": 5,
+  "comprobaciones": [
+    {
+      "prueba": "Acceso del estudiante desde Inicio al formulario, seis requisitos y límites visibles",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Envío vacío muestra mensaje de completar asunto, seis adjuntos y declaración",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Confirmar declaración sin archivos conserva bloqueo de envío",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Enlace a cargo conserva destino durante autenticación y vuelve a él al ingresar",
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Cargo recuperado muestra número, PRESENTADO, fecha y los seis archivos con descarga disponible",
+      "resultado": "CORRECTO"
+    }
+  ],
+  "pendiente": "El recorrido de selección de seis archivos y recepción desde el navegador no pudo completarse: el selector automatizado se interrumpió sin seleccionar archivos. El POST multipart, recepción, recuperación y descarga se verificaron por HTTP; no se atribuye a la interfaz una prueba completa no realizada.",
+  "observacion": "El cargo técnico se creó por HTTP y se recuperó desde su URL en el navegador. Se inspeccionó visualmente. No se completó la selección de adjuntos en el navegador. Se retiraron las tres solicitudes técnicas de la iteración con respaldo; no se modificaron expedientes previos."
+}

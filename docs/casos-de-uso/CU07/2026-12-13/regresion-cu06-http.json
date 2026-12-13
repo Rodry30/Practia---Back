@@ -1,0 +1,261 @@
+{
+  "fecha": "2026-12-13T11:56:23.851328-05:00",
+  "total": 36,
+  "correctos": 36,
+  "pruebas": [
+    {
+      "id": "CU06-HTTP-01",
+      "prueba": "Bandeja sin sesión",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-02",
+      "prueba": "Bandeja restringida: estudiante",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-03",
+      "prueba": "Bandeja restringida: docente",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-04",
+      "prueba": "Bandeja restringida: comision",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-05",
+      "prueba": "Bandeja de presentados con solicitudes propias de Escuela",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-06",
+      "prueba": "Paginación inválida",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-07",
+      "prueba": "Tamaño de página limitado",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-08",
+      "prueba": "Estado inválido",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-09",
+      "prueba": "UUID inválido",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-10",
+      "prueba": "Expediente inexistente",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-11",
+      "prueba": "Detalle recupera seis originales y versión",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-12",
+      "prueba": "Detalle sin rutas privadas",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-13",
+      "prueba": "Descarga de Secretaría conserva original",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-14",
+      "prueba": "Documento de otro expediente no se descarga",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-15",
+      "prueba": "Revisión prohibida a estudiante",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-16",
+      "prueba": "Falta revisar un documento",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-17",
+      "prueba": "Documento duplicado",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-18",
+      "prueba": "Documento ajeno",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-19",
+      "prueba": "No conformidad sin motivo",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-20",
+      "prueba": "Motivo demasiado extenso",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-21",
+      "prueba": "Decisión ausente",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-22",
+      "prueba": "Versión obsoleta",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-23",
+      "prueba": "Dos revisiones diferentes concurrentes: una se confirma",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-24",
+      "prueba": "Reintento idéntico conserva revisión y versión",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-25",
+      "prueba": "Nueva revisión no sobrescribe la anterior",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-26",
+      "prueba": "ID de revisión reutilizado en otro expediente",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-27",
+      "prueba": "Rollback SQL conserva PRESENTADO sin revisión",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-28",
+      "prueba": "Dos reintentos idénticos: un rechazo, sin duplicados",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-29",
+      "prueba": "Motivo de rechazo conservado",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-30",
+      "prueba": "Cargo de estudiante refleja el estado actualizado",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-31",
+      "prueba": "Filtro de conformes",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-32",
+      "prueba": "Filtro de rechazados",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-33",
+      "prueba": "Secretaría de otra Escuela no lista estos expedientes",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-34",
+      "prueba": "Otra Escuela no obtiene detalle",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-35",
+      "prueba": "Otra Escuela no descarga originales",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU06-HTTP-36",
+      "prueba": "Otra Escuela no registra revisión",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "cargoVisual": "082dde0f-5620-47d5-8563-ab7acb8e851d",
+  "nota": "Se crean únicamente solicitudes técnicas CU06. La cuenta temporal se retira. Expedientes técnicos pendientes de comprobación visual y limpieza con respaldo; no se envían notificaciones."
+}

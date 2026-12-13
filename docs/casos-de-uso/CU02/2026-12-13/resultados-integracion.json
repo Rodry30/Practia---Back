@@ -1,0 +1,77 @@
+{
+  "total": 8,
+  "correctos": 8,
+  "pruebas": [
+    {
+      "prueba": "V3 aplicada",
+      "resultado": "CORRECTO",
+      "detalle": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "prueba": "Una recepción atómica 04a3fa6b-ef64-449d-9d2f-00e1881f6828",
+      "resultado": "CORRECTO",
+      "detalle": {
+        "expedientes": 1,
+        "documentos": 6,
+        "historial": 1,
+        "outbox": 1
+      }
+    },
+    {
+      "prueba": "Una recepción atómica 99488081-f126-4402-a546-a5ccd93db71a",
+      "resultado": "CORRECTO",
+      "detalle": {
+        "expedientes": 1,
+        "documentos": 6,
+        "historial": 1,
+        "outbox": 1
+      }
+    },
+    {
+      "prueba": "Otro titular no obtiene recibo/archivo: cu02-fixture-misma@practia.local",
+      "resultado": "CORRECTO",
+      "detalle": {
+        "status": 404,
+        "escuela": "00000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "prueba": "Otro titular no obtiene recibo/archivo: cu02-fixture-misma@practia.local",
+      "resultado": "CORRECTO",
+      "detalle": {
+        "status": 404,
+        "escuela": "00000000-0000-0000-0000-000000000001"
+      }
+    },
+    {
+      "prueba": "Otro titular no obtiene recibo/archivo: cu02-fixture-otra@practia.local",
+      "resultado": "CORRECTO",
+      "detalle": {
+        "status": 404,
+        "escuela": "eea7edc5-3e08-4b1f-8b49-1b096a16101a"
+      }
+    },
+    {
+      "prueba": "Otro titular no obtiene recibo/archivo: cu02-fixture-otra@practia.local",
+      "resultado": "CORRECTO",
+      "detalle": {
+        "status": 404,
+        "escuela": "eea7edc5-3e08-4b1f-8b49-1b096a16101a"
+      }
+    },
+    {
+      "prueba": "Pruebas retiradas con respaldo sin reiniciar secuencias",
+      "resultado": "CORRECTO",
+      "detalle": {
+        "restantes": "0",
+        "cuentasTemporalesRetiradas": 2,
+        "respaldoLocal": true
+      }
+    }
+  ],
+  "nota": "Outbox persistido sin publicación. No se enviaron notificaciones. Pruebas con dos cuentas técnicas temporales; ninguna cuenta existente fue modificada."
+}

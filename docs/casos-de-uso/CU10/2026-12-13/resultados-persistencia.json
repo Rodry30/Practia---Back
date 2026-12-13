@@ -1,0 +1,44 @@
+{
+  "migracionV5": true,
+  "expedientes": [
+    {
+      "expedienteId": "5b9cc968-273f-42ea-9362-8c2469f8548d",
+      "estado": "PRESENTADO",
+      "version": 0,
+      "derivaciones": 0,
+      "historial": 1,
+      "outbox": 1,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "48acb186-5980-403f-9679-366cd93c6e2d",
+      "estado": "DERIVADO_COMISION",
+      "version": 2,
+      "derivaciones": 1,
+      "historial": 3,
+      "outbox": 3,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "59e9cc29-73d5-489d-bb2b-5a0cbdfd1de9",
+      "estado": "DERIVADO_COMISION",
+      "version": 2,
+      "derivaciones": 1,
+      "historial": 3,
+      "outbox": 3,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "cfc859dc-60c2-4f33-996a-24199ec6ff87",
+      "estado": "DERIVADO_COMISION",
+      "version": 2,
+      "derivaciones": 1,
+      "historial": 3,
+      "outbox": 3,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "derivacionesComprobadas": 3,
+  "limpiezaConRespaldo": true,
+  "nota": "Un solo registro, incremento de versión, historial y evento por derivación; no se publicaron notificaciones. Solo se retiraron cuatro expedientes técnicos CU10, con originales respaldados."
+}

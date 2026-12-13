@@ -1,0 +1,89 @@
+9.6 CU02 Presentar solicitud de constancia
+
+CU02 implementa la recepción inicial del trámite en Expedientes y Constancias (BC-02), e incluye CU17 Adjuntar expediente completo. El estudiante presenta seis archivos y obtiene un cargo con número, identificador, fecha y estado PRESENTADO. El cargo acredita recepción en Practia; la verificación por Secretaría, la derivación, la revisión del informe y la emisión continúan en casos posteriores. No se crea un sexto contexto ni se cambia el C4 de contenedores.
+
+Tabla 16. Especificación de CU02 y su inclusión de CU17
+
+Campo | Especificación
+
+Actor, contexto y requisitos | Estudiante; BC-02; RF-03.1 y RF-04.2. Titular y Escuela se obtienen del JWT.
+
+Disparador y precondiciones | El estudiante selecciona Presentar solicitud. Requiere sesión válida, rol ESTUDIANTE, Escuela y política de presentación configurada.
+
+Entrada | Asunto de 1 a 160 caracteres, declaración confirmada, versión de la política y clave UUID del envío; seis PDFs asociados a códigos RQ-01 a RQ-06.
+
+Adjuntos obligatorios | Pago de caja; solicitud de prácticas; estructura de prácticas; guía de la Comisión de Prácticas de la Escuela; historial académico; constancia o constancia de servicios legalizada.
+
+Fuente y límites técnicos | Lista confirmada por el responsable del proyecto el 13/12/2026. Validación institucional pendiente. PDF: hasta 10 MB por archivo y 50 MB de documentos por envío.
+
+Poscondición de éxito | Expediente PRESENTADO, seis referencias documentales, un registro de historial y un evento outbox persistidos; originales conservados en almacenamiento privado.
+
+Poscondición de fallo | Sin recepción nueva ante datos inválidos. Un rollback conocido retira los archivos del intento; el cliente puede repetir la misma clave y contenido.
+
+Fuera de alcance | Revisión de contenido, comprobación del pago o legalización, gestión administrativa, revisión académica, firma digital, emisión y entrega de notificaciones.
+
+Flujo principal. 1) Angular consulta la política de la Escuela y el catálogo para mostrar las seis denominaciones. 2) El estudiante adjunta un PDF por requisito, completa el asunto y confirma la declaración. 3) El portal envía multipart/form-data con JSON en datos y seis partes archivos, incluyendo una clave de envío. 4) El Gateway enruta a BC-02; el servicio comprueba rol, contexto, tamaños, extensión, cabecera y cierre de PDF. 5) El caso de uso inicia una transacción PostgreSQL, bloquea la clave y comprueba que la política siga vigente y los requisitos estén completos. 6) Guarda originales con nombres UUID, registra sus metadatos y confirma expediente, documentos, historial y outbox. 7) Devuelve 201 y un cargo recuperable por su titular, con enlaces de descarga autenticados.
+
+Alternativas. Sin JWT se responde 401; otros roles o contexto inválido, 403. Datos, declaración o adjuntos incompletos producen 400; exceso de tamaño, 413; formato no admitido, 415. Una política ausente o modificada produce 409. Repetir clave, asunto, versión, nombres y contenido devuelve 200 y el mismo cargo; cambiar el contenido de una clave confirmada produce 409. Los recibos o archivos inexistentes o ajenos producen 404. Fallos de almacenamiento o acceso a datos se informan con 503, conservando la posibilidad de reintento.
+
+RN-CU02-01. Se exige un adjunto por cada uno de los seis códigos de la política vigente, sin duplicados. RN-CU02-02. La identidad y Escuela no se aceptan desde el formulario. RN-CU02-03. La clave es única por titular y Escuela; una huella SHA-256 del envío normalizado distingue los reintentos de las modificaciones. El bloqueo transaccional serializa las solicitudes concurrentes de una clave. RN-CU02-04. PRESENTADO no significa conforme: Secretaría debe verificar el contenido antes de continuar. RN-CU02-05. Solo el titular en su Escuela recupera este cargo y estos archivos; el acceso administrativo se implementará con CU06.
+
+Figura 12. CU02 incluye adjuntar expediente completo (CU17)
+
+Fuente: elaboración propia a partir del diagrama general y del incremento implementado. Se mantienen los identificadores CU02 y CU17.
+
+Figura 13. Secuencia de recepción e idempotencia de CU02
+
+Fuente: elaboración propia a partir de SolicitudesController, PresentarSolicitudUseCase y los adaptadores JDBC y de archivos. La transacción es local a PostgreSQL; la retirada de archivos en rollback es una compensación.
+
+Figura 14. Agregado, puertos y adaptadores del incremento CU02
+
+Fuente: elaboración propia a partir de las clases implementadas en BC-02. SolicitudConstancia se persiste en expediente. Los originales del envío inicial no constituyen versiones ni revisiones académicas de BC-03.
+
+Tabla 17. Trazabilidad de requisitos, diseño y pruebas de CU02
+
+Requisito / criterio | Diseño | Implementación | Evidencia
+
+RF-03.1 / CA-CU02-01 | Recepción completa y cargo PRESENTADO. | PresentarSolicitudUseCase, SolicitudConstancia y JdbcSolicitudRepository. | HTTP-16 a 18; persistencia: expediente, seis documentos, historial y outbox.
+
+RF-04.2 / CA-CU02-02 | CU17; seis PDFs, tamaño y correspondencia. | AdjuntoSolicitud, política y validarAdjuntos. | Unitarias de integridad; HTTP-06 a 15.
+
+RN-CU02-03 / CA-CU02-03 | Reintento seguro y concurrencia. | Huella, clave única y pg_advisory_xact_lock. | HTTP-19, 20 y 29: mismo cargo, conflicto y una sola recepción simultánea.
+
+RNF-SEG-03 / CA-CU02-04 | Acceso por rol, titular y Escuela. | SecurityConfig, contexto del JWT y propia(id, titular, Escuela). | HTTP de acceso; dos cuentas temporales: misma y otra Escuela, 404 en cargo y archivo.
+
+RNF-TRA-01 / CA-CU02-05 | Historia de recepción e integridad documental. | historial_expediente, SHA-256 y descarga autenticada. | HTTP-27 conserva bytes y hash; integración valida actor y recepción.
+
+RNF-MAN-01 / CA-CU02-06 | Repositorios y almacenamiento tras contratos. | SolicitudRepository y ArchivoSolicitudPort; compensación en rollback. | Prueba unitaria de fallo de persistencia y retirada de archivos.
+
+Decisión arquitectónica del incremento. Se conserva el volumen practia_files, cuyo subdirectorio expedientes está montado en BC-02. Los originales de CU02 se guardan allí en solicitudes/<expedienteUUID>/<documentoUUID>.pdf; la API entrega un DTO sin esa ruta. El cliente descarga a través de BC-02. La publicación del evento SolicitudConstanciaPresentada queda pendiente: escribir un outbox no significa que Secretaría haya recibido una notificación. Se preserva la autoridad de BC-03 sobre versiones, observaciones y conformidad del informe.
+
+10.4 Incremento implementado: CU02 y CU17
+
+La migración V3 incorpora política de presentación por Escuela, numeración secuencial, clave y huella del envío, metadatos de documentos e historial. Un índice único protege la clave por estudiante y Escuela. En demo, el inicializador configura los seis adjuntos confirmados por el equipo sin sobrescribir políticas existentes y sin marcar su validación institucional. La política de carga es distinta de la publicación de formatos oficiales de CU01, que conserva su estado BORRADOR.
+
+El frontend añade /solicitudes/nueva y /solicitudes/:id, menú e inicio para estudiantes. Incluye validación previa, selección por requisito, declaración, estado de envío, cargo y descarga. Durante una respuesta incierta conserva el contenido y la clave en memoria y bloquea cambios para reintentar el mismo envío. Una recarga pierde la sesión y los archivos seleccionados; no se implementó guardado de borradores ni recuperación de un envío incierto tras cerrar la página. El cargo confirmado puede recuperarse por su URL: el guard conserva un destino interno de CU02 y el login devuelve al estudiante a ese cargo después de autenticarse.
+
+Contrato REST. GET /api/expedientes/solicitudes/politica consulta la política propia. POST /api/expedientes/solicitudes recibe multipart con datos JSON y archivos; devuelve 201 nuevo o 200 repetido. GET /api/expedientes/solicitudes/{id} recupera el cargo; GET /api/expedientes/solicitudes/{id}/documentos/{documentoId} descarga el original. Todas exigen ESTUDIANTE y utilizan respuestas sin caché. El estado posterior no se expone como una implementación completa de CU03.
+
+11.4 Evaluación del incremento CU02
+
+Maven verify finalizó con 24 pruebas correctas: 14 nuevas de CU02 y las 10 de CU01. Angular superó tipos y build de producción. Se actualizaron únicamente Expedientes y el frontend Docker, conservando los volúmenes. Las 29 comprobaciones del script HTTP de CU02 fueron correctas, así como ocho comprobaciones de integración y las 15 de regresión HTTP de CU01. Los resultados se conservan sin tokens ni contraseñas.
+
+Tabla 18. Resultados de validación de CU02
+
+Grupo | Escenarios | Cantidad | Resultado
+
+Unitarias CU02 | Seis adjuntos, duplicados, PDF y tamaño, nombre seguro, huella, recepción, reintento, conflicto, rollback, política, declaración, rutas y contexto. | 14 | Correctas.
+
+HTTP CU02 | Acceso, validaciones, límites, recepción, replay, conflicto, cargo y descarga; dos envíos concurrentes con una clave. | 29 | Correctas.
+
+Integración | V3; dos recepciones atómicas; cuatro accesos ajenos; retirada con respaldo de datos técnicos. | 8 | Correctas.
+
+Regresión CU01 | Pruebas unitarias y comprobaciones HTTP de catálogo y formatos. | 10 + 15 | Correctas.
+
+Interfaz | Formulario y validaciones; retorno al cargo tras login; cargo con sus seis archivos. Inspección visual. | 5 | Correctas en el alcance observado.
+
+Interfaz pendiente | Seleccionar los seis PDFs y obtener el cargo exclusivamente desde el navegador. | 1 recorrido | No completado: interrupción del selector automatizado.
+
+Alcance y límites. Se verificó la recepción y descarga real mediante multipart HTTP con PDFs técnicos. Las tres solicitudes técnicas (dos HTTP y una de recuperación visual) y las dos cuentas temporales se retiraron después de comprobar sus datos y conservar respaldo; la secuencia no se reinició. La selección completa desde el navegador quedó pendiente y no se declara aprobada. Se comprueban extensión, cabecera y cierre del PDF; esto no certifica su estructura interna, autenticidad, pago o legalización ni sustituye una revisión antimalware. El rollback probado corresponde a un fallo controlado de persistencia; una caída abrupta entre archivos y commit requiere conciliación de huérfanos, todavía pendiente. La entrega de eventos y el hallazgo H-CU00-01 permanecen abiertos.

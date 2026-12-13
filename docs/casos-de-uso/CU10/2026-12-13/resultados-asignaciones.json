@@ -1,0 +1,36 @@
+{
+  "migracionEvaluacionV2": true,
+  "asignaciones": [
+    {
+      "expedienteId": "48acb186-5980-403f-9679-366cd93c6e2d",
+      "asignacionId": "a9d9a6bd-594a-41ff-8cc6-ad95a69dcef3",
+      "informeId": "e2f6a46c-add8-43d3-b678-b8af8144e69b",
+      "estado": "DOCENTE_ASIGNADO",
+      "historial": 1,
+      "outbox": 1,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "59e9cc29-73d5-489d-bb2b-5a0cbdfd1de9",
+      "asignacionId": "c3400b56-ce95-4860-8247-e42d3043ab4c",
+      "informeId": "1aff2936-4f95-49fa-a5c2-bc287be7fe42",
+      "estado": "DOCENTE_ASIGNADO",
+      "historial": 1,
+      "outbox": 1,
+      "resultado": "CORRECTO"
+    },
+    {
+      "expedienteId": "cfc859dc-60c2-4f33-996a-24199ec6ff87",
+      "asignacionId": "78be71b5-0507-4216-9404-8ad12b6cfca2",
+      "informeId": "dc7fc191-8a92-47ff-9cb7-b3e47bf2fe44",
+      "estado": "DOCENTE_ASIGNADO",
+      "historial": 1,
+      "outbox": 1,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "versionesInformeCreadas": 0,
+  "limpiezaConRespaldo": true,
+  "cuentasTecnicasRetiradas": 4,
+  "nota": "Una cabecera de informe, asignación, historial y outbox por expediente asignado. No se envió informe ni notificación; no se crearon versiones ni archivos en BC-03."
+}

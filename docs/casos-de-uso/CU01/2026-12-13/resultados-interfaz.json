@@ -1,0 +1,28 @@
+{
+  "caso": "CU01",
+  "fecha": "2026-12-13",
+  "medio": "Navegador local, usuario demo estudiante",
+  "comprobaciones": [
+    {
+      "id": "CU01-UI-01",
+      "prueba": "Abrir la consulta y ver las seis referencias y aviso BORRADOR",
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-UI-02",
+      "prueba": "Buscar guia sin tilde y obtener referencias relacionadas",
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-UI-03",
+      "prueba": "Mostrar estado sin coincidencias",
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU01-UI-04",
+      "prueba": "Limpiar búsqueda y recuperar las seis referencias",
+      "resultado": "CORRECTO"
+    }
+  ],
+  "nota": "No se descargaron ni publicaron formatos oficiales. Una pestaña con compilación anterior requirió recarga tras el despliegue."
+}

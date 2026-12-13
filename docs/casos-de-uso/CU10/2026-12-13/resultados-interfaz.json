@@ -1,0 +1,12 @@
+{
+ "correctas":6,
+ "comprobaciones":[
+  "El expediente derivado ofrece docentes activos y mantiene Asignar docente deshabilitado sin selección.",
+  "Una búsqueda sin coincidencias muestra el estado vacío.",
+  "Buscar Demo permite seleccionar el docente y habilita la confirmación.",
+  "Asignar desde el navegador registra el docente y muestra responsable y fecha.",
+  "La asignación confirmada reemplaza el formulario e impide reasignar desde esa pantalla.",
+  "Actualizar asignación recupera el mismo docente registrado."
+ ],
+ "nota":"Realizado con un expediente técnico de prueba, creado y derivado por HTTP. Se inspeccionó el diseño. No se asignó una solicitud real ni se envió informe o notificación."
+}

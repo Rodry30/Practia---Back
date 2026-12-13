@@ -1,0 +1,92 @@
+{
+  "fecha": "2026-12-13T15:11:21.378977-05:00",
+  "total": 12,
+  "correctos": 12,
+  "pruebas": [
+    {
+      "prueba": "No se envía sin docente asignado",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "La fuente es el primer entregable RQ-03, sin solicitar otro PDF",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "El docente no recibe archivos antes del envío formal",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Envío sin sesión denegado",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Un estudiante no puede enviar por la Comisión",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "No se permite enviar otro requisito en lugar del informe",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Envío genera primera versión pendiente de revisión",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Reintento idéntico no crea otro envío",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otra clave no reemplaza el primer envío",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Bandeja del docente incluye el informe enviado",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Descarga reproduce exactamente el PDF original",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro docente de la misma Escuela no descarga el informe",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "persistencia": {
+    "estado": "PENDIENTE_REVISION",
+    "versiones": 1,
+    "envios": 1,
+    "historial": 2,
+    "outbox": 2,
+    "publicados": 0
+  },
+  "catalogoCorregido": true,
+  "expedienteId": "42f42e3b-fd50-4949-aa3f-dd44b32321b3",
+  "informeId": "41c4f3a6-e218-4a66-83a8-8f5de0c57d02",
+  "envioId": "92288b5b-0f78-46fa-9ea0-32aa112c9209",
+  "nota": "Una única solicitud técnica recorre CU02→CU06→CU07→CU10→CU11. No se ejecutó batería completa de regresión. Archivo idéntico por SHA-256. Outbox pendiente de publicación."
+}

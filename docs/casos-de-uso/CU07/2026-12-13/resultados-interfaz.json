@@ -1,0 +1,12 @@
+{
+ "correctas":6,
+ "comprobaciones":[
+  "El expediente con requisitos conformes habilita el formulario de derivación a Secretaría.",
+  "Derivar desde navegador conserva la observación y cambia a Derivado a la Comisión.",
+  "El formulario desaparece después de confirmar y se muestra el registro de derivación.",
+  "Actualizar el expediente recupera la misma derivación y observación.",
+  "El login de Comisión conserva el destino y su bandeja muestra el expediente recién derivado.",
+  "La Comisión abre el detalle con fecha, destino, observación, revisión y seis originales descargables."
+ ],
+ "nota":"Se utilizó un expediente técnico creado por HTTP y se realizó su derivación desde la interfaz. Se inspeccionó el diseño existente. Descargas verificadas en bytes por HTTP. Sin decisiones ni comunicaciones sobre solicitudes reales."
+}

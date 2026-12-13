@@ -1,0 +1,223 @@
+{
+  "fecha": "2026-12-13T11:40:31.039946-05:00",
+  "total": 29,
+  "correctos": 29,
+  "pruebas": [
+    {
+      "id": "CU02-HTTP-01",
+      "prueba": "Política de seis adjuntos y fuente no institucional",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-02",
+      "prueba": "POST sin sesión",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-03",
+      "prueba": "POST prohibido a docente",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-04",
+      "prueba": "POST prohibido a secretaria",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-05",
+      "prueba": "POST prohibido a comision",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-06",
+      "prueba": "Falta un requisito",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-07",
+      "prueba": "Requisito duplicado",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-08",
+      "prueba": "Declaración no confirmada",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-09",
+      "prueba": "Archivo vacío",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-10",
+      "prueba": "Texto con extensión PDF",
+      "esperado": 415,
+      "obtenido": 415,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-11",
+      "prueba": "JSON inválido en multipart",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-12",
+      "prueba": "Sin parte archivos",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-13",
+      "prueba": "Archivo superior a 10 MB",
+      "esperado": 413,
+      "obtenido": 413,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-14",
+      "prueba": "Total superior a 50 MB",
+      "esperado": 413,
+      "obtenido": 413,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-15",
+      "prueba": "Versión de requisitos modificada",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-16",
+      "prueba": "Presentación con seis PDFs, estado y cargo",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-17",
+      "prueba": "Respuesta no expone rutas privadas",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-18",
+      "prueba": "Respuesta sin caché y Location del recibo",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-19",
+      "prueba": "Reintento idéntico devuelve mismo cargo",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-20",
+      "prueba": "Clave repetida con otro asunto",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-21",
+      "prueba": "Recibo propio recuperable",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-22",
+      "prueba": "Parámetro no cambia Escuela ni titular",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-23",
+      "prueba": "Recibo sin sesión",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-24",
+      "prueba": "Recibo vedado a otro rol",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-25",
+      "prueba": "Solicitud inexistente no revela información",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-26",
+      "prueba": "UUID inválido controlado",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-27",
+      "prueba": "Descarga conserva bytes y SHA-256",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-28",
+      "prueba": "Documento inexistente no se descarga",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU02-HTTP-29",
+      "prueba": "Dos envíos simultáneos crean solo una recepción",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "solicitudesTecnicas": [
+    {
+      "id": "2cadc7cc-3694-4626-9f4b-595a0f2ecba6",
+      "claveEnvio": "4c5b58ba-15a1-44cb-98d5-e70eac030c34",
+      "numero": "PRA-2026-000007"
+    },
+    {
+      "id": "6d4f7c08-4663-4483-a32c-320a2b45fad9",
+      "claveEnvio": "eea85a2d-821e-43b7-8ae8-5af83b806993",
+      "numero": "PRA-2026-000008"
+    }
+  ],
+  "nota": "PDFs de prueba sin validez institucional. No se registran tokens ni contraseñas. Las solicitudes técnicas se retiran tras verificar persistencia."
+}

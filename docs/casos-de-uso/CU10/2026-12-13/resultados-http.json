@@ -1,0 +1,247 @@
+{
+  "fecha": "2026-12-13T12:08:59.461413-05:00",
+  "total": 34,
+  "correctos": 34,
+  "pruebas": [
+    {
+      "id": "CU10-HTTP-01",
+      "prueba": "Directorio incluye solo docentes activos de la Escuela",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-02",
+      "prueba": "Directorio no expone contraseñas ni correos",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-03",
+      "prueba": "Directorio sin sesión",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-04",
+      "prueba": "Directorio vedado a estudiante",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-05",
+      "prueba": "Directorio vedado a secretaria",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-06",
+      "prueba": "Directorio vedado a docente",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-07",
+      "prueba": "Búsqueda de docente por nombre",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-08",
+      "prueba": "Directorio paginado",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-09",
+      "prueba": "Filtro inválido controlado",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-10",
+      "prueba": "UUID de docente inválido controlado",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-11",
+      "prueba": "Docente inactivo no es elegible",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-12",
+      "prueba": "Docente ajeno no es elegible",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-13",
+      "prueba": "Consulta de asignación sin sesión",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-14",
+      "prueba": "Asignación vedada a estudiante",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-15",
+      "prueba": "Asignación vedada a secretaria",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-16",
+      "prueba": "Asignación vedada a docente",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-17",
+      "prueba": "Expediente no derivado no es asignable",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-18",
+      "prueba": "Expediente derivado sin asignación devuelve null",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-19",
+      "prueba": "Falta docente",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-20",
+      "prueba": "Versión obsoleta",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-21",
+      "prueba": "No asigna docente inactivo",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-22",
+      "prueba": "No asigna docente de otra Escuela",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-23",
+      "prueba": "Dos asignaciones concurrentes: solo una se confirma",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-24",
+      "prueba": "Replay idéntico recupera la asignación",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-25",
+      "prueba": "No reemplaza con otra clave",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-26",
+      "prueba": "Misma clave con otro docente da conflicto",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-27",
+      "prueba": "ID reutilizado en otro expediente da conflicto",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-28",
+      "prueba": "Rollback SQL no deja informe parcial ni asignación",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-29",
+      "prueba": "Reintentos simultáneos conservan una sola asignación",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-30",
+      "prueba": "Reintento conserva el registro aunque el docente ya no esté activo",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-31",
+      "prueba": "Consulta conserva identidad y fecha sin exponer huella",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-32",
+      "prueba": "Otra Comisión no consulta la asignación",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-33",
+      "prueba": "Otra Comisión no asigna el expediente",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU10-HTTP-34",
+      "prueba": "Otra Comisión solo lista sus propios docentes",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "cargoVisual": "cfc859dc-60c2-4f33-996a-24199ec6ff87",
+  "nota": "Cuatro expedientes técnicos y cuatro cuentas técnicas para probar docentes activos/inactivos y Escuela. Se respaldan y retiran después de la prueba visual. Sin notificación ni envío de informe."
+}

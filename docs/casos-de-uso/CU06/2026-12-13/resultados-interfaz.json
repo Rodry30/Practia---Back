@@ -1,0 +1,13 @@
+{
+ "correctas":7,
+ "comprobaciones":[
+  "El login de Secretaría conserva el destino y abre la bandeja de su Escuela.",
+  "El expediente pendiente permite revisar sus seis documentos.",
+  "Finalizar sin decisiones muestra un error y conserva el formulario.",
+  "Un documento no conforme sin motivo impide finalizar.",
+  "Registrar seis decisiones y un motivo crea un rechazo y bloquea la edición posterior.",
+  "Actualizar el expediente conserva la revisión, fecha y motivo.",
+  "El filtro Requisitos conformes muestra el expediente conforme creado por la prueba HTTP."
+ ],
+ "nota":"Prueba con PDFs y expedientes técnicos. No se calificó ni se rechazó una solicitud real. Diseño inspeccionado visualmente."
+}

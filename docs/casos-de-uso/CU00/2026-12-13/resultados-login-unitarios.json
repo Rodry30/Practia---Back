@@ -1,0 +1,30 @@
+[
+  {
+    "suite": "pe.edu.untels.practia.identidad.LoginDocumentationTest",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "time": "2.848",
+    "cases": [
+      "rechazaCuentaInactivaSinEmitirToken",
+      "rechazaContrasenaIncorrectaSinEmitirToken",
+      "eliminaEspaciosDelCorreoAntesDeConsultar",
+      "autenticaLosCuatroRolesConAlcanceDeEscuela(String)[1]",
+      "autenticaLosCuatroRolesConAlcanceDeEscuela(String)[2]",
+      "autenticaLosCuatroRolesConAlcanceDeEscuela(String)[3]",
+      "autenticaLosCuatroRolesConAlcanceDeEscuela(String)[4]",
+      "rechazaTokenExpiradoAunqueLaFirmaSeaValida"
+    ]
+  },
+  {
+    "suite": "pe.edu.untels.practia.identidad.LoginUseCaseTest",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "time": "0.964",
+    "cases": [
+      "credencialesInvalidasNoEmitenToken",
+      "loginEmiteTokenVerificableSinExponerClavePrivada"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "suite": "pe.edu.untels.practia.evaluacion.FormalizarObservacionesTest",
+  "total": 5,
+  "errores": 0,
+  "fallos": 0,
+  "pruebas": [
+    "exigeConfirmacionYRevisionDelDocente",
+    "replayNoDuplicaYOtrosDatosNoReemplazan",
+    "formalizaRevisionConResponsableYFuenteIntacta",
+    "escuelaAjenaNoFormaliza",
+    "integridadDelPdfInvalidaImpideFormalizar"
+  ]
+}

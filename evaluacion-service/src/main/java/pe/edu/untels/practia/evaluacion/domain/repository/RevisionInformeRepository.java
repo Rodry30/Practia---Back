@@ -1,0 +1,7 @@
+package pe.edu.untels.practia.evaluacion.domain.repository;
+import java.util.*;
+import pe.edu.untels.practia.evaluacion.domain.model.RevisionInforme;
+public interface RevisionInformeRepository {
+ Optional<RevisionInforme> buscar(UUID version);
+ void guardar(RevisionInforme revision,UUID informe,UUID escuela);
+}

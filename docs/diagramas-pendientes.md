@@ -1,0 +1,320 @@
+# Diagramas pendientes para el informe
+
+Registro de incrementos implementados. Priorizar el software; crear las figuras y
+actualizar TA_2 posteriormente, cuando se solicite. Añadir una sección por incremento.
+Los diagramas deben reflejar el código probado y distinguir las operaciones pendientes.
+
+## CU06 — Secretaría revisa requisitos (13/12/2026)
+
+Referencia de implementación: docs/casos-de-uso/CU06/README.md y expedientes-service.
+Evidencias: 14 unitarias nuevas, 36 HTTP, tres expedientes con persistencia comprobada
+y siete comprobaciones de interfaz. Se retiraron las solicitudes técnicas con respaldo.
+
+### Caso de uso
+
+Mantener CU06 Revisar requisitos del expediente y el actor Secretaría de Escuela.
+Precondiciones: usuario autenticado, misma Escuela y expediente PRESENTADO recibido
+por CU02/CU17. Mostrar consulta de bandeja, originales y revisión por documento como
+pasos de CU06. No usar «include» entre CU02 y CU06: son objetivos de actores distintos.
+CU07 Derivar y CU08 Comunicar siguen siendo casos separados pendientes.
+
+### Secuencia
+
+Líneas: Secretaría, Bandeja/Revision Angular, Gateway, SecretariaExpedientesController,
+RevisarRequisitosUseCase, repositorios JDBC y PostgreSQL; volumen privado para descarga.
+Mostrar JWT, autorización SECRETARIA y Escuela del token, selección de expediente,
+descarga autorizada, seis decisiones y motivos. Al finalizar: POST con revisionId,
+versionEsperada e items; BEGIN, SELECT del expediente FOR UPDATE, validación de estado
+y pertenencia, búsqueda de revisión anterior, resultado calculado, guardado de revisión,
+items, estado, versión, historial y outbox; COMMIT y respuesta 201.
+Alternativas: mismo id/actor/contenido → 200 sin nuevas escrituras; revisión distinta
+o versión obsoleta → 409; documento ajeno/incompleto → 400; otra Escuela → 404;
+sin JWT → 401; rol incorrecto → 403; error SQL → rollback. No dibujar notificación
+entregada: el evento solo queda persistido, sin publicador ni consumidor implementados.
+
+### Clases y estados
+
+Añadir RevisionAdministrativa y su Item, relacionados con SolicitudConstancia/Expediente
+y Documento. Una revisión inicial final por expediente; un item por documento recibido.
+Mostrar id, secretariaId, resultado, fecha, huella y decisiones/motivos; método crear
+y estadoDestino. Incluir RevisionAdministrativaRepository, JdbcRevisionAdministrativaRepository,
+RevisarRequisitosUseCase, ContextoSecretaria y el controlador. Mantener los contratos
+SolicitudRepository y ArchivoSolicitudPort para recuperar originales sin exponer rutas.
+Transiciones: PRESENTADO → REQUISITOS_CONFORMES si todos conformes;
+PRESENTADO → RECHAZADO si al menos uno no conforme y con motivo.
+Ambas registran actor/fecha e incrementan versión. No dibujar reapertura, borrado,
+reasignación docente ni aprobación académica en CU06.
+
+### Vistas compartidas y trazabilidad
+
+Conservar los cinco contextos DDD, el C4 nivel 2, los contenedores y un solo storage:
+CU06 utiliza BC-02 y los originales de CU02, sin nuevos servicios. En la vista de
+componentes, añadir bandeja, revisión, repositorio y descarga detrás del Gateway.
+No cambiar BC-03: sus observaciones y versiones académicas son independientes.
+Trazar RF-03.2 (revisión administrativa), RF-04.2 (originales autorizados),
+RNF-SEG-03 (Escuela/rol) y RNF-TRA-01 (responsable, fecha e historial) a pruebas.
+Para el informe, crear ficha CU06 y tabla de trazabilidad; no afirmar CU07/CU08 completos.
+
+### Estilo que se debe conservar
+
+Usar las imágenes existentes de ARCHIVOS PRACTIA como referencia: fondo blanco,
+Arial en figuras, contornos finos, cajas claras; azul para estudiante/portal,
+verde azulado para Secretaría y BC-02, violeta para Comisión/BC-03,
+ámbar para apoyos y rosado para IA. Guardar PNG, SVG y fuente draw.io editable.
+No renumerar CU00–CU22. La numeración de figuras/tablas se asignará al editar el
+informe según su estado de ese momento; no asumir que el documento permanece igual.
+
+## CU07 — Derivar expediente a la Comisión (13/12/2026)
+
+Estado: implementado. Referencia: docs/casos-de-uso/CU07/README.md. Evidencias:
+16 unitarias nuevas, 38 comprobaciones HTTP CU07, 36 de regresión CU06 y seis de interfaz.
+No crear figuras ni modificar TA_2 automáticamente; incorporar esta sección cuando
+se retome el informe. Conservar el estilo y los identificadores del registro anterior.
+
+### Caso de uso y alcance
+
+Mantener CU07 Derivar expediente a la Comisión, actor principal Secretaría y actor
+destinatario Comisión de Prácticas. Precondición: CU06 finalizado con todos los requisitos
+conformes y misma Escuela. Expresar la consulta de los derivados por Comisión como
+recepción complementaria de este incremento. No declarar CU10 (asignación de docente),
+CU11 (derivación del informe) ni una notificación entregada como implementados.
+CU06 y CU07 son pasos consecutivos; no forzar una relación «include» entre ambos.
+
+### Secuencia
+
+Mostrar Secretaría → Portal Angular → Gateway → SecretariaExpedientesController →
+DerivarExpedienteUseCase → repositorios JDBC → PostgreSQL. POST con derivacionId,
+versionEsperada y observacion. Autorización SECRETARIA y Escuela del JWT; BEGIN y
+SELECT expediente FOR UPDATE; cargar originales/revisión conforme completa; buscar
+derivación anterior. En éxito: insertar derivación ligada a esa revisión y Escuela,
+REQUISITOS_CONFORMES → DERIVADO_COMISION, versión +1, historial y outbox; COMMIT y 201.
+Alternativas: reintento idéntico → 200 sin escribir; otro contenido/id/actor, versión
+obsoleta o estado inválido → 409; ajeno/inexistente → 404; rol → 403; sesión → 401;
+error SQL → rollback íntegro. No dibujar envío por RabbitMQ como ya entregado.
+
+Como segunda secuencia breve, Comisión → portal → ComisionExpedientesController →
+ConsultarExpedientesComisionUseCase → repositorios de BC-02. La consulta exige
+derivación confirmada y misma Escuela; la descarga abre el original por ArchivoSolicitudPort.
+No se copian archivos ni se comparte la base de datos con BC-03.
+
+### Clases y estados
+
+Añadir DerivacionComision: id, expedienteId, revisionAdministrativaId, escuelaId,
+secretariaId, observacion, creadoEn y huella. Un Expediente tiene 0..1 derivaciones
+iniciales y cada derivación referencia exactamente su revisión administrativa conforme.
+Incluir DerivacionComisionRepository/JdbcDerivacionComisionRepository,
+DerivarExpedienteUseCase, ConsultarExpedientesComisionUseCase, ContextoComision,
+ComisionExpedientesController y el DTO sin rutas privadas ni huella.
+Conservar SolicitudConstancia/Expediente, revisión administrativa, historial y outbox.
+Mostrar la transición REQUISITOS_CONFORMES → DERIVADO_COMISION y las prohibiciones
+desde PRESENTADO y RECHAZADO. No dibujar asignación docente ni revisión académica.
+
+### Vistas compartidas, trazabilidad y estilo
+
+Cinco contextos y C4 nivel 2 sin nuevos contenedores: todo el incremento reside en
+BC-02 y el portal existente. En componentes, añadir formulario de derivación, consulta
+de Comisión, puertos y adaptador JDBC; los originales continúan en el mismo storage.
+BC-03 mantiene la evaluación académica para los siguientes incrementos.
+Trazar RF-03.3 (derivar conforme a la Comisión), RF-04.2 (originales autorizados),
+RNF-SEG-03 (rol/Escuela) y RNF-TRA-01 (responsable, fecha, revisión y estado) a las pruebas.
+Usar verde azulado para BC-02/Secretaría y violeta para el actor Comisión. Guardar
+fuentes draw.io y exportaciones PNG/SVG cuando se produzcan las imágenes. Ajustar
+numeración de figuras/tablas al documento vigente entonces; conservar CU00–CU22.
+
+## CU10 — Asignar docente calificador (13/12/2026)
+
+Implementado en BC-03 Evaluación, apoyado por BC-02 Expedientes y BC-01 Identidad.
+Referencia: docs/casos-de-uso/CU10/README.md. Evidencia: 17 unitarias nuevas,
+81 unitarias totales correctas, 34 comprobaciones HTTP y seis de interfaz.
+Mantener esta sección como instrucciones; no editar TA_2 ni generar imágenes aún.
+
+### Caso de uso
+
+Mantener CU10 Asignar docente calificador, actor Comisión de Prácticas. Precondiciones:
+expediente derivado por CU07 a su Escuela y docente activo de esa misma Escuela.
+Describir búsqueda paginada y selección como pasos de CU10. Poscondición: asignación
+inicial única, con responsable y fecha. CU11 (envío del informe), revisión docente,
+chat e IA no forman parte de este incremento. No dibujar una notificación entregada.
+
+### Secuencia e integración entre contextos
+
+Mostrar Comisión → Angular → Gateway → Identidad para buscar docentes activos.
+La confirmación envía asignacionId, docenteId y versionExpedienteEsperada a
+AsignacionCalificadorController de Evaluación → AsignarCalificadorUseCase.
+Por HttpElegibilidadAsignacionAdapter: consultar detalle derivado en Expedientes
+y docente disponible en Identidad, delegando el JWT del usuario; traducir los DTO
+a registros del puerto. No dibujar SQL contra las bases de otros contextos.
+Después de las verificaciones remotas: BEGIN local en evaluacion_db, bloqueo por
+expediente/Escuela, relectura de asignación, insertar cabecera de informe DOCENTE_ASIGNADO,
+asignación, historial y outbox DocenteCalificadorAsignado, COMMIT y 201.
+Alternativas: mismo envío → 200 sin duplicar; distinto id/docente/actor o versión
+obsoleta → 409; inactivo/ajeno/no derivado → 404/409 según contrato; otro rol → 403;
+sesión inválida → 401; dependencia no disponible → 503 sin crear datos; fallo SQL → rollback.
+Las comprobaciones REST preceden la transacción local: no representar atomicidad distribuida.
+
+### Clases, modelo y estados
+
+Añadir AsignacionCalificador con id, informeId, expedienteId, estudianteId, escuelaId,
+docenteId, docenteNombre histórico, comisionId, derivacionId, versionExpediente,
+fecha y huella. Una asignación inicial y una cabecera Informe por expediente.
+Incluir AsignacionCalificadorRepository/JdbcAsignacionCalificadorRepository,
+ElegibilidadAsignacionPort, HttpElegibilidadAsignacionAdapter y AsignarCalificadorUseCase.
+El DTO público omite huella. BC-01 aporta una proyección de docentes activos, sin
+contraseñas ni correo. Las referencias entre contextos son identificadores.
+El Informe inicia DOCENTE_ASIGNADO, sin VersionInforme ni archivo: CU11 los incorporará.
+El expediente de BC-02 conserva DERIVADO_COMISION; no confundir sus estados con los
+del informe de BC-03. No dibujar una reasignación ni un cambio automático tras inactivar docente.
+
+### Vistas compartidas y trazabilidad
+
+C4 nivel 2: conservar contenedores y storage; añadir/precisar REST BC-03 → BC-02
+(expediente derivado) y BC-03 → BC-01 (docente elegible), y acceso del portal al
+directorio a través del Gateway. En componentes, añadir selector/búsqueda Angular,
+caso de uso, puertos y adaptadores. En mapa DDD: contratos publicados de Identidad
+y Expedientes consumidos/traducidos por Evaluación; no una base compartida.
+Trazar RF-06.1 (asignación inicial), RNF-SEG-03 (rol/Escuela), RNF-TRA-01
+(responsable/fecha/derivación) y RNF-MAN-01 (puerto de integración) a las pruebas.
+Conservar la paleta, tipografía y fuentes draw.io del registro anterior. Mantener CU00–CU22;
+la numeración de figuras se resolverá al editar el documento vigente posteriormente.
+
+
+## CU11 — Derivar informe al docente asignado (13/12/2026)
+
+Confirmación del negocio: RQ-03 es el primer entregable del informe de prácticas,
+no la estructura. La estructura es REF-01, material de consulta en Requisitos y formatos,
+sin obligación de adjuntarla. Corregir esa etiqueta en cualquier diagrama previo que
+la presente como documento entregado. Los restantes cinco adjuntos no cambian.
+El docente adjuntará otro PDF con observaciones firmadas al registrar la revisión
+(CU14/CU15); conservar el original. Esa funcionalidad aún no está implementada.
+
+Mantener paleta, tipografía Arial, contenedores y estilo de los diagramas existentes
+en ARCHIVOS PRACTIA. Conservar numeración CU00–CU22. Guardar editable .drawio y PNG/SVG
+cuando se elaboren; no crear una batería de UML por cada caso si puede actualizarse
+el modelo general. Vincular RF-CU11-01/02 y RN/RNF de docs/casos-de-uso/CU11/README.md.
+
+- Casos de uso: CU11, Comisión como actor iniciador, docente asignado como receptor;
+  precondición CU10 completado. Evitar «include CU10» por una mera precedencia temporal.
+  Añadir la recepción/descarga en el alcance de entrega sin marcar CU14/CU15 como completos.
+- Secuencia CU11: Comisión → Angular → Gateway → EnvioInformeController →
+  EnviarInformeUseCase → repositorio asignación; consultar fuente BC02 por REST con JWT,
+  verificar Escuela/derivación/versión y seleccionar RQ-03; descargar con límite 10 MB;
+  comprobar tamaño/hash; iniciar TX local, bloqueo/relectura, copiar PDF al área BC03,
+  insertar versión 1/envío/historial/outbox, cambiar estado y confirmar; devolver cargo.
+  Docente → bandeja filtrada → descarga autenticada. Fragmentos alt: sin asignación,
+  documento distinto, integridad inválida, error de origen, reintento idéntico/409 y
+  fallo SQL con retirada de copia. Separar HTTP previo de la TX; no dibujar TX distribuida.
+- Clases: EnvioInforme relacionado con AsignacionCalificador, Informe y VersionInforme;
+  una entrega inicial por informe, una versión referenciada. Agregar EnviarInformeUseCase,
+  InformeOrigenPort/HttpInformeOrigenAdapter, ArchivoInformePort/ArchivoInformeLocalAdapter,
+  EnvioInformeRepository/JdbcEnvioInformeRepository y controladores Comisión/Docente.
+  Mostrar documentoOrigenId como referencia entre contextos, nunca FK a la base BC02.
+- Componentes/C4 nivel 2: BC03 consulta BC02 vía REST autorizada para obtener metadatos y
+  el PDF; escribe su propia base y su área privada de archivos. Mantener UN storage físico
+  practia_files con subáreas de propiedad de cada servicio; ambas copias conservan el mismo
+  contenido inicial. No añadir S3 ni montar la subárea BC02 en Evaluación.
+- Mapa DDD: conservar los cinco contextos; BC02 suministra el documento de origen y
+  BC03 lo adapta mediante su puerto. No hay nueva relación directa con la BD ajena.
+- Estados: expediente BC02 permanece DERIVADO_COMISION; informe BC03 pasa
+  DOCENTE_ASIGNADO → PENDIENTE_REVISION. No llamar esto conformidad académica.
+- Evento InformeDerivadoAlDocente queda en outbox; representar cualquier publicación
+  hacia Notificaciones como pendiente, sin afirmar envío efectivo ni agregar sexto contexto.
+- Despliegue: los servicios conservan Docker y PostgreSQL separados lógicamente; sin
+  cambios de proveedor. La copia se sirve solo por API autenticada; no URL pública.
+- Trazabilidad/pruebas: referenciar 5 unitarias y 12 comprobaciones HTTP correctas del
+  13/12/2026; una versión y un envío, sin duplicados; PDF idéntico y aislamiento de docente.
+  No afirmar regresión completa, notificaciones entregadas ni firma validada automáticamente.
+
+
+## CU14 — Revisar informe con PDF de observaciones firmadas (13/12/2026)
+
+Estado: implementado CU14 junto con la capacidad de registrar observaciones de CU15,
+por solicitud expresa del responsable. Mantener ambos identificadores en el catálogo.
+La rama conforme CU16 sigue pendiente. Esta sección actualiza los pendientes descritos
+en CU11: ya existe registro y descarga del PDF de observaciones por docente y Comisión.
+
+Mantener el estilo de los diagramas en ARCHIVOS PRACTIA: paleta, Arial, formas, bordes y
+alineación. Preferir actualizar modelos generales. Cuando se dibuje, conservar .drawio
+y exportar PNG/SVG; no cambiar la numeración CU00–CU22 ni crear un sexto contexto.
+Trazabilidad: docs/casos-de-uso/CU14/README.md y evidencia del 13/12/2026.
+
+- Casos de uso: docente inicia CU14 sobre informe recibido en CU11. El registro observado
+  CU15 usa resumen y PDF firmado declarado. Comisión es receptora para CU12. No añadir
+  un include incondicional a CU15: una revisión puede seguir posteriormente la rama
+  conforme CU16. La entrega actual cubre el flujo observado y no implementa CU16.
+- Secuencia CU14/CU15: Docente → Angular → Gateway → RevisionInformeController →
+  RevisarInformeUseCase; consultar EnvioInformeRepository por informe+docente+Escuela;
+  descargar original por ruta existente; POST multipart con versión, resumen, declaración
+  y PDF; validar versión/estado/archivo; calcular hash y huella; TX local con bloqueo por
+  expediente y relectura; escribir adjunto nuevo en almacenamiento privado; insertar
+  revision, actualizar informe a OBSERVADO_DOCENTE, historial y outbox; commit y cargo.
+  Comisión consulta y descarga evidencia, sin editar. Fragmentos alt: 401/403/404,
+  falta de PDF/declaración, versión incorrecta, replay 200, conflicto 409 y fallo SQL
+  con eliminación solo del archivo nuevo. No dibujar certificado o firma generada por IA.
+- Clases: Informe 1..* VersionInforme; VersionInforme 0..1 Revision por esta regla de
+  revisión; Revision conserva docenteId, resultado OBSERVADO, observaciones, fecha,
+  nombre/ruta/tamaño/hash del PDF, firmaDeclarada y huella. El PDF es un adjunto de
+  Revision, NO otra VersionInforme. Conservar relaciones locales y referencia al expediente.
+  Agregar RevisarInformeUseCase, RevisionInformeRepository/JdbcRevisionInformeRepository,
+  RevisionInformeController; reutilizar EnvioInformeRepository y ArchivoInformePort.
+- Estados: informe PENDIENTE_REVISION → OBSERVADO_DOCENTE. Mantener expediente BC02
+  DERIVADO_COMISION. OBSERVADO_DOCENTE no significa formalizado por Comisión ni comunicado
+  al estudiante. Mostrar CU12 y futura subsanación como pasos siguientes pendientes.
+- C4/componentes: Angular docente y Comisión → Gateway → BC03 Evaluación; BC03 escribe
+  su PostgreSQL y un adjunto nuevo en la subárea informes del mismo practia_files.
+  Conservar el original en BC02 y su copia inicial BC03. No nuevo servicio de firmas,
+  volumen, proveedor de almacenamiento ni consulta directa a otras bases.
+- Contextos DDD: cinco contextos sin cambios. Revisar y registrar observaciones son de
+  Evaluación. Formalizar/coordinar el trámite sigue su flujo de Comisión; no confundir
+  roles de usuario con nuevos bounded contexts.
+- Evento InformeObservadoPorDocente: guardado en outbox local. Publicación y entrega de
+  notificaciones pendientes; no dibujar comunicación efectiva al estudiante en CU14.
+- Despliegue: actualizar Evaluación y portal Docker; migración BC03 V4 y multipart
+  10 MB/PDF, 11 MB/petición. Descargas por API autorizada, sin URL pública de storage.
+- Seguridad de firmas: firmaDeclarada representa declaración del docente autenticado.
+  No afirmar validación criptográfica, certificación ni firma automática del sistema.
+- Pruebas/trazabilidad: 5 unitarias y 10 HTTP esenciales correctas, original intacto,
+  una revisión sobre una versión, adjunto separado y docente ajeno denegado. No afirmar
+  regresión completa, revisión visual de extremo a extremo o autenticidad de la firma.
+
+
+## CU12 — Formalizar observaciones por la Comisión (13/12/2026)
+
+Estado: implementado. Actualiza el pendiente de formalización mencionado en CU14.
+Mantener estilo de ARCHIVOS PRACTIA: paleta, Arial, contenedores, bordes y alineación.
+Conservar fuentes .drawio y exportaciones PNG/SVG cuando se dibuje, sin modificar TA_2
+ahora. No renumerar CU00–CU22 ni crear contextos por actor. Detalle y trazabilidad:
+docs/casos-de-uso/CU12/README.md, con evidencia del 13/12/2026.
+
+- Casos de uso: Comisión inicia CU12 sobre revisión observada CU14/CU15; confirma
+  ratificación y puede añadir nota administrativa. CU08 comunicar observaciones por
+  Secretaría es el siguiente paso, todavía pendiente. Una precedencia temporal no
+  requiere dibujar include. No presentar CU12 como firma digital o emisión de otro PDF.
+- Secuencia: Comisión → Angular → Gateway → FormalizacionObservacionesController →
+  FormalizarObservacionesUseCase; buscar informe por expediente+Escuela, revisión de la
+  versión y docente asignado; validar confirmación/estado; leer el PDF existente y
+  comprobar tamaño/hash; TX local, bloqueo por expediente y relectura; guardar registro
+  con instantánea de texto/metadatos, cambiar estado, historial y outbox; commit y cargo.
+  No hay escritura de archivos ni llamadas a BC02 en CU12. Alternativas: sin revisión,
+  otra Escuela/rol, sin confirmación, hash inválido, replay 200 y conflicto 409.
+- Clases: FormalizacionObservaciones se vincula 0..1 por Revision (una formalización
+  por revisión), y referencia VersionInforme, Informe y Escuela; conservar responsable,
+  fecha, nota administrativa, instantánea del resumen y metadatos/hash del PDF ratificado.
+  No dibujar otro archivo de versión ni alterar Revision. Agregar FormalizarObservacionesUseCase,
+  FormalizacionObservacionesRepository/JdbcFormalizacionObservacionesRepository y controlador;
+  reutilizar repositorios de envío/revisión y ArchivoInformePort (solo lectura).
+- Estados: informe BC03 OBSERVADO_DOCENTE → OBSERVACIONES_FORMALIZADAS. Expediente BC02
+  permanece DERIVADO_COMISION. Formalizado no equivale a comunicado al estudiante ni a
+  subsanación habilitada. Mostrar CU08 y CU04/CU18 como continuación pendiente.
+- C4/componentes/DDD: conservar los cinco contextos y el único storage practia_files.
+  CU12 se resuelve dentro de BC03 y su PostgreSQL; el storage se lee para verificar el
+  PDF existente. No añadir otro microservicio de Comisión, copia de PDF, volumen o firma.
+  La relación REST BC03→BC02 de CU11 permanece en la arquitectura general, pero no es
+  una llamada realizada al formalizar. Sin consultas directas a bases ajenas.
+- Eventos: ObservacionesFormalizadas guardado en outbox de BC03; publicación y consumo
+  para comunicación/notificaciones siguen pendientes. No dibujar correo enviado ni
+  recepción automática por Secretaría/estudiante como comportamiento ya implementado.
+- Despliegue: migración BC03 V5 y actualización Docker de Evaluación y portal; sin
+  nuevos proveedores, puertos públicos o cambios de propiedad de archivos.
+- Evidencia: 5 unitarias y 10 HTTP esenciales correctas; una versión, revisión y
+  formalización; ambos PDF intactos; actor, fecha y nota conservados; cero eventos publicados.
+  No afirmar prueba visual de extremo a extremo, regresión completa o firma certificada.

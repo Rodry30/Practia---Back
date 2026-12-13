@@ -1,6 +1,10 @@
 server:
   port: 8082
 spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 52MB
   application:
     name: expedientes-service
   datasource:
@@ -34,3 +38,6 @@ practia:
     jwk-set-uri: ${JWK_SET_URI:http://localhost:8081/api/auth/jwks.json}
   storage:
     root: ${STORAGE_ROOT:./.local/archivos}
+  catalogo:
+    demo:
+      enabled: ${CATALOGO_DEMO_ENABLED:false}

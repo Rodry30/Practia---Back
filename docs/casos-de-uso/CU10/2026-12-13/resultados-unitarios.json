@@ -1,0 +1,163 @@
+[
+  {
+    "modulo": "identidad-service",
+    "suite": "pe.edu.untels.practia.identidad.interfaces.rest.DocentesTest",
+    "total": 3,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "otrosRolesNoConsultanDirectorio",
+      "escuelaProcedeDelTokenDeComision",
+      "paginaYBusquedaInvalidasNoEjecutanSQL"
+    ]
+  },
+  {
+    "modulo": "identidad-service",
+    "suite": "pe.edu.untels.practia.identidad.LoginDocumentationTest",
+    "total": 8,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "rechazaCuentaInactivaSinEmitirToken",
+      "rechazaContrasenaIncorrectaSinEmitirToken",
+      "eliminaEspaciosDelCorreoAntesDeConsultar",
+      "autenticaLosCuatroRolesConAlcanceDeEscuela(String)[1]",
+      "autenticaLosCuatroRolesConAlcanceDeEscuela(String)[2]",
+      "autenticaLosCuatroRolesConAlcanceDeEscuela(String)[3]",
+      "autenticaLosCuatroRolesConAlcanceDeEscuela(String)[4]",
+      "rechazaTokenExpiradoAunqueLaFirmaSeaValida"
+    ]
+  },
+  {
+    "modulo": "identidad-service",
+    "suite": "pe.edu.untels.practia.identidad.LoginUseCaseTest",
+    "total": 2,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "credencialesInvalidasNoEmitenToken",
+      "loginEmiteTokenVerificableSinExponerClavePrivada"
+    ]
+  },
+  {
+    "modulo": "expedientes-service",
+    "suite": "pe.edu.untels.practia.expedientes.ConsultarRequisitosTest",
+    "total": 10,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "requisitoAjenoNoPermiteDescargaAunqueElArchivoExista",
+      "nombresDeDescargaNoContienenSeparadoresNiSaltosDeLinea",
+      "consultaUsaLaEscuelaDelContextoYOrdenaSinExponerRutas",
+      "rutasExternasAbsolutasYDirectoriosNoSeExponen",
+      "descargaFormatoValidadoConBytesYNombreEsperados",
+      "controladorRechazaRolNoEstudianteYEscuelaAusente",
+      "catalogoVacioSeDevuelveSinInventarRequisitos",
+      "escuelaSinCatalogoNoRecibeElCatalogoDeOtraEscuela",
+      "archivoFaltanteNoSePublicaNiSeDescarga",
+      "borradorNuncaPublicaUnArchivoAunqueExista"
+    ]
+  },
+  {
+    "modulo": "expedientes-service",
+    "suite": "pe.edu.untels.practia.expedientes.DerivarExpedienteTest",
+    "total": 16,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "comisionNoAccedeAntesDeDerivar",
+      "conformidadCompletaPermiteDerivarConEscuelaYActor",
+      "observacionLimitadaYNormalizada",
+      "rechazoNoSeDeriva",
+      "mismaClaveConOtraObservacionNoSobrescribe",
+      "faltaDeRevisionNoSeDeriva",
+      "otroActorNoReutilizaLaClave",
+      "versionObsoletaDaConflicto",
+      "otraEscuelaNoConsultaDatosNiDeriva",
+      "noAceptaRevisionDeOtroExpedienteNiDocumentosAjenos",
+      "presentadoNoPuedeSaltarseRevision",
+      "comisionNoAccedeAArchivosFueraDelExpediente",
+      "nuevaClaveNoRepiteDerivacion",
+      "contextoComisionRequiereRolYEscuela",
+      "estadoConformeNoSustituyeLasSeisDecisiones",
+      "replayIdenticoDevuelveRegistroSinEscribir"
+    ]
+  },
+  {
+    "modulo": "expedientes-service",
+    "suite": "pe.edu.untels.practia.expedientes.PresentarSolicitudTest",
+    "total": 14,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "mismaClaveConOtrosDatosDaConflicto",
+      "limitaArchivoADiezMB",
+      "persisteReciboConTitularYEstadoCorrectos",
+      "duplicadosONoConfiguradosNoCompletanExpediente",
+      "reintentoIdenticoDevuelveReciboSinNuevosArchivos",
+      "declaracionYAsuntoObligatorios",
+      "falloDePersistenciaRevierteLosArchivos",
+      "jwtDebeSerEstudianteYContenerEscuela",
+      "volumenNoAbreArchivosExternosNiDirectorios",
+      "politicaModificadaNoCreaArchivos",
+      "seisAdjuntosUnaVezCadaUno",
+      "huellaIgnoraOrdenPeroDistingueContenido",
+      "rechazaVacioExtensionFalsaYCabeceraInvalida",
+      "saneaNombreSinCambiarBytes"
+    ]
+  },
+  {
+    "modulo": "expedientes-service",
+    "suite": "pe.edu.untels.practia.expedientes.RevisarRequisitosTest",
+    "total": 14,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "todosLosDocumentosDebenTenerDecision",
+      "escuelaAjenaNoConsultaRevisionNiDocumentos",
+      "huellaIgnoraOrdenYDetectaCambiosDeActorOVersion",
+      "guardaResultadoConActorEscuelaYVersion",
+      "bandejaPaginaYEscuelaSonControladas",
+      "limitaMotivosAMilQuinientosCaracteres",
+      "todosConformesHabilitanRequisitosConformes",
+      "documentoNoConformeRechazaConMotivoNormalizado",
+      "noAdmiteDocumentosDuplicadosONoPertenecientes",
+      "versionObsoletaNoGuarda",
+      "contextoSoloAdmiteSecretariaConEscuela",
+      "noConformeExigeMotivo",
+      "noSobrescribeUnaRevisionAnterior",
+      "reintentoMismoIdYContenidoNoVuelveAGuardar"
+    ]
+  },
+  {
+    "modulo": "evaluacion-service",
+    "suite": "pe.edu.untels.practia.evaluacion.AsignarCalificadorTest",
+    "total": 14,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "pruebas": [
+      "sinDerivacionNoAsigna",
+      "contextoExigeComisionYEscuela",
+      "noReasignaNiPermiteOtraClave",
+      "replayConservaNombreHistoricoSinRevalidarDocente",
+      "consultarSinAsignacionNoInventaDocente",
+      "docenteAjenoNoSeAsigna",
+      "docenteInactivoOAusenteNoSeAsigna",
+      "asignaDocenteConExpedienteEscuelaYResponsable",
+      "versionObsoletaNoConsultaDocente",
+      "otroActorNoReutilizaLaClave",
+      "relecturaBajoBloqueoEvitaSegundoRegistro",
+      "entradaIncompletaNoConsultaServicios",
+      "otraEscuelaNoAccede",
+      "falloDeDependenciaNoRegistraAsignacion"
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "fecha": "2026-12-13T18:33:52.982514-05:00",
+  "total": 10,
+  "correctos": 10,
+  "pruebas": [
+    {
+      "prueba": "No formaliza sin revision previa del docente",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Formalizacion sin sesion denegada",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "El docente no puede formalizar por la Comision",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exige confirmar la revision antes de formalizar",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "La Comision formaliza la revision y registra el cargo",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Reintento identico no duplica formalizacion",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "No permite reemplazar una formalizacion con otra nota",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Una Comision de otra Escuela no formaliza ni consulta el cargo",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Conserva intactos el informe original y el PDF firmado declarado",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "El cargo conserva nota, responsable, fecha y version; docente ve estado actualizado",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "persistencia": {
+    "estado": "OBSERVACIONES_FORMALIZADAS",
+    "versiones": 1,
+    "revisiones": 1,
+    "formalizaciones": 1,
+    "historial": 4,
+    "outbox": 4,
+    "publicados": 0
+  },
+  "originalIntacto": true,
+  "pdfObservacionesIntacto": true,
+  "expedienteId": "009d962a-4665-4f6a-9247-6e40095b774b",
+  "informeId": "1a59467d-b9b6-41df-adda-a2ea2c75fd7b",
+  "revisionId": "860122b9-abd1-414c-8188-9aa0bc48ead3",
+  "formalizacionId": "1c6434df-9e55-4919-87f4-65a2ca2a2121",
+  "nota": "Una solicitud tecnica recorre el flujo previo. CU12 ratifica una revision inmutable y su adjunto existente; no crea otro PDF ni notifica al estudiante. Sin regresion completa."
+}

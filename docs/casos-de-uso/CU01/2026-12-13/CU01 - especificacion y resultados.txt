@@ -1,0 +1,89 @@
+9.5 CU01 Consultar requisitos y formatos
+
+CU01 es el primer incremento del actor estudiante después de autenticarse. Permite consultar el catálogo de requisitos y formatos de su Escuela, buscar referencias y descargar un formato cuando está publicado. Se implementa en Expedientes y Constancias (BC-02), sin crear un nuevo microservicio ni cambiar el despliegue de contenedores. No presenta solicitudes, no valida documentos y no administra la publicación del catálogo.
+
+Tabla 13. Especificación del caso de uso CU01
+
+Campo | Especificación
+
+Actor y objetivo | Estudiante. Conocer las referencias documentales de su Escuela antes de preparar el expediente de constancia.
+
+Requisito y contexto | RF-04.1: consultar requisitos y formatos por Escuela. BC-02 Expedientes y Constancias.
+
+Disparador | El estudiante selecciona Requisitos y formatos en la navegación o Consultar requisitos desde Inicio.
+
+Precondiciones | JWT válido, rol ESTUDIANTE y Escuela identificada en el token. El usuario no elige una Escuela distinta mediante parámetros.
+
+Poscondición | Se presenta un catálogo ordenado con versión, fecha, estado de validación y disponibilidad de formatos. No se modifica el expediente.
+
+Datos iniciales | Seis referencias del BPMN, identificadas como BORRADOR. No constituyen requisitos institucionales ratificados ni se presupone que todos deban adjuntarse.
+
+Descarga opcional | Catálogo VALIDADO, requisito perteneciente al catálogo de la Escuela y archivo regular dentro del directorio autorizado. La respuesta no revela su ruta privada.
+
+Fuera de alcance | Publicar o validar el catálogo, cargar formatos oficiales, presentar la solicitud y subir documentos del estudiante.
+
+Flujo principal. 1) El estudiante abre la consulta. 2) Angular solicita GET /api/expedientes/requisitos con el JWT. 3) El Gateway enruta a BC-02. 4) El servicio comprueba el rol y obtiene la Escuela del token. 5) El caso de uso consulta el catálogo y sus referencias ordenadas. 6) Si el catálogo está validado, comprueba la existencia de los archivos; construye un DTO sin rutas privadas. 7) Angular muestra las referencias, el estado y las acciones disponibles. La búsqueda filtra nombres, descripciones y códigos, sin distinguir tildes ni mayúsculas.
+
+Flujos alternativos. A1: sin sesión o firma no válida, 401. A2: rol distinto de estudiante o contexto de Escuela inválido, 403. A3: Escuela sin catálogo, 404 y mensaje de consulta a Secretaría. A4: catálogo vacío o búsqueda sin coincidencias, estado explícito sin inventar requisitos. A5: formato no publicado, requisito ajeno o archivo ausente, 404 sin exponer rutas. A6: error de lectura del archivo, respuesta controlada 503. La interfaz permite reintentar las consultas y recuperar la lista después de una búsqueda.
+
+Reglas específicas. RN-CU01-01: el alcance de Escuela procede del JWT autenticado, no de un selector o parámetro enviado por el cliente. RN-CU01-02: un BORRADOR puede consultarse como información preliminar, pero no publica formatos, aunque un archivo exista físicamente. RN-CU01-03: la descarga revalida catálogo, pertenencia del requisito, estado y ruta real del archivo en cada petición. RN-CU01-04: la consulta es de solo lectura y no reemplaza la confirmación de Secretaría. El catálogo inicial se habilita únicamente para demostración y conserva las denominaciones del BPMN.
+
+Figura 9. Caso de uso CU01 y descarga opcional de formato
+
+Figura 10. Secuencia de la consulta de requisitos por Escuela
+
+Figura 11. Modelo de consulta, contratos y adaptadores de CU01
+
+Tabla 14. Trazabilidad entre requisitos, diseño e implementación de CU01
+
+Requisito / criterio | Diseño y componente | Código | Evidencia
+
+RF-04.1 / CA-CU01-01 | Consulta del catálogo propio. | RequisitosController, ConsultarRequisitosUseCase y JdbcCatalogoRequisitosRepository. | HTTP: catálogo, orden, estado y parámetro de Escuela; unitarias de aislamiento.
+
+RNF-SEG-03 / CA-CU01-02 | Rol de estudiante y Escuela del JWT. | SecurityConfig y ContextoEstudiante. | HTTP: 401 sin token, 403 para otros tres roles; prueba de contexto sin Escuela.
+
+RN-CU01-02 / CA-CU01-03 | Publicación condicionada del formato. | ConsultarRequisitosUseCase y DescargarFormatoUseCase. | Unitarias: borrador y archivo ausente; HTTP: formatos no publicados 404.
+
+RN-CU01-03 / CA-CU01-04 | Pertenencia y almacenamiento privado. | ArchivoFormatoPort y VolumenArchivoFormatoAdapter. | Unitarias de bytes, requisito ajeno y rutas externas; HTTP de identificador inválido.
+
+RNF-MAN-01 / CA-CU01-05 | Puertos y adaptadores sin dependencia del dominio de JDBC o archivos. | CatalogoRequisitosRepository, ArchivoFormatoPort y adaptadores. | Casos de uso probados con repositorio de prueba y archivo técnico aislado.
+
+CA-CU01-06 | Consulta utilizable y estados de interfaz. | RequisitosComponent y RequisitosService. | Interfaz: seis referencias, búsqueda sin tildes, sin coincidencias y restauración.
+
+Criterios de aceptación. CA-CU01-01: devolver el catálogo de la Escuela autenticada en orden. CA-CU01-02: exigir estudiante y contexto válido, sin aceptar una Escuela impuesta por el cliente. CA-CU01-03: distinguir BORRADOR de VALIDADO y no ofrecer archivos no publicados. CA-CU01-04: descargar solo formatos autorizados sin revelar rutas. CA-CU01-05: mantener el dominio separado de persistencia y almacenamiento. CA-CU01-06: permitir consulta, búsqueda y estados claros. La descarga positiva se comprobó con una fixture técnica en una prueba unitaria; no se atribuye a un formato oficial disponible en el despliegue.
+
+10.3 Incremento implementado: CU01
+
+Se añadió la migración V2__catalogo_requisitos.sql con catalogo_requisitos y requisito_documental. El repositorio JDBC filtra por Escuela y obtiene las referencias en su orden. El catálogo demostrativo se crea al habilitar CATALOGO_DEMO_ENABLED; no sobrescribe un catálogo existente. Se verificó en PostgreSQL la aplicación de V1 y V2, el estado BORRADOR y seis referencias. No se alteró V1 ni se eliminaron datos o volúmenes.
+
+La API expone GET /api/expedientes/requisitos y GET /api/expedientes/requisitos/{requisitoId}/formato. La consulta devuelve Escuela, versión, estado, fuente, fecha y requisitos; no devuelve formatoReferencia. Las respuestas de consulta y descarga evitan caché. La descarga es un adjunto binario y utiliza un nombre saneado. El adaptador resuelve rutas reales dentro de formatos/, un subdirectorio del almacenamiento privado de BC-02; no acepta rutas externas ni directorios como archivo.
+
+Angular incorpora /requisitos con carga diferida, guard del estudiante, navegación y acceso desde Inicio. Incluye aviso de catálogo preliminar, búsqueda por código o texto, estados de carga y error, consulta sin coincidencias y disponibilidad de formatos. La descarga conserva la autenticación mediante HttpClient. Se mantuvieron la tipografía, los iconos y los colores de la interfaz existente.
+
+La lista es funcional como catálogo demostrativo del prototipo. La validación institucional de las seis referencias y la incorporación de los archivos oficiales permanecen pendientes; se muestran como Formato no publicado y no se inventaron documentos de la universidad. El endpoint y el adaptador de descarga están implementados, pero la descarga real de formatos institucionales no puede demostrarse hasta disponer de esos archivos y validar el catálogo.
+
+11.3 Evaluación del incremento CU01
+
+Se ejecutó Maven verify sobre Expedientes: 10 pruebas unitarias correctas, sin omisiones, fallos ni errores. Angular superó la comprobación de tipos y la compilación de producción. Se reconstruyeron y actualizaron únicamente Expedientes y el frontend Docker. Las 15 comprobaciones HTTP de CU01 fueron conformes y se realizaron cuatro comprobaciones de interfaz. Las evidencias no conservan contraseñas ni tokens.
+
+Tabla 15. Resultados de validación de CU01
+
+Grupo | Escenarios comprobados | Ejecuciones | Resultado
+
+Unitarias de consulta | Escuela del contexto, orden, DTO sin rutas, catálogo inexistente y vacío. | 3 | Correctas.
+
+Unitarias de formatos | Borrador, descarga validada con fixture técnica, requisito ajeno y archivo ausente. | 4 | Correctas.
+
+Unitarias de seguridad | Rutas externas y directorios, nombre de descarga saneado, rol o Escuela inválidos. | 3 | Correctas.
+
+HTTP de catálogo | Consulta, estado y fuente, datos sin rutas, disponibilidad, orden, caché y Escuela desde el token. | 7 | Correctas.
+
+HTTP de acceso | Sin token y roles docente, Secretaría y Comisión. | 4 | 401 y 403 según escenario.
+
+HTTP de descarga | Formato no publicado, requisito inexistente, UUID inválido y firma alterada. | 4 | 404, 400 y 401 según escenario.
+
+Interfaz | Seis referencias; búsqueda guia sin tilde; sin coincidencias; limpiar y restaurar. | 4 comprobaciones | Correctas.
+
+Comprobaciones adicionales | Migración V2 y catálogo BORRADOR; tipos y compilación Angular; construcción Docker. | Verificación técnica | Correcta.
+
+Limitaciones de la evidencia. Los usuarios demo pertenecen a una misma Escuela. El aislamiento entre Escuelas se ejercita en las pruebas unitarias y la API demuestra que el parámetro del cliente no cambia su ámbito; esto no sustituye una evaluación institucional multiusuario. La descarga positiva utiliza bytes de una fixture técnica aislada, no un formulario oficial ni una comprobación de su contenido. No se implementó una pantalla de publicación o carga del catálogo. El hallazgo H-CU00-01 de validación del login permanece abierto y no se atribuye su corrección a CU01.

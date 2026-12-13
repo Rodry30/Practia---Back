@@ -143,3 +143,70 @@ Configurar límites de intentos de login y monitoreo en el acceso público.
 Las versiones se fijaron consultando los registros oficiales. Referencias:
 [Spring Cloud](https://spring.io/projects/spring-cloud/) y
 [Spring Boot](https://github.com/spring-projects/spring-boot/wiki).
+
+## CU01 — Consultar requisitos y formatos
+
+Implementado: catálogo por Escuela del JWT, acceso exclusivo de ESTUDIANTE y
+descarga autenticada de formatos publicados. Incluye migración V2 y adaptadores
+JDBC y de archivos. El catálogo demo es BORRADOR, con seis referencias del BPMN;
+Secretaría debe confirmar requisitos y proporcionar los formatos oficiales.
+Evidencias y límites: [CU01](docs/casos-de-uso/CU01/README.md).
+Verificado: 10 pruebas unitarias, 15 HTTP y cuatro comprobaciones de interfaz.
+
+## CU02 — Presentar solicitud de constancia
+
+Implementado: seis PDFs obligatorios (CU17), cargo PRESENTADO, descarga propia,
+aislamiento por titular/Escuela e idempotencia. Se conserva un volumen privado.
+La revisión por Secretaría y la entrega del evento siguen pendientes.
+Consulta [CU02: contrato, reglas, pruebas y límites](docs/casos-de-uso/CU02/README.md).
+
+## CU06 — Revisar requisitos
+
+CU06 permite a Secretaría listar expedientes de su Escuela, recuperar documentos y
+finalizar una revisión administrativa con conformidad o rechazo motivado. La revisión
+es inmutable y guarda auditoría. Véase docs/casos-de-uso/CU06/README.md; instrucciones
+de diagramación futura en docs/diagramas-pendientes.md. CU07 y CU08 pendientes.
+
+## CU07 — Derivar expediente a la Comisión
+
+CU07 deriva expedientes conformes a la Comisión de la misma Escuela, con control de
+versión, idempotencia e historial. Incluye consulta y descarga por Comisión. Detalles
+en docs/casos-de-uso/CU07/README.md; instrucciones de figuras en docs/diagramas-pendientes.md.
+Se conserva el outbox pendiente de publicación. CU10 será el siguiente incremento.
+
+## CU10 — Asignar docente calificador
+
+CU10 registra en Evaluación al docente calificador de un expediente derivado, validando
+por API el expediente y al docente activo de la misma Escuela. Incluye directorio
+de docentes para Comisión. Detalles en docs/casos-de-uso/CU10/README.md e instrucciones
+de diagramas en docs/diagramas-pendientes.md. CU11 y la entrega de avisos pendientes.
+
+
+## CU11 — Derivar informe al docente asignado
+
+La Comisión envía el primer entregable RQ-03 al docente asignado sin volver a adjuntarlo.
+El docente lo recibe en /docente/informes y puede descargar el PDF original.
+RQ-03 ahora se denomina Informe de prácticas (primer entregable); la estructura
+es REF-01, material de consulta, no un adjunto. Cinco unitarias y doce comprobaciones
+HTTP esenciales correctas; contenedores actualizados. Documentación y diagramas
+pendientes: Practia - Back/docs/casos-de-uso/CU11 y docs/diagramas-pendientes.md.
+
+
+## CU14 — Revisar informe y registrar observaciones
+
+Docente: Evaluaciones → Revisar informe. Permite descargar el original, registrar un
+resumen y adjuntar un PDF con observaciones firmadas declaradas (10 MB). Se conserva
+el original; la Comisión consulta la evidencia para CU12. Estado OBSERVADO_DOCENTE;
+la autenticidad de la firma no se certifica automáticamente. Cinco unitarias y diez
+HTTP esenciales correctas; contenedores actualizados. Detalle y diagramas pendientes:
+Practia - Back/docs/casos-de-uso/CU14 y docs/diagramas-pendientes.md.
+
+
+## CU12 — Formalizar observaciones por la Comisión
+
+Comisión: abrir expediente → Revisión del informe → Formalización. Ratifica la revisión
+del docente y su PDF, con nota administrativa opcional, responsable y fecha. Preserva
+ambos archivos y cambia el informe a OBSERVACIONES_FORMALIZADAS; la comunicación al
+estudiante corresponde al siguiente CU08. Cinco unitarias y diez HTTP esenciales
+correctas; contenedores actualizados. Detalle: Practia - Back/docs/casos-de-uso/CU12.
+Instrucciones de diagramas: docs/diagramas-pendientes.md. TA_2 no se modifica.

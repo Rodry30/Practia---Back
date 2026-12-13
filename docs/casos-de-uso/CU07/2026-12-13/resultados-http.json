@@ -1,0 +1,275 @@
+{
+  "fecha": "2026-12-13T11:53:52.516468-05:00",
+  "total": 38,
+  "correctos": 38,
+  "pruebas": [
+    {
+      "id": "CU07-HTTP-01",
+      "prueba": "No deriva sin revisión administrativa",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-02",
+      "prueba": "No deriva un expediente rechazado",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-03",
+      "prueba": "Observación de más de 1000 caracteres",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-04",
+      "prueba": "Falta identificador de derivación",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-05",
+      "prueba": "Falta versión esperada",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-06",
+      "prueba": "Versión obsoleta no deriva",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-07",
+      "prueba": "Derivación sin sesión",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-08",
+      "prueba": "No deriva otro rol: estudiante",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-09",
+      "prueba": "No deriva otro rol: docente",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-10",
+      "prueba": "No deriva otro rol: comision",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-11",
+      "prueba": "Comisión no ve detalle antes de derivación",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-12",
+      "prueba": "Comisión no descarga antes de derivación",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-13",
+      "prueba": "Bandeja de Comisión sin sesión",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-14",
+      "prueba": "Bandeja restringida a Comisión: estudiante",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-15",
+      "prueba": "Bandeja restringida a Comisión: secretaria",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-16",
+      "prueba": "Bandeja restringida a Comisión: docente",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-17",
+      "prueba": "Página negativa rechazada",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-18",
+      "prueba": "Tamaño de página limitado",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-19",
+      "prueba": "UUID inválido en Comisión",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-20",
+      "prueba": "Dos derivaciones distintas: solo una se confirma",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-21",
+      "prueba": "Reintento idéntico recupera derivación",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-22",
+      "prueba": "Misma clave con otra observación no sobrescribe",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-23",
+      "prueba": "Otra clave no duplica la derivación",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-24",
+      "prueba": "Reutilizar ID en otro expediente da conflicto",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-25",
+      "prueba": "Rollback real conserva conforme, versión y sin derivación",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-26",
+      "prueba": "Reintentos simultáneos: una derivación y mismo ID",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-27",
+      "prueba": "Comisión recibe solo los expedientes derivados",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-28",
+      "prueba": "Detalle de Comisión conserva revisión, destino y originales",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-29",
+      "prueba": "DTO no expone rutas ni huella de derivación",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-30",
+      "prueba": "Comisión descarga los bytes originales",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-31",
+      "prueba": "Documento de otro expediente no es accesible",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-32",
+      "prueba": "Cargo del estudiante refleja derivación",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-33",
+      "prueba": "Secretaría puede filtrar los derivados",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-34",
+      "prueba": "Detalle de Secretaría refleja derivación",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-35",
+      "prueba": "Secretaría de otra Escuela no deriva",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-36",
+      "prueba": "Otra Comisión no lista los expedientes",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-37",
+      "prueba": "Otra Comisión no consulta detalle",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "id": "CU07-HTTP-38",
+      "prueba": "Otra Comisión no descarga archivos",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "cargoVisual": "ec1a189b-1205-494b-96bc-d86169035293",
+  "nota": "Cinco expedientes técnicos CU07 y dos usuarios temporales de otra Escuela. Usuarios temporales retirados; expedientes se respaldan y retiran al terminar la prueba visual. Sin notificaciones enviadas."
+}
