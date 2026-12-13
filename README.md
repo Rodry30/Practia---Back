@@ -210,3 +210,13 @@ ambos archivos y cambia el informe a OBSERVACIONES_FORMALIZADAS; la comunicació
 estudiante corresponde al siguiente CU08. Cinco unitarias y diez HTTP esenciales
 correctas; contenedores actualizados. Detalle: Practia - Back/docs/casos-de-uso/CU12.
 Instrucciones de diagramas: docs/diagramas-pendientes.md. TA_2 no se modifica.
+
+
+## CU08 — Comunicar observaciones
+
+Secretaría: Comunicar observaciones → pendientes/comunicadas. Estudiante: Mis observaciones.
+La comunicación pone el texto y PDF formalizados a disposición del titular en Practia;
+conserva originales, responsable y fecha, con reintento sin duplicados. Correo pendiente.
+Cinco unitarias y ocho escenarios HTTP esenciales correctos; Docker actualizado.
+Detalle: Practia - Back/docs/casos-de-uso/CU08. Diagramas: docs/diagramas-pendientes.md.
+TA_2 sin cambios. Siguiente caso: CU04/CU18 Subsanar informe.

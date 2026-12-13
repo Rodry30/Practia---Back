@@ -1,0 +1,19 @@
+{
+  "unitarias": 5,
+  "http": 8,
+  "compilacionJava21Docker": true,
+  "compilacionAngularProduccion": true,
+  "originalConservado": true,
+  "adjuntoObservacionesSeparado": true,
+  "versionesOriginales": 1,
+  "revisionesPorVersion": 1,
+  "formalizacionesPorRevision": 1,
+  "comunicacionesPorFormalizacion": 1,
+  "nuevoPdfCreadoEnCU08": false,
+  "fixturesRetiradas": 1,
+  "cuentasTecnicasRetiradas": 1,
+  "archivosRespaldadosYRetirados": 8,
+  "regresionCompletaEjecutada": false,
+  "validacionCriptograficaFirma": false,
+  "pruebaVisualNavegadorRealizada": false
+}

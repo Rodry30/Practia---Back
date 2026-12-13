@@ -1,5 +1,7 @@
 # CU12 — Formalizar observaciones por la Comisión
 
+> Actualización posterior: CU08 ya comunica las observaciones dentro del portal. Ver [CU08](../CU08/README.md). El correo sigue pendiente y se conserva aquí la evidencia original de CU12.
+
 Implementado el 13/12/2026. Actor: Comisión de Prácticas de la Escuela del expediente.
 Continúa CU14/CU15, en la rama observada. Prepara CU08 Comunicar observaciones al estudiante.
 No modifica TA_2; este archivo conserva el detalle para incorporarlo después al informe.

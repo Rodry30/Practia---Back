@@ -318,3 +318,39 @@ docs/casos-de-uso/CU12/README.md, con evidencia del 13/12/2026.
 - Evidencia: 5 unitarias y 10 HTTP esenciales correctas; una versión, revisión y
   formalización; ambos PDF intactos; actor, fecha y nota conservados; cero eventos publicados.
   No afirmar prueba visual de extremo a extremo, regresión completa o firma certificada.
+
+
+## CU08 — Comunicar observaciones al estudiante (13/12/2026)
+
+Implementado; actualiza el pendiente señalado en CU12. Mantener estilo de ARCHIVOS
+PRACTIA (paleta, Arial, formas, alineación). Guardar .drawio y PNG/SVG cuando se dibuje.
+No modificar TA_2 ahora. Conservar CU00–CU22 y los cinco contextos. Referencia:
+docs/casos-de-uso/CU08/README.md y evidencia del 13/12/2026.
+
+- Casos de uso: Secretaría inicia CU08 sobre CU12 formalizado. Estudiante titular
+  recibe disponibilidad en portal y consulta/descarga. CU04/CU18 será la continuación;
+  no marcar subsanación como implementada ni exigir de nuevo los otros documentos.
+- Secuencia: Secretaría → Angular → Gateway → ComunicacionObservacionesController →
+  ComunicarObservacionesUseCase; fuente filtrada por Escuela y formalización existente;
+  confirmar comunicación y verificar PDF; TX con bloqueo/relectura; comunicación,
+  estado, historial y outbox; cargo. Estudiante → lista propia → detalle/PDF, solo si
+  comunicación existe. Alternativas: sin sesión/rol, Escuela o titular ajenos, antes
+  de comunicar, confirmación ausente, PDF no íntegro, replay 200 y conflicto 409.
+- Clases: ComunicacionObservaciones 0..1 por FormalizacionObservaciones; responsable
+  secretariaId, fecha, mensaje y huella. Conservar referencia de formalización y Escuela.
+  Agregar ComunicarObservacionesUseCase y repositorio/adapter JDBC; reutilizar ArchivoInformePort
+  solo para lectura. No crear otra VersionInforme ni duplicar los PDF.
+- Estados: informe BC03 OBSERVACIONES_FORMALIZADAS → OBSERVACIONES_COMUNICADAS;
+  expediente BC02 permanece DERIVADO_COMISION. Comunicado significa disponible en
+  Practia, no lectura confirmada por el estudiante ni correo entregado.
+- C4/componentes/DDD: Angular Secretaría/Estudiante → Gateway → BC03 para esta revisión.
+  BC03 conserva su propia base y consulta su área de archivos; no nuevas llamadas REST
+  entre contextos en CU08. Mantener BC04 para notificaciones y el único practia_files.
+  No crear servicios por rol, replicar bases o agregar un segundo storage.
+- Evento ObservacionesComunicadasAlEstudiante queda en outbox. Publicación, correo
+  y consumo de Notificaciones pendientes: no dibujar una entrega externa efectiva.
+- Despliegue: BC03 V6 y portal Docker actualizados. Las rutas estudiante requieren
+  ESTUDIANTE, Escuela y titularidad; detalle y archivo denegados antes de comunicar.
+- Evidencia: 5 unitarias + 8 escenarios HTTP correctos; una comunicación, originales
+  intactos, estudiante ajeno denegado. No afirmar pruebas visuales extensas, firma
+  certificada, lectura del estudiante ni regresión completa.

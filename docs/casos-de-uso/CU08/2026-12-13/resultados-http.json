@@ -1,0 +1,73 @@
+{
+  "fecha": "2026-12-13T18:47:11.748736-05:00",
+  "total": 8,
+  "correctos": 8,
+  "pruebas": [
+    {
+      "prueba": "El estudiante no accede al detalle ni PDF antes de comunicarse",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Secretaria ve la formalizacion pendiente en su bandeja",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Un docente no puede comunicar por Secretaria",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "La comunicacion requiere sesion",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Comunica y registra responsable y fecha",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Reintento recupera cargo y otros datos no lo reemplazan",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "El estudiante titular ve el mensaje y descarga el PDF intacto; original conservado",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro estudiante de la misma Escuela no ve detalle ni PDF",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "persistencia": {
+    "estado": "OBSERVACIONES_COMUNICADAS",
+    "versiones": 1,
+    "revisiones": 1,
+    "formalizaciones": 1,
+    "comunicaciones": 1,
+    "historial": 5,
+    "outbox": 5,
+    "publicados": 0
+  },
+  "originalIntacto": true,
+  "pdfObservacionesIntacto": true,
+  "expedienteId": "1c079ca5-ccd8-4783-9fd3-5e375f033ac2",
+  "informeId": "eca6bba9-84df-4a03-b38b-5df0fca8a397",
+  "revisionId": "0bf24de3-ca2a-47f6-adb9-9b66f725e0b2",
+  "formalizacionId": "14a39923-7108-4f7f-93ca-aaf00c17469b",
+  "comunicacionId": "d2bf846c-0677-4536-9325-bc887dbe2000",
+  "nota": "Una solicitud tecnica, ocho escenarios HTTP esenciales. Comunicacion disponible en portal; no se envio correo, no implica lectura del estudiante. Sin regresion completa."
+}
