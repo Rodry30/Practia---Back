@@ -1,5 +1,7 @@
 # CU14 — Revisar informe
 
+> Actualización posterior: CU16 ya registra la conformidad del docente sobre la versión entregada. Ver [CU16](../CU16/README.md). CU13 y CU09 siguen pendientes; la evidencia original de esta entrega se conserva a continuación.
+
 > Actualización posterior: CU12 Formalizar observaciones ya está implementado. Ver [CU12](../CU12/README.md). La evidencia y el alcance originales de CU14 se conservan a continuación.
 
 Implementado el 13/12/2026. Actor: docente calificador asignado. Continúa CU11.

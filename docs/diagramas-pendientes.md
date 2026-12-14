@@ -438,3 +438,38 @@ docs/casos-de-uso/CU07-CU11-remisiones/README.md y evidencia del 13/12/2026.
   v3 disponible con revisión limpia. Una fila por expediente en bandejas de observaciones.
   No afirmar regresión completa o pruebas visuales extensas.
 - Próxima rama: CU16 conformidad del docente, CU13 validación de Comisión y CU09 constancia.
+
+
+## CU16 — Dar conformidad al informe por el docente (13/12/2026)
+
+Implementado. Mantener CU00–CU22, cinco contextos y estilo de ARCHIVOS PRACTIA:
+Arial, paleta, contenedores y alineación. Guardar .drawio y PNG/SVG cuando se dibuje.
+TA_2 no se modifica. Detalle/evidencia: docs/casos-de-uso/CU16/README.md y 2026-12-13.
+
+- Casos de uso: docente asignado inicia CU16 como resultado conforme de CU14; CU15
+  corresponde a la rama observada. No exigir adjuntar un PDF de observaciones en CU16.
+  Comisión recibe el resultado para CU13, todavía pendiente; Secretaría emitirá en CU09.
+- Secuencia: Docente → Angular → Gateway → ConformidadInformeController →
+  DarConformidadUseCase; validar JWT/versión última entregada/confirmación/estado;
+  verificar archivo existente; TX con bloqueo y relectura de versión y revisión;
+  guardar Revision CONFORME, estado, historial y outbox; commit y cargo. Comisión
+  consulta resultado. Alternativas: docente ajeno, versión anterior, sin confirmación,
+  integridad inválida, revisión observada existente, replay/simultáneos y conflicto.
+- Clases: Revision tiene resultado OBSERVADO/CONFORME, docente, versión, fecha y huella;
+  el comentario conforme usa el campo existente de texto. PDF de observaciones y
+  firmaDeclarada solo corresponden a OBSERVADO. CONFORME no crea otro documento,
+  adjunto ni firma. Una revisión por versión, sin sustituir resultados anteriores.
+  Agregar use case/controller de conformidad y operación guardarConformidad del repositorio.
+- Estados: informe PENDIENTE_REVISION → CONFORME_DOCENTE. Representar luego CU13
+  validación de Comisión y CU09 constancia como pendientes. No saltar directamente
+  a constancia ni confundir conformidad del docente con validación institucional.
+  Expediente BC02 permanece DERIVADO_COMISION.
+- C4/componentes/DDD: CU16 dentro de BC03 con su PostgreSQL y lectura de su área del
+  único storage. Sin nuevas llamadas entre contextos, proveedores o servicios de firma.
+- Evento InformeConformePorDocente queda en outbox. Publicación/correo pendientes;
+  no dibujar notificación externa efectiva o constancia generada por este paso.
+- Despliegue: migración BC03 V9 y actualización Docker de Evaluación y portal;
+  ruta POST de conformidad protegida para DOCENTE. Historial original conservado.
+- Trazabilidad: 5 unitarias y 10 HTTP esenciales correctos sobre una corrección v2;
+  una conformidad, actor y versión correctos, resultados no reemplazables, archivos
+  intactos. Sin regresión completa ni prueba visual extensa. Firma no certificada.

@@ -240,3 +240,13 @@ la última versión entregada y conserva las anteriores. Se verificaron dos cicl
 v1 observada, v2 remitida y revisada, v3 remitida; 5 unitarias y 10 HTTP esenciales
 correctos. Docker actualizado. Detalle: Practia - Back/docs/casos-de-uso/CU07-CU11-remisiones.
 Diagramas: docs/diagramas-pendientes.md. TA_2 sin cambios. Siguiente caso: CU16 conformidad.
+
+
+## CU16 — Conformidad del docente
+
+Evaluaciones → Revisar informe → Dar conformidad. Se confirma la última versión
+entregada y un comentario opcional, sin PDF adicional; queda CONFORME_DOCENTE,
+pendiente de validación CU13. Los originales y resultados previos se conservan.
+Cinco unitarias y diez escenarios HTTP esenciales correctos; Docker actualizado.
+Detalle: Practia - Back/docs/casos-de-uso/CU16. Diagramas: docs/diagramas-pendientes.md.
+TA_2 sin cambios. Siguiente caso: CU13 y luego CU09.

@@ -1,0 +1,87 @@
+{
+  "fecha": "2026-12-13T19:36:11.534647-05:00",
+  "total": 10,
+  "correctos": 10,
+  "pruebas": [
+    {
+      "prueba": "Conformidad sin sesion denegada",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "La Comision no da conformidad por el docente",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro docente de la misma Escuela no da conformidad",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Se exige confirmacion explicita",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "No permite dar conformidad sobre la version anterior",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Reintentos simultaneos registran una sola conformidad de version 2",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Replay conserva cargo y otra clave no reemplaza conformidad",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Comision consulta conformidad pendiente de validacion sin PDF ficticio",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Conformidad no se reemplaza por observaciones ni sigue formalizacion observada",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Informe conforme, original y seis requisitos se conservan intactos",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "persistencia": {
+    "estado": "CONFORME_DOCENTE",
+    "docenteId": "656c6bda-7780-4794-9883-5d09e0499548",
+    "versiones": 2,
+    "revisiones": 2,
+    "conformidades": 1,
+    "subsanaciones": 1,
+    "remisiones": 2,
+    "asignaciones": 1,
+    "historial": 9,
+    "outbox": 9,
+    "publicados": 0
+  },
+  "expedienteId": "2df58b87-d1c9-4495-a886-eb32088bf9d0",
+  "informeId": "4b957ac2-bf0f-49a7-89bb-3f6579d7478e",
+  "revisionId": "511c37b5-bbdc-4e0e-9be2-45613e92df7b",
+  "versionConformeId": "edbb8dd3-2287-4a8a-8d78-d1a6318afcef",
+  "documentosOriginalesConservados": 6,
+  "sinPdfConformidadNuevo": true,
+  "nota": "Una solicitud tecnica: v1 observada, v2 corregida y remitida recibe conformidad. Pendiente CU13, sin validar Comision ni emitir constancia. Sin regresion completa."
+}

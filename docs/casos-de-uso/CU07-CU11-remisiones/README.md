@@ -1,5 +1,7 @@
 # CU07/CU11 — Remisión del informe corregido
 
+> Actualización posterior: CU16 ya registra la conformidad del docente sobre la versión entregada. Ver [CU16](../CU16/README.md). CU13 y CU09 siguen pendientes; la evidencia original de esta entrega se conserva a continuación.
+
 Implementado el 13/12/2026. Extiende CU07 para la remisión de la corrección por
 Secretaría a la Comisión y CU11 para su envío por la Comisión al docente ya asignado.
 Continúa CU04/CU18. Se conservan los identificadores del catálogo; no se crea otro

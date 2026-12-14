@@ -13,7 +13,7 @@ import pe.edu.untels.practia.evaluacion.application.port.ArchivoInformePort;
  public RevisarInformeUseCase(EnvioInformeRepository e,RevisionInformeRepository r,ArchivoInformePort a,PlatformTransactionManager m){envios=e;repo=r;archivos=a;tx=new TransactionTemplate(m);}
  public record Contexto(UUID actor,UUID escuela){}
  public record Comando(UUID revisionId,UUID versionId,String observaciones,Boolean firmaDeclarada){}
- public record RevisionDto(UUID id,UUID versionId,UUID docenteId,String resultado,String observaciones,Instant creadaEn,String nombre,long tamanio,boolean firmaDeclarada){static RevisionDto desde(RevisionInforme r){return new RevisionDto(r.id(),r.versionId(),r.docenteId(),"OBSERVADO",r.observaciones(),r.creadaEn(),r.nombre(),r.tamanio(),r.firmaDeclarada());}}
+ public record RevisionDto(UUID id,UUID versionId,UUID docenteId,String resultado,String observaciones,Instant creadaEn,String nombre,long tamanio,boolean firmaDeclarada){static RevisionDto desde(RevisionInforme r){return new RevisionDto(r.id(),r.versionId(),r.docenteId(),r.resultado(),r.observaciones(),r.creadaEn(),r.nombre(),r.tamanio(),r.firmaDeclarada());}}
  public record Consulta(EnviarInformeUseCase.EnvioDto informe,RevisionDto revision){}
  public record Resultado(RevisionDto revision,boolean nuevo){}
  private AsignacionException noDisponible(){return new AsignacionException(404,"INFORME_NO_DISPONIBLE","El informe no está disponible para tu cuenta.");}
@@ -43,7 +43,7 @@ import pe.edu.untels.practia.evaluacion.application.port.ArchivoInformePort;
   });}catch(RuntimeException ex){if(nuevo[0]!=null)try{archivos.eliminar(nuevo[0]);}catch(RuntimeException cleanup){ex.addSuppressed(cleanup);}throw ex;}
  }
  public record Archivo(String nombre,byte[] contenido){}
- private Archivo archivo(EnvioInforme e){var r=repo.buscar(e.versionId()).orElseThrow(()->new AsignacionException(404,"REVISION_NO_DISPONIBLE","Esta versión todavía no tiene un PDF de observaciones registrado."));byte[] b=archivos.leer(r.ruta());if(b.length!=r.tamanio()||!EnviarInformeUseCase.hash(b).equals(r.sha256()))throw new AsignacionException(503,"ARCHIVO_NO_DISPONIBLE","No pudimos verificar el PDF de observaciones.");return new Archivo(r.nombre(),b);}
+ private Archivo archivo(EnvioInforme e){var r=repo.buscar(e.versionId()).orElseThrow(()->new AsignacionException(404,"REVISION_NO_DISPONIBLE","Esta versión todavía no tiene un PDF de observaciones registrado."));if(!"OBSERVADO".equals(r.resultado())||r.ruta()==null)throw new AsignacionException(404,"SIN_PDF_OBSERVACIONES","Esta revisión no tiene un PDF de observaciones.");byte[] b=archivos.leer(r.ruta());if(b.length!=r.tamanio()||!EnviarInformeUseCase.hash(b).equals(r.sha256()))throw new AsignacionException(503,"ARCHIVO_NO_DISPONIBLE","No pudimos verificar el PDF de observaciones.");return new Archivo(r.nombre(),b);}
  public Archivo descargarDocente(Contexto c,UUID informe){return archivo(docente(c,informe));}
  public Archivo descargarComision(Contexto c,UUID expediente){return archivo(envios.buscarEntregado(expediente,c.escuela()).orElseThrow(this::noDisponible));}
 }
