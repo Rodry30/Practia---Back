@@ -268,3 +268,12 @@ La sección Constancias permite consultar y descargar lo emitido. Requiere requi
 y validación de Comisión; conserva documentos, versiones y docente. Descarga del estudiante
 (CU05) pendiente. Detalle, evidencia e instrucciones de diagramas: backend docs/casos-de-uso/CU09/.
 TA_2 no fue modificado.
+
+
+### CU05 — Mis constancias
+
+El estudiante consulta y descarga sus constancias emitidas desde /constancias y el
+cargo de su solicitud. Acceso por titular y Escuela, PDF íntegro y privado, sin
+alterar documentos, versiones o la emisión. Sin servicios ni almacenamiento nuevos.
+Detalle, pruebas e instrucciones de diagramas en backend docs/casos-de-uso/CU05/.
+TA_2 sin cambios. La descarga de estudiante indicada como pendiente en CU09 ya está implementada.

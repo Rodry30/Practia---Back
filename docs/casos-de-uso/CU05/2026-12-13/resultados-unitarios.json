@@ -1,0 +1,13 @@
+{
+  "suite": "pe.edu.untels.practia.expedientes.ConsultarConstanciaEstudianteTest",
+  "total": 5,
+  "errores": 0,
+  "fallos": 0,
+  "pruebas": [
+    "hashDiferenteBloqueaPdfAlteradoAunqueElTamanoCoincida",
+    "paginaSeFiltraPorTitularYEscuelaYRechazaLimitesInvalidos",
+    "expedienteNoEmitidoNoPermiteDescargar",
+    "titularConsultaYDescargaElMismoPdfSinMutaciones",
+    "otroEstudianteUOtraEscuelaNoAccedenAlArchivo"
+  ]
+}

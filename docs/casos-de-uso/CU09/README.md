@@ -101,3 +101,9 @@ respaldo local al terminar. No se publicaron eventos ni se enviaron correos.
 
 Consultar la sección CU09 de ../../diagramas-pendientes.md. La siguiente funcionalidad
 es CU05: permitir al estudiante titular consultar y descargar la constancia emitida.
+
+
+## Continuidad CU05 (13/12/2026)
+
+La consulta y descarga del estudiante ya están implementadas; ver [CU05](../CU05/README.md).
+La evidencia original de CU09 se conserva como registro histórico.

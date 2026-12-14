@@ -538,3 +538,30 @@ existentes. Estas son instrucciones pendientes; no se modificó TA_2 ni se gener
   independiente. No crear dependencias cíclicas de arranque ni almacenamiento público.
 - UI: Informes validados → emitir número/PDF; bandeja Constancias → cargo y descarga
   Secretaría. Historial académico consultable después de emitir; CU05 sigue pendiente.
+
+
+## CU05 — Consulta y descarga del estudiante (13/12/2026)
+
+Mantener Arial, paleta, formas y alineación del material de ARCHIVOS PRACTIA.
+Guardar .drawio y exportación PNG/SVG cuando se dibuje. TA_2 no se modifica ahora.
+
+- Casos de uso: Estudiante ejecuta CU05 después de CU09; consultar sus constancias
+  y descargar el PDF definitivo emitido por Secretaría. CU05 no emite ni firma.
+- Secuencia: Estudiante → Angular Mis constancias → Gateway → BC02 controlador
+  ConstanciasEstudianteController → ConsultarConstanciaEstudianteUseCase → repositorios;
+  JWT ESTUDIANTE, propiedad/escuela, estado emitido, archivo local, tamaño y hash,
+  respuesta PDF privada y descarga blob. Alternativas 401/403, 404 común, 503 integridad.
+  Lista filtra titular/Escuela en SQL; descarga repetida sin cambios ni nuevos eventos.
+- Clases/componentes: nuevo use case y controlador de consulta, DTO mínimo y método
+  listarPropias en ConstanciaRepository/JDBC. Reutilizar ConstanciaEmitida y
+  ArchivoConstanciaPort; no añadir entidad Descarga o copia de la constancia.
+- Estados/actividad: CU09 deja CONSTANCIA_EMITIDA; CU05 permite consulta/descarga sin
+  cambiar el estado administrativo. BC03 continúa INFORME_VALIDADO. No añadir estado
+  ENTREGADO por un GET ni representar un correo enviado.
+- C4/DDD/despliegue: lectura en BC02 con su base y la subárea privada existente del
+  único volumen practia_files. Sin lectura remota a BC03, URL pública, nuevo storage
+  o servicio de descarga. Angular y Gateway mantienen sus despliegues existentes.
+- UI: Inicio/Constancias/cargo emitido → lista paginada → detalle → PDF. Dibujar estado
+  vacío, error y descarga en curso. Aclarar firma declarada, sin certificación criptográfica.
+- Trazabilidad: enlazar CU05 con emisión CU09, controles de titularidad y evidencia
+  docs/casos-de-uso/CU05/2026-12-13 (5 unitarias, 10 HTTP; sin prueba visual/regresión total).

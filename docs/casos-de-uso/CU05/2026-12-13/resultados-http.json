@@ -1,0 +1,80 @@
+{
+  "fecha": "2026-12-13T20:29:53.943619-05:00",
+  "total": 10,
+  "correctos": 10,
+  "pruebas": [
+    {
+      "prueba": "No expone una constancia antes de emitirse",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Descarga sin sesion denegada",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro rol no usa las rutas del estudiante",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Titular consulta metadatos minimos sin rutas ni datos internos",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Titular descarga el PDF emitido intacto y privado",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Bandeja paginada permite encontrar su constancia",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro estudiante de la misma Escuela no ve el expediente ni el PDF ni listado ajeno",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otra Escuela no accede al PDF",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Paginacion fuera de limites se rechaza",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Descarga repetida conserva expediente y evidencia sin nuevas emisiones",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "expedienteId": "56afff48-2792-40f1-be7d-68822613c7bb",
+  "informeId": "e01b4429-691b-41ab-8a2d-ebf6b11319bf",
+  "constanciaId": "695491f2-79a7-447d-9f3a-ce512bfa8b39",
+  "persistenciaBC02": {
+    "estado": "CONSTANCIA_EMITIDA",
+    "version": 3,
+    "documentos": 6,
+    "historial": 4,
+    "outbox": 4,
+    "constancias": 1
+  },
+  "pdfIdenticoAlEmitido": true,
+  "nota": "Una solicitud tecnica hasta CU09 para verificar CU05. Lecturas sin mutaciones. No correo, notificaciones externas ni firma criptografica."
+}
