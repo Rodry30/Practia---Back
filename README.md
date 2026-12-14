@@ -320,3 +320,10 @@ mediante /admin/operar, seleccionando usuario/Escuela con contexto firmado y aud
 aviso visible y retorno a su cuenta. Esta ampliación sustituye su restricción académica
 inicial. Detalle/pruebas: backend docs/casos-de-uso/CU24/ y CU23/OPERACION-GLOBAL.md.
 Diagramas pendientes guardados; TA_2 sin cambios. Quedan CU20–CU22 de IA.
+
+
+### Requisitos vigentes: cinco adjuntos
+
+La Guía de la Comisión (RQ-04) fue retirada del formulario y de la página de requisitos.
+Se adjuntan RQ-01/02/03/05/06; estructura REF-01 como consulta. Documentos históricos
+conservados. Detalle/evidencia en backend docs/ajustes/retirar-guia-comision/.

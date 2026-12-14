@@ -709,3 +709,8 @@ la limitación anterior del Administrador a gestión exclusiva de personal.
 - Evidencia: docs/casos-de-uso/CU24 y CU23/OPERACION-GLOBAL.md, 10 unitarias y 17 HTTP.
   Flujo administrativo hasta constancia y otra Escuela; sin prueba visual, validación
   de propiedad del correo, IA implementada o regresión completa.
+
+
+## Ajuste de requisitos: sin Guía de Comisión
+
+CU01/CU02/CU17: retirar RQ-04 del formulario y de referencias informativas. Ahora se adjuntan RQ-01/02/03/05/06; REF-01 sigue como estructura de consulta. No renumerar códigos ni borrar evidencia histórica. Detalle y pruebas en docs/ajustes/retirar-guia-comision/. Mantener estilo de ARCHIVOS PRACTIA; TA_2 sin cambios.

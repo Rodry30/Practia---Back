@@ -1,3 +1,5 @@
+> Actualización: la Guía de la Comisión fue retirada. Ahora se exigen cinco adjuntos; ver [ajuste vigente](../../ajustes/retirar-guia-comision/README.md). La evidencia original se conserva como historial.
+
 # CU01 — Consultar requisitos y formatos
 
 Implementado el 13/12/2026 en Expedientes y Constancias (BC-02).

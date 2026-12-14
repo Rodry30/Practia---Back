@@ -14,7 +14,7 @@ public class JdbcCatalogoRequisitosRepository implements CatalogoRequisitosRepos
         var catalogos=jdbc.query("SELECT * FROM catalogo_requisitos WHERE escuela_id=?",(rs,n)->new CatalogoRequisitos(rs.getObject("id",UUID.class),rs.getObject("escuela_id",UUID.class),rs.getString("escuela_nombre"),rs.getString("version"),CatalogoRequisitos.Estado.valueOf(rs.getString("estado")),rs.getString("fuente"),rs.getTimestamp("actualizado_en").toInstant(),List.of()),escuelaId);
         if(catalogos.isEmpty())return Optional.empty();
         var c=catalogos.getFirst();
-        var requisitos=jdbc.query("SELECT * FROM requisito_documental WHERE catalogo_id=? ORDER BY orden",(rs,n)->new RequisitoDocumental(rs.getObject("id",UUID.class),rs.getString("codigo"),rs.getString("nombre"),rs.getString("descripcion"),rs.getInt("orden"),rs.getString("formato_referencia"),rs.getString("formato_nombre")),c.id());
+        var requisitos=jdbc.query("SELECT * FROM requisito_documental WHERE catalogo_id=? AND activo ORDER BY orden",(rs,n)->new RequisitoDocumental(rs.getObject("id",UUID.class),rs.getString("codigo"),rs.getString("nombre"),rs.getString("descripcion"),rs.getInt("orden"),rs.getString("formato_referencia"),rs.getString("formato_nombre")),c.id());
         return Optional.of(new CatalogoRequisitos(c.id(),c.escuelaId(),c.escuelaNombre(),c.version(),c.estado(),c.fuente(),c.actualizadoEn(),requisitos));
     }
 }

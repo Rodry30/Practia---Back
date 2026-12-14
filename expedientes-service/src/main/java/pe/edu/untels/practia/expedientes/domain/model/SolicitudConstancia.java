@@ -12,6 +12,6 @@ public record SolicitudConstancia(UUID id,String numero,UUID estudianteId,UUID e
  public static void validarAdjuntos(List<String> tipos,Politica politica) {
   if(tipos==null||tipos.size()!=politica.tiposRequeridos().size()
     ||new HashSet<>(tipos).size()!=tipos.size()||!new HashSet<>(tipos).equals(new HashSet<>(politica.tiposRequeridos())))
-    throw new IllegalArgumentException("Adjunta una vez cada uno de los seis requisitos de la lista vigente.");
+    throw new IllegalArgumentException("Adjunta una vez cada uno de los requisitos de la lista vigente.");
  }
 }

@@ -1,0 +1,35 @@
+{
+  "total": 5,
+  "correctos": 5,
+  "pruebas": [
+    {
+      "prueba": "Catalogo y formulario sin RQ-04, conservan cinco adjuntos e informe RQ-03",
+      "estado": 200,
+      "correcto": true
+    },
+    {
+      "prueba": "Sigue exigiendo los otros requisitos",
+      "estado": 400,
+      "correcto": true
+    },
+    {
+      "prueba": "Formulario con politica antigua pide actualizar",
+      "estado": 409,
+      "correcto": true
+    },
+    {
+      "prueba": "La guia ya no se admite como requisito adicional",
+      "estado": 400,
+      "correcto": true
+    },
+    {
+      "prueba": "Solicitud valida con cinco PDF sin guia",
+      "estado": 201,
+      "correcto": true
+    }
+  ],
+  "compilacionDockerJavaAngular": true,
+  "fixtureRetiradaConRespaldo": true,
+  "documentosNuevos": 5,
+  "fuenteEstructuraConservada": true
+}
