@@ -510,3 +510,31 @@ TA_2 no se modifica. Referencia: docs/casos-de-uso/CU13/README.md y evidencia 20
 - Evidencia: 5 unitarias y 10 HTTP esenciales; una validación sobre v2 conforme,
   firmado separado, originales intactos, replay sin duplicado. No afirmar firma auténtica,
   prueba visual extensa, regresión completa o emisión de constancia.
+
+
+## CU09 — Emisión de constancia (13/12/2026)
+
+Conservar tipografía Arial, colores, actores, límites y distribución de los diagramas
+existentes. Estas son instrucciones pendientes; no se modificó TA_2 ni se generaron imágenes.
+
+- Casos de uso: Secretaría ejecuta CU09 después de CU13. Registrar número oficial,
+  adjuntar PDF definitivo y confirmar emisión. Estudiante descarga por CU05, aún pendiente.
+- Actividad/estados: requisitos conformes + derivación + informe validado → emisión.
+  BC02 DERIVADO_COMISION → CONSTANCIA_EMITIDA; BC03 permanece INFORME_VALIDADO.
+  Mantener la subsanación como envío de nueva versión del informe, sin reenviar requisitos.
+- Clases: ConstanciaEmitida en BC02, relación única con Expediente y metadatos del PDF;
+  snapshot de validacionId/versionInformeId/revisionConformeId/comisionId/docenteId/hash.
+  Referencias lógicas hacia BC03, sin relaciones SQL entre bases. Añadir puertos
+  ValidacionParaConstanciaPort, ArchivoConstanciaPort y ConstanciaRepository.
+- Secuencia: Secretaría → Angular → Gateway → BC02; autorización y requisitos;
+  BC02 → BC03 con JWT para validar antecedentes y descargar firmado antes de la
+  transacción local; bloqueo expediente, control versión/idempotencia, guardar PDF,
+  constancia, historial y outbox, commit y cargo. Mostrar replay 200, creación 201,
+  conflicto 409 y compensación del archivo nuevo en rollback. No dibujar correo enviado.
+- C4 nivel 2/componentes: BC02 consume validación de BC03 por REST con su adaptador.
+  Misma infraestructura PostgreSQL por contextos y volumen privado único, subárea
+  expedientes/constancias. No añadir un servicio de generación PDF o firma certificada.
+- Despliegue: EVALUACION_URL en expedientes-service y montaje ya existente; frontend
+  independiente. No crear dependencias cíclicas de arranque ni almacenamiento público.
+- UI: Informes validados → emitir número/PDF; bandeja Constancias → cargo y descarga
+  Secretaría. Historial académico consultable después de emitir; CU05 sigue pendiente.

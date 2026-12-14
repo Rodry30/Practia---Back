@@ -1,0 +1,29 @@
+{
+  "total": 6,
+  "errores": 0,
+  "fallos": 0,
+  "suites": [
+    {
+      "suite": "pe.edu.untels.practia.expedientes.EmitirConstanciaTest",
+      "total": 5,
+      "errores": 0,
+      "fallos": 0,
+      "pruebas": [
+        "emiteConValidacionYRequisitosSinModificarOriginales",
+        "otraEscuelaODependenciaCaidaNoEmiten",
+        "requisitosIncompletosNoConsultanValidacionNiEmiten",
+        "errorSqlRetiraSoloPdfNuevo",
+        "replayNoDuplicaNiReemplazaConstancia"
+      ]
+    },
+    {
+      "suite": "pe.edu.untels.practia.evaluacion.AsignarCalificadorTest",
+      "total": 1,
+      "errores": 0,
+      "fallos": 0,
+      "pruebas": [
+        "consultaHistoricaConservaAsignacionTrasEmision"
+      ]
+    }
+  ]
+}

@@ -162,3 +162,10 @@ Evidencia: carpeta 2026-12-13 de este caso.
 Siguiente caso: CU09 Emitir constancia por Secretaría, a partir de esta validación y
 la conformidad de requisitos de CU06. Después, CU05 permitirá descargar la constancia
 al estudiante. Instrucciones de diagramas: docs/diagramas-pendientes.md.
+
+
+## Continuidad CU09 (13/12/2026)
+
+La emisión posterior ya está implementada en BC02; ver [CU09](../CU09/README.md).
+El informe académico conserva INFORME_VALIDADO mientras el expediente administrativo
+pasa a CONSTANCIA_EMITIDA. La evidencia anterior de CU13 se conserva como registro histórico.

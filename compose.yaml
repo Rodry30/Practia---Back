@@ -78,6 +78,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/expedientes_db
       DB_USER: expedientes_app
       DB_PASSWORD: ${EXPEDIENTES_DB_PASSWORD:?Configura EXPEDIENTES_DB_PASSWORD}
+      EVALUACION_URL: http://evaluacion-service:8083
       CATALOGO_DEMO_ENABLED: ${DEMO_ENABLED:-false}
       STORAGE_ROOT: /app/archivos
     volumes:

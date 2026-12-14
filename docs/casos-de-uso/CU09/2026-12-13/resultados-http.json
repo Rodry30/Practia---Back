@@ -1,0 +1,91 @@
+{
+  "fecha": "2026-12-13T20:17:37.730176-05:00",
+  "total": 11,
+  "correctos": 11,
+  "pruebas": [
+    {
+      "prueba": "No emite sin validacion de Comision verificada por REST",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Un docente no puede emitir por Secretaria",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Secretaria de otra Escuela no emite",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "La emision exige declaracion del PDF definitivo",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "No emite con version obsoleta del expediente",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Consulta integra requisitos locales y validacion academica sin compartir bases",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Reintentos simultaneos emiten una sola constancia y PDF",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Replay conserva el cargo y otra clave no reemplaza la constancia",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Secretaria descarga el PDF intacto y consulta cargo y listado",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Expediente emitido conserva los seis documentos y la version conforme; CU05 sigue separado",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "La Comision conserva acceso a la asignacion historica tras emitir",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "persistenciaBC02": {
+    "estado": "CONSTANCIA_EMITIDA",
+    "version": 3,
+    "constancias": 1,
+    "historial": 4,
+    "outbox": 4,
+    "publicados": 0,
+    "validacionId": "e17fdda6-6bef-404a-8f42-0e3862613252",
+    "hashInformeValidado": "d3d5db304499e2ea0b9cdf804047f106e542cbd944729136349327482805d848"
+  },
+  "estadoBC03": "INFORME_VALIDADO",
+  "expedienteId": "0f7d7c14-71b1-4d85-bb2f-72182d48aa46",
+  "informeId": "c4b4ff22-947f-4a0b-89c1-325d49f2a5d0",
+  "constanciaId": "b029f1a5-f4eb-473f-ae6e-e1c0a1543682",
+  "documentosOriginalesConservados": 6,
+  "pdfConstanciaIntacto": true,
+  "integracionRESTVerificada": true,
+  "nota": "Una solicitud tecnica completa hasta emision. Numero y PDF de prueba sin validez institucional; firmas declaradas. No se generaron formatos oficiales ni se envio correo. CU05 pendiente; sin regresion completa."
+}

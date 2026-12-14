@@ -259,3 +259,12 @@ Conserva el original y deja INFORME_VALIDADO; Secretaría consulta Informes vali
 y descarga el firmado para continuar CU09. Firmas declaradas, sin certificación automática.
 Cinco unitarias y diez HTTP esenciales correctos; Docker actualizado. Detalle:
 Practia - Back/docs/casos-de-uso/CU13. Diagramas: docs/diagramas-pendientes.md. TA_2 sin cambios.
+
+
+### CU09 — Emisión de constancia
+
+Secretaría registra el número oficial y adjunta el PDF definitivo desde Informes validados.
+La sección Constancias permite consultar y descargar lo emitido. Requiere requisitos conformes
+y validación de Comisión; conserva documentos, versiones y docente. Descarga del estudiante
+(CU05) pendiente. Detalle, evidencia e instrucciones de diagramas: backend docs/casos-de-uso/CU09/.
+TA_2 no fue modificado.
