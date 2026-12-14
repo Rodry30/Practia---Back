@@ -33,4 +33,9 @@ practia:
     issuer: ${JWT_ISSUER:practia}
     jwk-set-uri: ${JWK_SET_URI:http://localhost:8081/api/auth/jwks.json}
   ai:
-    provider: ${AI_PROVIDER:simulated}
+    provider: ${AI_PROVIDER:openai}
+    api-key: ${OPENAI_API_KEY:}
+    model: ${AI_MODEL:}
+    base-url: ${AI_BASE_URL:https://api.openai.com/v1}
+  clients:
+    evaluacion: ${EVALUACION_URL:http://localhost:8083}

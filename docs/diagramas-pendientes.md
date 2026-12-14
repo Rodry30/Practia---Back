@@ -714,3 +714,44 @@ la limitación anterior del Administrador a gestión exclusiva de personal.
 ## Ajuste de requisitos: sin Guía de Comisión
 
 CU01/CU02/CU17: retirar RQ-04 del formulario y de referencias informativas. Ahora se adjuntan RQ-01/02/03/05/06; REF-01 sigue como estructura de consulta. No renumerar códigos ni borrar evidencia histórica. Detalle y pruebas en docs/ajustes/retirar-guia-comision/. Mantener estilo de ARCHIVOS PRACTIA; TA_2 sin cambios.
+
+
+## CU20/CU21/CU22 — Revisión asistida real configurable (13/12/2026)
+
+Mantener Arial/paleta/formas de ARCHIVOS PRACTIA. No modificar TA_2 ahora; al dibujar
+guardar .drawio y PNG/SVG. Eliminar referencias a IA operativa simulada de la versión final.
+
+- Casos de uso: Docente asignado solicita CU20 para versión recibida pendiente, consulta
+  CU21 y opcionalmente selecciona/adapta en CU22. Administrador entra por contexto Docente.
+  IA es apoyo; CU14/CU15 y CU16 siguen siendo decisiones humanas independientes.
+- CU20 secuencia: Angular→Gateway→BC03 permiso/versión→BC05; config/confirmación,
+  BC05→BC03 consulta/descarga JWT, extraer PDF/hash/snapshot, TX PENDIENTE, respuesta202.
+  Worker reclama, EN_PROCESO→proveedor fuera TX→validar salida→COMPLETADO/hallazgos/outbox
+  o FALLIDO. Añadir fallos de PDF, ausencia de clave, rechazo/incompleto y timeout.
+- Trabajo durable: cola PostgreSQL BC05, FOR UPDATE SKIP LOCKED, intento_id, máximo3,
+  reintento manual y lease5min. No dibujar Rabbit como transporte de trabajo implementado;
+  Rabbit y la publicación de eventos permanecen pendientes de integración de outbox.
+- CU21: consulta visible cada5s mientras pendiente; estado/error/versión/proveedor/modelo,
+  hallazgos y referencia sugerida por verificar. Versiones antiguas solo consulta.
+- CU22 secuencia: IDs de hallazgos/versión/texto adaptado/confirmación→BC03→BC05 resultado;
+  validar COMPLETADO/hash/pertenencia, bloqueo y borrador con snapshot. CU14 guarda PDF
+  firmado/revisión y vincula incorporacionIaId en misma TX. Error de vínculo revierte
+  revisión y retira PDF nuevo. Comisión consulta solo procedencia vinculada formalmente.
+- Clases: AnalisisPreliminar, HallazgoIa (BC05), estados/metadata/hash/texto temporal,
+  RevisionIaPort/OpenAiRevisionAdapter/TextoInformePdf/Worker. BC03 AnalisisIaPort/adapter,
+  RevisionAsistidaUseCase e IncorporacionHallazgosIa con relación local versión/revisión.
+  Referencia al análisis por UUID/snapshot, sin FK o SQL entre contextos.
+- C4/DDD: BC03 orquesta; BC05 procesa en su base, consume PDF autorizado por REST y
+  proveedor externo OpenAI por HTTPS. BC05 sin montaje de archivos ni puerto público.
+  PDF original sigue en la subárea de informes del único volumen. Clave solo backend.
+- Despliegue: V12 BC03/V2 BC05; ASISTENCIA_IA_URL, EVALUACION_URL, AI_PROVIDER=openai,
+  OPENAI_API_KEY/AI_MODEL pendientes, base URL configurable. BC05 red edge para salida,
+  sin port mapping. No dibujar clave real en configuraciones o figuras.
+- Criterios: generales-v1/revision-v1, no rúbrica oficial ni Guía retirada como requisito.
+  Hasta100páginas/100000caracteres, sin OCR. No representar verificación de firmas,
+  plagio, generación de PDF firmado o aprobación automática.
+- UI: Asistente→informe→confirmar envío→estado/hallazgos→elegir/adaptar→usar borrador
+  con aviso de reemplazo→editar→adjuntar PDF firmado→registrar. Manual sigue disponible
+  sin IA. Mostrar proveedor pendiente de configuración; no inventar resultados.
+- Trazabilidad: docs/casos-de-uso/CU20-CU21-CU22. 8 unitarias,16 HTTP y1 worker aislado;
+  sin llamada real OpenAI, prueba visual o regresión completa. Credenciales reales pendientes.

@@ -1,0 +1,16 @@
+{
+  "unitarias": 8,
+  "httpAplicacion": 16,
+  "workerAisladoCompleto": 1,
+  "compilacionJava21Docker": true,
+  "compilacionAngularProduccion": true,
+  "llamadasRealesOpenAI": 0,
+  "proveedorRealPendienteClaveYModelo": true,
+  "resultadoConsultaIncorporacionHTTP": "Fixture PRUEBA_HTTP, nunca respuesta real del modelo",
+  "cuentasTecnicasRetiradas": 5,
+  "solicitudesTecnicasRetiradas": 1,
+  "archivosRespaldadosYRetirados": 7,
+  "workerBaseYContenedorTemporalesRetirados": true,
+  "regresionCompletaEjecutada": false,
+  "pruebaVisualNavegadorRealizada": false
+}

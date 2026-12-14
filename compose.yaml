@@ -111,6 +111,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/evaluacion_db
       DB_USER: evaluacion_app
       IDENTIDAD_URL: http://identidad-service:8081
+      ASISTENCIA_IA_URL: http://asistencia-ia-service:8085
       EXPEDIENTES_URL: http://expedientes-service:8082
       DB_PASSWORD: ${EVALUACION_DB_PASSWORD:?Configura EVALUACION_DB_PASSWORD}
       STORAGE_ROOT: /app/archivos
@@ -158,7 +159,11 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/asistencia_ia_db
       DB_USER: asistenciaia_app
       DB_PASSWORD: ${ASISTENCIA_IA_DB_PASSWORD:?Configura ASISTENCIA_IA_DB_PASSWORD}
-      AI_PROVIDER: ${AI_PROVIDER:-simulated}
+      AI_PROVIDER: ${AI_PROVIDER:-openai}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      EVALUACION_URL: http://evaluacion-service:8083
     depends_on:
       postgres:
         condition: service_healthy
@@ -166,7 +171,7 @@ services:
         condition: service_healthy
       identidad-service:
         condition: service_started
-    networks: [internal]
+    networks: [internal, edge]
     restart: unless-stopped
   api-gateway:
     build:

@@ -1,0 +1,112 @@
+{
+  "fecha": "2026-12-13T22:43:06.080780-05:00",
+  "total": 16,
+  "correctos": 16,
+  "pruebas": [
+    {
+      "prueba": "Sin sesion no se consultan analisis",
+      "esperado": 401,
+      "obtenido": 401,
+      "correcto": true
+    },
+    {
+      "prueba": "Estudiante y Comision no consultan el analisis privado del docente",
+      "esperado": 403,
+      "obtenido": 403,
+      "correcto": true
+    },
+    {
+      "prueba": "Otro docente no obtiene resultados del informe ajeno",
+      "esperado": 404,
+      "obtenido": 404,
+      "correcto": true
+    },
+    {
+      "prueba": "CU21 distingue proveedor real pendiente de configuracion y cero analisis",
+      "esperado": 200,
+      "obtenido": 200,
+      "correcto": true
+    },
+    {
+      "prueba": "CU20 exige confirmacion explicita del envio de texto",
+      "esperado": 400,
+      "obtenido": 400,
+      "correcto": true
+    },
+    {
+      "prueba": "CU20 rechaza version obsoleta antes de analizar",
+      "esperado": 409,
+      "obtenido": 409,
+      "correcto": true
+    },
+    {
+      "prueba": "Sin clave ni modelo no genera analisis ni simulacion",
+      "esperado": 503,
+      "obtenido": 503,
+      "correcto": true
+    },
+    {
+      "prueba": "CU21 recupera resultado versionado y hallazgos sin exponer texto del documento",
+      "esperado": 200,
+      "obtenido": 200,
+      "correcto": true
+    },
+    {
+      "prueba": "CU22 rechaza hallazgos de otro analisis",
+      "esperado": 400,
+      "obtenido": 400,
+      "correcto": true
+    },
+    {
+      "prueba": "CU22 requiere confirmacion humana",
+      "esperado": 400,
+      "obtenido": 400,
+      "correcto": true
+    },
+    {
+      "prueba": "CU22 conserva seleccion como borrador y el informe sigue pendiente",
+      "esperado": 200,
+      "obtenido": 200,
+      "correcto": true
+    },
+    {
+      "prueba": "Replay de seleccion no duplica y otros datos no la reemplazan",
+      "esperado": 200,
+      "obtenido": 200,
+      "correcto": true
+    },
+    {
+      "prueba": "Seleccion ajena revierte revision y conserva borrador sin vinculo",
+      "esperado": 409,
+      "obtenido": 409,
+      "correcto": true
+    },
+    {
+      "prueba": "Registro formal vincula hallazgos a revision con PDF firmado separado",
+      "esperado": 201,
+      "obtenido": 201,
+      "correcto": true
+    },
+    {
+      "prueba": "Comision consulta procedencia formal y el PDF original queda intacto",
+      "esperado": 200,
+      "obtenido": 200,
+      "correcto": true
+    },
+    {
+      "prueba": "Resultado registrado impide nuevas solicitudes e incorporaciones",
+      "esperado": 409,
+      "obtenido": 409,
+      "correcto": true
+    }
+  ],
+  "expedienteId": "80df8b0d-6295-4281-8963-62f9d0de99bc",
+  "informeId": "786f8e71-fe86-463c-8f21-7adb2f1783df",
+  "analisisId": "dd6c7b31-f936-457b-be51-34c868547d82",
+  "versionId": "26a1bff4-0cac-4321-8f8d-a10cf0b7d54f",
+  "incorporacionId": "5610316a-771c-475f-9598-0bb50bb0a681",
+  "revisionId": "2587d06f-9e74-49ab-82ac-4741a8036162",
+  "documentosIniciales": 5,
+  "llamadasRealesProveedor": 0,
+  "resultadoIaUsadoEnHTTP": "Fixture completada PRUEBA_HTTP insertada para validar consulta e incorporacion; no resultado real de IA. Contrato HTTP proveedor probado solo con servidor local en unitarias."
+}

@@ -5,4 +5,5 @@ public interface RevisionInformeRepository {
  Optional<RevisionInforme> buscar(UUID version);
  void guardarConformidad(RevisionInforme revision,UUID informe,UUID escuela);
  void guardar(RevisionInforme revision,UUID informe,UUID escuela);
+ void vincularIa(UUID version,UUID revision,UUID docente,UUID incorporacion,String resumen);
 }

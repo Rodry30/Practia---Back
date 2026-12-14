@@ -1,0 +1,12 @@
+package pe.edu.untels.practia.evaluacion.interfaces.rest;
+import java.util.*;import org.springframework.http.*;import org.springframework.web.bind.annotation.*;import org.springframework.security.core.annotation.AuthenticationPrincipal;import org.springframework.security.oauth2.jwt.Jwt;
+import pe.edu.untels.practia.evaluacion.application.usecase.*;import pe.edu.untels.practia.evaluacion.application.port.AnalisisIaPort;
+@RestController public class RevisionAsistidaController {
+ private final RevisionAsistidaUseCase caso;public RevisionAsistidaController(RevisionAsistidaUseCase c){caso=c;}
+ private RevisionAsistidaUseCase.Contexto ctx(Jwt j){var c=EnvioInformeController.contexto(j,"DOCENTE");return new RevisionAsistidaUseCase.Contexto(c.actor(),c.escuela(),j.getTokenValue());}
+ @GetMapping("/api/evaluacion/docente/informes/{id}/ia") public ResponseEntity<RevisionAsistidaUseCase.Consulta> consultar(@AuthenticationPrincipal Jwt j,@PathVariable UUID id){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(caso.consultar(ctx(j),id));}
+ @PostMapping("/api/evaluacion/docente/informes/{id}/ia") public ResponseEntity<AnalisisIaPort.Analisis> solicitar(@AuthenticationPrincipal Jwt j,@PathVariable UUID id,@RequestBody RevisionAsistidaUseCase.Solicitud cmd){return ResponseEntity.accepted().cacheControl(CacheControl.noStore()).body(caso.solicitar(ctx(j),id,cmd));}
+ @PostMapping("/api/evaluacion/docente/informes/{id}/ia/{analisis}/reintento") public ResponseEntity<AnalisisIaPort.Analisis> reintentar(@AuthenticationPrincipal Jwt j,@PathVariable UUID id,@PathVariable UUID analisis){return ResponseEntity.accepted().cacheControl(CacheControl.noStore()).body(caso.reintentar(ctx(j),id,analisis));}
+ @PostMapping("/api/evaluacion/docente/informes/{id}/ia/incorporaciones") public ResponseEntity<RevisionAsistidaUseCase.Incorporacion> seleccionar(@AuthenticationPrincipal Jwt j,@PathVariable UUID id,@RequestBody RevisionAsistidaUseCase.Seleccion cmd){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(caso.seleccionar(ctx(j),id,cmd));}
+ @GetMapping("/api/evaluacion/comision/expedientes/{id}/revision/ia") public ResponseEntity<RevisionAsistidaUseCase.Incorporacion> procedencia(@AuthenticationPrincipal Jwt j,@PathVariable UUID id){var c=EnvioInformeController.contexto(j,"COMISION");return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(caso.procedenciaComision(id,c.escuela()));}
+}

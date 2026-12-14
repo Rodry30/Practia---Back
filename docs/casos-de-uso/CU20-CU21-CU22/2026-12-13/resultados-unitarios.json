@@ -1,0 +1,31 @@
+{
+  "total": 8,
+  "errores": 0,
+  "fallos": 0,
+  "suites": [
+    {
+      "suite": "pe.edu.untels.practia.evaluacion.RevisionAsistidaTest",
+      "total": 3,
+      "errores": 0,
+      "fallos": 0,
+      "pruebas": [
+        "otroDocenteNoConsultaAnalisis",
+        "hashDistintoBloqueaHallazgosSinGuardarBorrador",
+        "versionAntiguaNoSolicitaNiIncorpora"
+      ]
+    },
+    {
+      "suite": "pe.edu.untels.practia.asistenciaia.AnalisisRealAdapterTest",
+      "total": 5,
+      "errores": 0,
+      "fallos": 0,
+      "pruebas": [
+        "sinClaveOModeloNoInventaAnalisis",
+        "rechazaRespuestaIncompletaOConHallazgoFueraDeCriterios",
+        "extraeTextoConPaginaSinAlterarPdf",
+        "pdfSinTextoOInvalidoRequiereRevisionManual",
+        "contratoResponsesSeCompruebaEnServidorLocalSinGastarApi"
+      ]
+    }
+  ]
+}

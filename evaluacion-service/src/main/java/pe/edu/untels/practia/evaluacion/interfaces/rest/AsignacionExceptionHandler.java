@@ -5,7 +5,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.dao.*;
 import pe.edu.untels.practia.evaluacion.application.usecase.AsignacionException;
-@RestControllerAdvice(assignableTypes={AsignacionCalificadorController.class,EnvioInformeController.class,InformesDocenteController.class,RevisionInformeController.class,FormalizacionObservacionesController.class,ComunicacionObservacionesController.class,SubsanacionInformeController.class,RemisionSubsanacionController.class,ConformidadInformeController.class,ValidacionInformeController.class,SeguimientoInformeController.class,ChatInformeController.class})
+@RestControllerAdvice(assignableTypes={AsignacionCalificadorController.class,EnvioInformeController.class,InformesDocenteController.class,RevisionInformeController.class,FormalizacionObservacionesController.class,ComunicacionObservacionesController.class,SubsanacionInformeController.class,RemisionSubsanacionController.class,ConformidadInformeController.class,ValidacionInformeController.class,SeguimientoInformeController.class,ChatInformeController.class,RevisionAsistidaController.class})
 public class AsignacionExceptionHandler {
  public record ErrorDto(String codigo,String mensaje) {}
  private ResponseEntity<ErrorDto> error(int status,String codigo,String mensaje){return ResponseEntity.status(status).cacheControl(CacheControl.noStore()).body(new ErrorDto(codigo,mensaje));}

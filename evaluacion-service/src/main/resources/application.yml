@@ -34,6 +34,7 @@ management:
       show-details: never
 practia:
   clients:
+    asistencia-ia: ${ASISTENCIA_IA_URL:http://localhost:8085}
     identidad: ${IDENTIDAD_URL:http://localhost:8081}
     expedientes: ${EXPEDIENTES_URL:http://localhost:8082}
   security:

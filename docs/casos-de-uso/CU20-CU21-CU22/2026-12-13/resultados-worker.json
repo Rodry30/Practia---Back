@@ -1,0 +1,15 @@
+{
+  "pruebas": 1,
+  "correctos": 1,
+  "proveedor": "Servidor HTTP local, no OpenAI real",
+  "creacionPdfExtraccionColaWorkerConsultaReplay": true,
+  "persistencia": {
+    "estado": "COMPLETADO",
+    "intentos": 2,
+    "textoBorrado": true,
+    "hallazgos": 1,
+    "outbox": 1
+  },
+  "llamadasRealesProveedor": 0,
+  "contenedorYBaseAisladosRetirados": true
+}
