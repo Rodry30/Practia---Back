@@ -1,0 +1,14 @@
+{
+  "unitarias": 5,
+  "http": 12,
+  "compilacionJava21Docker": true,
+  "compilacionAngularProduccion": true,
+  "consultasSinMutaciones": true,
+  "observacionesSoloTrasCU08": true,
+  "fixturesRetiradas": 1,
+  "cuentasTecnicasRetiradas": 1,
+  "archivosRespaldadosYRetirados": 8,
+  "regresionCompletaEjecutada": false,
+  "pruebaVisualNavegadorRealizada": false,
+  "indisponibilidadBC03ProbadaPorHTTP": false
+}

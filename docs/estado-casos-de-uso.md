@@ -1,0 +1,36 @@
+# Estado actual de casos de uso — Practia
+
+Actualizado el 13/12/2026 después de CU03. Implementado significa alcance de negocio
+documentado y comprobado en cada entrega, sin implicar puesta en producción o avisos externos.
+Las referencias a pendientes en entregas antiguas se conservan como registro histórico.
+
+| CU | Funcionalidad | Estado |
+|---|---|---|
+| CU00 | Iniciar sesión | Implementado |
+| CU01 | Consultar requisitos y formatos | Implementado; formatos oficiales pendientes de provisión |
+| CU02 / CU17 | Presentar solicitud y adjuntar expediente completo | Implementado |
+| CU03 | Consultar estado y observaciones | Implementado |
+| CU04 / CU18 | Subsanar informe adjuntando solo nueva versión | Implementado |
+| CU05 | Descargar constancia emitida | Implementado |
+| CU06 | Revisar requisitos del expediente | Implementado |
+| CU07 | Derivar expediente a Comisión | Implementado, incluida remisión de correcciones |
+| CU08 | Comunicar observaciones al estudiante | Implementado en portal; correo pendiente |
+| CU09 | Emitir y poner a disposición constancia | Implementado con número y PDF oficial aportados por Secretaría |
+| CU10 | Asignar docente calificador | Implementado |
+| CU11 | Derivar informe al docente asignado | Implementado, incluidas correcciones |
+| CU12 | Registrar observaciones formalizadas por Comisión | Implementado |
+| CU13 | Registrar validación de Comisión | Implementado |
+| CU14 / CU15 | Revisar informe y registrar observaciones | Implementado con PDF de observaciones firmado declarado |
+| CU16 | Registrar conformidad del informe | Implementado |
+| CU19 | Intercambiar mensajes sobre el informe | Pendiente |
+| CU20 | Solicitar revisión preliminar con IA | Pendiente |
+| CU21 | Consultar análisis preliminar de IA | Pendiente |
+| CU22 | Incorporar hallazgos de IA a revisión formal | Pendiente |
+
+Total CU00–CU22: 19 con alcance principal implementado, 4 pendientes.
+Orden siguiente: CU19 → CU20/CU21 → CU22.
+
+Complementos pendientes: publicación outbox/consumo idempotente, entrega de notificaciones,
+proveedor real de IA y su configuración, formatos oficiales, configuración de despliegue
+productivo. Firmas registradas como declaración/PDF; no certificación criptográfica.
+TA_2 no se modifica; figuras pendientes registradas en diagramas-pendientes.md.

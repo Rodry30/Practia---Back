@@ -9,7 +9,7 @@ import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.dao.DataAccessException;
 import java.io.IOException;
 import pe.edu.untels.practia.expedientes.application.usecase.SolicitudException;
-@RestControllerAdvice(assignableTypes={SolicitudesController.class,SecretariaExpedientesController.class,ComisionExpedientesController.class,ConstanciasSecretariaController.class,ConstanciasEstudianteController.class})
+@RestControllerAdvice(assignableTypes={SolicitudesController.class,SecretariaExpedientesController.class,ComisionExpedientesController.class,ConstanciasSecretariaController.class,ConstanciasEstudianteController.class,SeguimientoSolicitudController.class})
 public class SolicitudExceptionHandler {
  public record ErrorDto(String codigo,String mensaje) {}
  private ResponseEntity<ErrorDto> error(int status,String code,String message){return ResponseEntity.status(status).cacheControl(CacheControl.noStore()).body(new ErrorDto(code,message));}

@@ -565,3 +565,35 @@ Guardar .drawio y exportación PNG/SVG cuando se dibuje. TA_2 no se modifica aho
   vacío, error y descarga en curso. Aclarar firma declarada, sin certificación criptográfica.
 - Trazabilidad: enlazar CU05 con emisión CU09, controles de titularidad y evidencia
   docs/casos-de-uso/CU05/2026-12-13 (5 unitarias, 10 HTTP; sin prueba visual/regresión total).
+
+
+## CU03 — Consultar estado y observaciones (13/12/2026)
+
+Mantener los identificadores, Arial, paleta, formas y alineación de ARCHIVOS PRACTIA.
+Estas instrucciones se guardan para el informe; TA_2 no se modifica ahora. Guardar
+fuente .drawio y PNG/SVG cuando se elaboren las imágenes.
+
+- Casos de uso: Estudiante ejecuta CU03, consulta lista propia y seguimiento por
+  expediente; enlaza a CU02/cargo, CU04/CU18/corrección y CU05/descarga. La consulta
+  no ejecuta esos CU automáticamente: no añadir include por simple navegación.
+- Secuencia: Estudiante → Mis solicitudes Angular → Gateway → BC02 lista y detalle;
+  propiedad/escuela → revisión e historial. Tras éxito administrativo, Angular consulta
+  BC03 en paralelo para seguimiento y observaciones CU08. Componer etapa y cronología.
+  Mostrar 401/403/404 y resultados académicos parciales con aviso; sin transacción global.
+- Clases/componentes: DTO Resumen/Hito/Detalle, ConsultarSeguimientoSolicitudUseCase,
+  SeguimientoSolicitudPort/JDBC y SeguimientoSolicitudController en BC02; equivalentes
+  de SeguimientoInforme en BC03. Lectura de entidades existentes sin entidad o tabla
+  Seguimiento nueva; Angular SeguimientoService compone proyecciones.
+- Estados/actividad: separar estado administrativo BC02 y académico BC03. Emitida o
+  rechazada tiene prioridad visual; OBSERVADO_DOCENTE/OBSERVACIONES_FORMALIZADAS se
+  presentan EN_REVISION al estudiante. Textos de observaciones solo después de CU08.
+  GET no avanza estados ni crea historial/outbox o una constancia nueva.
+- C4/DDD/despliegue: Angular consume dos APIs por Gateway; cada servicio lee su propia
+  base. Sin acceso SQL entre contextos, nuevo microservicio o almacenamiento. No añadir
+  REST BC02→BC03 por CU03: la composición la realiza el frontend.
+- UI: bandeja con número/asunto/estado administrativo → detalle con etapa, docente,
+  revisión de requisitos y motivos, última observación comunicada y cronología por fecha.
+  Enlazar cargo/PDF/corrección/constancia. Mostrar ausencia, carga, errores y aviso por
+  fallo académico, además del límite de 200 hitos por contexto.
+- Pruebas/trazabilidad: docs/casos-de-uso/CU03 y evidencia 2026-12-13. 5 unitarias y
+  12 HTTP; no afirmar prueba visual, regresión completa o caída real de BC03 probada.

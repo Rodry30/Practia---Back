@@ -93,10 +93,10 @@ Disponible: aplicaciones arrancables, login local con bcrypt, JWT y JWKS, valida
 de tokens en Gateway y APIs, CORS configurable, migraciones iniciales, topología
 RabbitMQ, adaptador de IA simulado, volúmenes persistentes y pruebas unitarias.
 
-Pendiente: casos de negocio de expedientes, constancias y evaluación; envío y
-consulta de mensajes; consulta periódica del chat; autorización por participante y
-Escuela; APIs de análisis; worker de IA; publicación Outbox, consumo idempotente y
-política de reintentos. Las tablas y carpetas son una base para desarrollarlos.
+Implementados los casos del flujo de solicitud, evaluación, subsanación, emisión y
+descarga, incluido seguimiento CU03. Estado vigente: [catálogo CU](docs/estado-casos-de-uso.md).
+Pendiente: CU19 chat, CU20–CU22 análisis IA, publicación Outbox, consumo idempotente,
+entrega de notificaciones y política de reintentos. Los módulos pendientes son una base.
 No se consumen ni descartan trabajos con un consumidor ficticio.
 
 Las referencias entre contextos usan UUID; no hay claves foráneas entre bases.
@@ -277,3 +277,12 @@ cargo de su solicitud. Acceso por titular y Escuela, PDF íntegro y privado, sin
 alterar documentos, versiones o la emisión. Sin servicios ni almacenamiento nuevos.
 Detalle, pruebas e instrucciones de diagramas en backend docs/casos-de-uso/CU05/.
 TA_2 sin cambios. La descarga de estudiante indicada como pendiente en CU09 ya está implementada.
+
+
+### CU03 — Mis solicitudes y seguimiento
+
+El estudiante abre Expedientes → Mis solicitudes para consultar estado, revisión de
+requisitos, docente, observaciones comunicadas e historial administrativo y académico.
+Acceso por titular/Escuela; consultas sin mutaciones. Ruta /mis-solicitudes.
+Detalle y evidencia en backend docs/casos-de-uso/CU03/. Estado actualizado de todos
+los CU en backend docs/estado-casos-de-uso.md. Restan CU19 y CU20–CU22. TA_2 sin cambios.

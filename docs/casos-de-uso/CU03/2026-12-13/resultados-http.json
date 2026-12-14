@@ -1,0 +1,96 @@
+{
+  "fecha": "2026-12-13T20:41:37.242713-05:00",
+  "total": 12,
+  "correctos": 12,
+  "pruebas": [
+    {
+      "prueba": "Sin sesion no se consulta el seguimiento",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro rol no usa la bandeja de estudiante",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Lista propia paginada y ordenada incluye la nueva solicitud",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Detalle administrativo integra requisitos e historial sin rutas privadas",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Seguimiento academico identifica al docente y la etapa entregada",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Observacion docente sin comunicar se muestra como revision sin publicar su contenido",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Formalizar no publica observaciones antes de Secretaria",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Tras comunicar aparecen etapa y textos formales en los contratos integrados",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro titular no ve seguimiento administrativo academico ni listado ajeno",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otra Escuela no accede a los dos contextos de seguimiento",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Limites de pagina invalidos devuelven 400",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Consultas repetidas conservan documentos estados e historial",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "expedienteId": "2955c47b-7442-459f-9794-5ed4bc32e3da",
+  "informeId": "30caf11a-f53c-43a5-bed7-dfc3af0ac40c",
+  "persistenciaBC02": {
+    "estado": "DERIVADO_COMISION",
+    "version": 2,
+    "documentos": 6,
+    "historial": 3,
+    "outbox": 3
+  },
+  "persistenciaBC03": {
+    "estado": "OBSERVACIONES_COMUNICADAS",
+    "historial": 5,
+    "outbox": 5
+  },
+  "consultasSinMutaciones": true,
+  "observacionesSoloTrasCU08": true,
+  "nota": "Una fixture tecnica con comunicacion de observaciones. Cinco unitarias y contratos HTTP esenciales; sin regresion completa o prueba visual."
+}
