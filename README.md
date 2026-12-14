@@ -250,3 +250,12 @@ pendiente de validación CU13. Los originales y resultados previos se conservan.
 Cinco unitarias y diez escenarios HTTP esenciales correctos; Docker actualizado.
 Detalle: Practia - Back/docs/casos-de-uso/CU16. Diagramas: docs/diagramas-pendientes.md.
 TA_2 sin cambios. Siguiente caso: CU13 y luego CU09.
+
+
+## CU13 — Validación de Comisión
+
+Comisión: Validar informes → revisar conformidad y adjuntar informe firmado (10 MB).
+Conserva el original y deja INFORME_VALIDADO; Secretaría consulta Informes validados
+y descarga el firmado para continuar CU09. Firmas declaradas, sin certificación automática.
+Cinco unitarias y diez HTTP esenciales correctos; Docker actualizado. Detalle:
+Practia - Back/docs/casos-de-uso/CU13. Diagramas: docs/diagramas-pendientes.md. TA_2 sin cambios.

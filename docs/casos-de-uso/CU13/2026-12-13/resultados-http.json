@@ -1,0 +1,86 @@
+{
+  "fecha": "2026-12-13T19:49:48.190169-05:00",
+  "total": 10,
+  "correctos": 10,
+  "pruebas": [
+    {
+      "prueba": "Secretaria no accede al informe firmado antes de validacion",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "No valida sin conformidad del docente para la version",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "El docente no valida por la Comision",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otra Escuela no puede validar el informe",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Exige la declaracion de firmas de la Comision",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "No permite validar la version observada anterior",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Reintentos simultaneos guardan una sola validacion y PDF firmado",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Replay conserva el cargo y otra clave no reemplaza el adjunto",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Secretaria recibe cargo y PDF intacto y el docente consulta la validacion",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "La version conforme y seis documentos iniciales permanecen intactos",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "persistencia": {
+    "estado": "INFORME_VALIDADO",
+    "docenteId": "656c6bda-7780-4794-9883-5d09e0499548",
+    "versiones": 2,
+    "revisiones": 2,
+    "validaciones": 1,
+    "asignaciones": 1,
+    "historial": 10,
+    "outbox": 10,
+    "publicados": 0
+  },
+  "expedienteId": "249879af-5114-40a4-80cb-9ed8f7be8c6a",
+  "informeId": "5f187436-88e2-42b1-96cf-729168ca0ab3",
+  "validacionId": "7790c08c-5945-4111-a75b-36e70c6234dd",
+  "versionValidadaId": "1f196dcd-1831-41ba-860c-100595d5066b",
+  "documentosOriginalesConservados": 6,
+  "originalConformeIntacto": true,
+  "pdfFirmadoSeparado": true,
+  "nota": "Una solicitud tecnica: v1 observada, v2 corregida y conforme, validada por Comision con PDF de prueba. Se verifica declaracion, no autenticidad de firma. CU09 pendiente. Sin regresion completa."
+}

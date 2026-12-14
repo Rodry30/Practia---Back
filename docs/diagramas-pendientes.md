@@ -473,3 +473,40 @@ TA_2 no se modifica. Detalle/evidencia: docs/casos-de-uso/CU16/README.md y 2026-
 - Trazabilidad: 5 unitarias y 10 HTTP esenciales correctos sobre una corrección v2;
   una conformidad, actor y versión correctos, resultados no reemplazables, archivos
   intactos. Sin regresión completa ni prueba visual extensa. Firma no certificada.
+
+
+## CU13 — Validar informe y adjuntar firmado de Comisión (13/12/2026)
+
+Implementado. Mantener CU00–CU22, cinco contextos y estilo de ARCHIVOS PRACTIA
+(Arial, paleta, formas y alineación). Guardar .drawio y PNG/SVG cuando se dibuje.
+TA_2 no se modifica. Referencia: docs/casos-de-uso/CU13/README.md y evidencia 2026-12-13.
+
+- Casos de uso: Comisión inicia CU13 después de CU16, adjunta el PDF del informe firmado
+  y confirma su validación. Secretaría consulta el resultado para CU09, todavía pendiente.
+  No confundir con CU12 observaciones ni con la conformidad del docente o la constancia.
+- Secuencia: Comisión → Angular → Gateway → ValidacionInformeController →
+  ValidarInformeUseCase; última versión entregada y revisión CONFORME; validar ámbito,
+  firmas declaradas y un PDF; verificar origen; TX con bloqueo/relectura, archivo UUID
+  nuevo, validación, estado, historial y outbox; commit y cargo. Secretaría consulta y
+  descarga el firmado. Alt: sin conformidad, versión antigua, otra Escuela/rol,
+  declaración ausente, replay/simultáneos, conflicto y fallo SQL con retirada del nuevo PDF.
+- Clases: ValidacionInforme referencia Revision CONFORME y VersionInforme del mismo
+  informe/Escuela, con responsable, fecha, comentario, metadatos/hash del firmado y
+  hash del origen. Una validación por versión. Archivo firmado es evidencia de validación,
+  NO una nueva versión del estudiante; original, observaciones y versiones previas se conservan.
+  Agregar puerto/repositorio JDBC, use case y controlador de validación.
+- Estados: BC03 CONFORME_DOCENTE → INFORME_VALIDADO. BC02 mantiene DERIVADO_COMISION.
+  La emisión CU09/descarga CU05 son posteriores y no están implementadas en esta entrega.
+- C4/DDD/componentes: CU13 reside en BC03 con su PostgreSQL y subárea privada del único
+  practia_files; sin nuevo proveedor, storage o microservicio por actor. Las futuras
+  consultas de CU09 desde BC02 usarán REST autorizado, nunca acceso SQL a BC03.
+- Firmas: la Comisión carga su PDF y declara las firmas. No dibujar firma generada
+  automáticamente, certificado o verificación criptográfica del sistema.
+- Evento InformeValidadoPorComision en outbox; publicación/correo pendientes. Disponibilidad
+  de Secretaría por portal no implica notificación externa entregada.
+- Despliegue/seguridad: BC03 V10, Evaluación y portal Docker; nuevos menús Validar informes
+  (Comisión) e Informes validados (Secretaría). Lectura por Escuela; docente asignado
+  puede consultar. Secretaría no accede antes de validación registrada.
+- Evidencia: 5 unitarias y 10 HTTP esenciales; una validación sobre v2 conforme,
+  firmado separado, originales intactos, replay sin duplicado. No afirmar firma auténtica,
+  prueba visual extensa, regresión completa o emisión de constancia.

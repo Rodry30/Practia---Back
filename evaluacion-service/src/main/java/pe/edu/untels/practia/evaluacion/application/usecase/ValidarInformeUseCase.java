@@ -1,0 +1,34 @@
+package pe.edu.untels.practia.evaluacion.application.usecase;
+import java.util.*;import java.time.Instant;import java.nio.charset.StandardCharsets;import org.springframework.stereotype.Service;import org.springframework.transaction.PlatformTransactionManager;import org.springframework.transaction.support.TransactionTemplate;
+import pe.edu.untels.practia.evaluacion.domain.model.*;import pe.edu.untels.practia.evaluacion.domain.repository.*;import pe.edu.untels.practia.evaluacion.application.port.ArchivoInformePort;
+@Service public class ValidarInformeUseCase {
+ private final EnvioInformeRepository envios;private final RevisionInformeRepository revisiones;private final ValidacionInformeRepository repo;private final ArchivoInformePort archivos;private final TransactionTemplate tx;
+ public ValidarInformeUseCase(EnvioInformeRepository e,RevisionInformeRepository r,ValidacionInformeRepository v,ArchivoInformePort a,PlatformTransactionManager m){envios=e;revisiones=r;repo=v;archivos=a;tx=new TransactionTemplate(m);}
+ public record Contexto(UUID actor,UUID escuela){}
+ public record Comando(UUID validacionId,UUID revisionId,UUID versionId,String comentario,Boolean firmaDeclarada,Boolean confirmada){}
+ public record ValidacionDto(UUID id,UUID revisionId,UUID versionId,UUID informeId,UUID expedienteId,UUID comisionId,UUID docenteId,Instant validadaEn,String comentario,String nombrePdf,long tamanio,boolean firmaDeclarada){public static ValidacionDto desde(ValidacionInforme v){return new ValidacionDto(v.id(),v.revisionId(),v.versionId(),v.informeId(),v.expedienteId(),v.comisionId(),v.docenteId(),v.validadaEn(),v.comentario(),v.nombrePdf(),v.tamanio(),v.firmaDeclarada());}}
+ public record Consulta(ValidacionDto validacion,int numeroVersion,String nombreInforme){}
+ public record Resultado(ValidacionDto validacion,boolean nuevo){}
+ public record Pagina(List<ValidacionInformeRepository.Resumen> informes,int pagina,int tamanio,boolean hayMas){}
+ private AsignacionException ausente(){return new AsignacionException(404,"VALIDACION_NO_DISPONIBLE","La validación no está disponible para tu cuenta.");}
+ private EnvioInforme fuente(Contexto c,UUID exp,String rol){var e=envios.buscarEntregado(exp,c.escuela()).orElseThrow(this::ausente);if("DOCENTE".equals(rol)&&!e.docenteId().equals(c.actor()))throw ausente();return e;}
+ public Consulta consultar(Contexto c,UUID exp,String rol){var e=fuente(c,exp,rol);var v=repo.buscar(e.versionId(),c.escuela());if("SECRETARIA".equals(rol)&&v.isEmpty())throw ausente();return new Consulta(v.map(ValidacionDto::desde).orElse(null),e.numeroVersion(),e.nombre());}
+ public Pagina listar(Contexto c,boolean secretaria,int pagina,int tamanio){if(pagina<0||pagina>10000||tamanio<1||tamanio>50)throw new AsignacionException(400,"PAGINA_INVALIDA","Revisa la página solicitada.");var l=repo.listar(c.escuela(),secretaria,tamanio+1,pagina*tamanio);return new Pagina(l.stream().limit(tamanio).toList(),pagina,tamanio,l.size()>tamanio);}
+ private Resultado anterior(ValidacionInforme v,Comando cmd,Contexto c,String huella){if(!v.id().equals(cmd.validacionId())||!v.comisionId().equals(c.actor())||!v.huella().equals(huella))throw new AsignacionException(409,"YA_VALIDADO","Esta versión ya fue validada. Actualiza para consultar el cargo.");return new Resultado(ValidacionDto.desde(v),false);}
+ public Resultado ejecutar(Contexto c,UUID exp,Comando cmd,String nombre,byte[] pdf){
+  var e=fuente(c,exp,"COMISION");
+  if(cmd==null||cmd.validacionId()==null||cmd.revisionId()==null||cmd.versionId()==null||!Boolean.TRUE.equals(cmd.confirmada())||!Boolean.TRUE.equals(cmd.firmaDeclarada()))throw new AsignacionException(400,"DATOS_INVALIDOS","Confirma la validación y que el PDF corresponde al informe firmado por la Comisión.");
+  String comentario=cmd.comentario()==null?"":cmd.comentario().strip();if(comentario.length()>2000)throw new AsignacionException(400,"COMENTARIO_EXCESIVO","El comentario puede tener hasta 2000 caracteres.");
+  if(!e.versionId().equals(cmd.versionId()))throw new AsignacionException(409,"VERSION_CAMBIO","Actualiza la versión conforme antes de validar.");
+  var r=revisiones.buscar(e.versionId()).orElseThrow(()->new AsignacionException(409,"SIN_CONFORMIDAD","El docente debe dar conformidad a esta versión antes de validar."));
+  if(!r.id().equals(cmd.revisionId())||!"CONFORME".equals(r.resultado())||!r.docenteId().equals(e.docenteId()))throw new AsignacionException(409,"SIN_CONFORMIDAD","La revisión debe corresponder a la conformidad del docente asignado.");
+  if(pdf==null||pdf.length==0)throw new AsignacionException(400,"INFORME_FIRMADO_REQUERIDO","Adjunta el PDF del informe firmado por la Comisión.");
+  String seguro=RevisarInformeUseCase.nombrePdf(nombre,pdf),hash=EnviarInformeUseCase.hash(pdf);String huella=EnviarInformeUseCase.hash((cmd.revisionId()+"|"+cmd.versionId()+"|"+c.actor()+"|"+comentario.length()+":"+comentario+"|"+seguro.length()+":"+seguro+"|"+hash).getBytes(StandardCharsets.UTF_8));
+  var old=repo.buscar(e.versionId(),c.escuela());if(old.isPresent())return anterior(old.get(),cmd,c,huella);
+  if(!"CONFORME_DOCENTE".equals(e.estado()))throw new AsignacionException(409,"ESTADO_NO_VALIDABLE","El informe debe estar conforme por el docente para validar.");
+  byte[] original=archivos.leer(e.ruta());if(original.length!=e.tamanio()||!EnviarInformeUseCase.hash(original).equals(e.sha256()))throw new AsignacionException(503,"ORIGEN_NO_DISPONIBLE","No pudimos verificar el informe conforme. No se registró la validación.");
+  String[] nuevaRuta={null};try{return tx.execute(status->{envios.bloquear(exp,c.escuela());var existente=repo.buscar(e.versionId(),c.escuela());if(existente.isPresent())return anterior(existente.get(),cmd,c,huella);var actual=fuente(c,exp,"COMISION");if(!actual.versionId().equals(cmd.versionId())||!"CONFORME_DOCENTE".equals(actual.estado()))throw new AsignacionException(409,"VERSION_CAMBIO","El informe cambió. Actualiza antes de validar.");nuevaRuta[0]=archivos.guardar(e.informeId(),UUID.randomUUID(),pdf);var v=new ValidacionInforme(cmd.validacionId(),r.id(),e.versionId(),e.informeId(),exp,c.escuela(),c.actor(),e.docenteId(),Instant.now(),comentario,seguro,nuevaRuta[0],pdf.length,hash,e.sha256(),true,huella);repo.guardar(v);return new Resultado(ValidacionDto.desde(v),true);});}catch(RuntimeException ex){if(nuevaRuta[0]!=null)try{archivos.eliminar(nuevaRuta[0]);}catch(RuntimeException cleanup){ex.addSuppressed(cleanup);}throw ex;}
+ }
+ public record Archivo(String nombre,byte[] contenido){}
+ public Archivo descargar(Contexto c,UUID exp,String rol){var e=fuente(c,exp,rol);var v=repo.buscar(e.versionId(),c.escuela()).orElseThrow(this::ausente);byte[] b=archivos.leer(v.ruta());if(b.length!=v.tamanio()||!EnviarInformeUseCase.hash(b).equals(v.sha256()))throw new AsignacionException(503,"ARCHIVO_NO_DISPONIBLE","No pudimos verificar el informe firmado.");return new Archivo(v.nombrePdf(),b);}
+}

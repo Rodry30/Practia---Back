@@ -1,5 +1,7 @@
 # CU16 — Dar conformidad al informe
 
+> Actualización posterior: CU13 ya valida el informe y conserva el PDF firmado de Comisión. Ver [CU13](../CU13/README.md). CU09 y CU05 siguen pendientes; la evidencia original de CU16 se conserva a continuación.
+
 Implementado el 13/12/2026. Actor: docente calificador asignado. Continúa la revisión
 CU14 sobre la última versión remitida en CU11, inicial o corregida. Prepara CU13,
 validación de la Comisión. TA_2 no se modifica; este detalle queda para el informe posterior.

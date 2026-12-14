@@ -1,0 +1,13 @@
+{
+  "suite": "pe.edu.untels.practia.evaluacion.ValidarInformeTest",
+  "total": 5,
+  "errores": 0,
+  "fallos": 0,
+  "pruebas": [
+    "replayNoDuplicaNiReemplazaPdf",
+    "exigeConformidadFirmasYArchivoPdf",
+    "validaVersionConformeConArchivoSeparadoYResponsable",
+    "escuelaAjenaNoValida",
+    "integridadYFalloSqlNoAfectanOriginal"
+  ]
+}
