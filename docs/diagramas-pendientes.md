@@ -354,3 +354,46 @@ docs/casos-de-uso/CU08/README.md y evidencia del 13/12/2026.
 - Evidencia: 5 unitarias + 8 escenarios HTTP correctos; una comunicación, originales
   intactos, estudiante ajeno denegado. No afirmar pruebas visuales extensas, firma
   certificada, lectura del estudiante ni regresión completa.
+
+
+## CU04/CU18 — Subsanar solo el informe y conservar expediente/docente (13/12/2026)
+
+Implementado. Mantener paleta, Arial, formas y alineación de ARCHIVOS PRACTIA; conservar
+.drawio editable y PNG/SVG cuando se dibuje. No modificar TA_2 ahora. Mantener CU00–CU22.
+Detalle y evidencia: docs/casos-de-uso/CU04-CU18/README.md y carpeta 2026-12-13.
+
+- Casos de uso: estudiante inicia CU04 e incluye CU18 adjuntar nueva versión, con
+  observaciones ya comunicadas CU08. No incluir otra vez CU17 expediente completo,
+  CU02 nueva solicitud o CU10 nueva asignación. El BPMN indica envío del corregido a
+  Secretaría, luego Comisión y mismo docente; no dibujar entrega automática directa.
+- Secuencia: Estudiante → Angular Mis observaciones → Gateway → SubsanacionInformeController
+  → SubsanarInformeUseCase; titular/School, comunicación y versión esperadas; validar
+  declaración y un PDF; calcular hash/huella; TX local, bloqueo y relectura; siguiente
+  número, archivo UUID nuevo, versión y subsanación, estado, historial y outbox; commit
+  y cargo. Secretaría consulta versiones y descarga. Alternativas: sin observaciones
+  comunicadas, estudiante ajeno, varios PDF, replay/simultáneos, conflicto y fallo SQL
+  con retirada solo del archivo nuevo. No dibujar notificación publicada.
+- Clases: Informe 1..* VersionInforme; SubsanacionInforme vincula comunicación,
+  versión observada y nueva versión del mismo informe, con docente/estudiante,
+  fecha, comentario y huella. Comunicación 0..1 Subsanacion. La asignación inicial
+  se conserva. Los PDF con observaciones siguen siendo adjuntos de Revision, no
+  versiones del estudiante. Agregar repositorio/use case/controlador de subsanación;
+  reutilizar comunicación y ArchivoInformePort.
+- Estados: BC03 OBSERVACIONES_COMUNICADAS → SUBSANACION_PRESENTADA. BC02 permanece
+  DERIVADO_COMISION. La nueva versión espera remisión de Secretaría/Comisión; el docente
+  mantiene la versión previamente entregada hasta la siguiente etapa, todavía pendiente.
+- C4/componentes/DDD: mantener cinco contextos, BC03 posee versiones/subsanación y
+  BC02 conserva documentos iniciales. No hay consultas a bases ajenas ni llamadas
+  nuevas entre servicios en CU04. Un solo practia_files, archivo nuevo en subárea
+  informes; sin sobrescribir original ni PDF de observaciones.
+- Despliegue/seguridad: migración BC03 V7 y portal Docker. Nuevas rutas solo para
+  estudiante titular y Secretaría de su Escuela. No acceso anticipado a la nueva versión
+  por Comisión/docente. Descargas autenticadas y verificadas, sin URL pública.
+- Evento InformeSubsanadoPresentado queda en outbox. Publicación/correo pendientes.
+  La presentación no implica revisión aprobada, nueva asignación ni constancia emitida.
+- Evidencia: 5 unitarias y 9 HTTP esenciales correctos; dos versiones, una subsanación,
+  una asignación; seis documentos iniciales intactos; simultáneos 201/200; estudiante
+  ajeno denegado. No afirmar regresión completa o verificación visual extensa.
+- Próxima actualización: representar remisiones Secretaría → Comisión → docente como
+  acciones separadas sobre la versión corregida, con historial de entregas y la misma
+  asignación. Todavía no están implementadas en esta entrega CU04/CU18.

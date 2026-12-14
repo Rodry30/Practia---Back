@@ -220,3 +220,13 @@ conserva originales, responsable y fecha, con reintento sin duplicados. Correo p
 Cinco unitarias y ocho escenarios HTTP esenciales correctos; Docker actualizado.
 Detalle: Practia - Back/docs/casos-de-uso/CU08. Diagramas: docs/diagramas-pendientes.md.
 TA_2 sin cambios. Siguiente caso: CU04/CU18 Subsanar informe.
+
+
+## CU04/CU18 — Subsanar informe
+
+Estudiante: Mis observaciones → Subsanar el informe. Envía solo un PDF corregido
+(hasta 10 MB), conserva los documentos y el docente, con cargo e historial de versiones.
+Secretaría consulta la nueva versión en la bandeja Comunicadas. Estado SUBSANACION_PRESENTADA,
+pendiente de remisión Secretaría → Comisión → mismo docente conforme al BPMN. Cinco
+unitarias y nueve escenarios HTTP esenciales correctos; Docker actualizado. Detalle:
+Practia - Back/docs/casos-de-uso/CU04-CU18. Diagramas: docs/diagramas-pendientes.md. TA_2 sin cambios.

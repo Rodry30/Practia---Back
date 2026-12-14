@@ -1,5 +1,7 @@
 # CU08 — Comunicar observaciones al estudiante
 
+> Actualización posterior: CU04/CU18 ya registra la nueva versión sin reenviar requisitos. Ver [CU04/CU18](../CU04-CU18/README.md). Su remisión Secretaría → Comisión → docente es la siguiente etapa; se conserva aquí el alcance original de CU08.
+
 Implementado el 13/12/2026. Actor principal: Secretaría. Receptor: estudiante titular.
 Continúa CU12 Formalizar observaciones y prepara CU04/CU18 Subsanar informe.
 TA_2 no se modifica; este detalle y las instrucciones de diagramas se guardan para después.

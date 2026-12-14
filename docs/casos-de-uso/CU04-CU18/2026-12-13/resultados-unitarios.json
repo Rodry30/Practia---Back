@@ -1,0 +1,13 @@
+{
+  "suite": "pe.edu.untels.practia.evaluacion.SubsanarInformeTest",
+  "total": 5,
+  "errores": 0,
+  "fallos": 0,
+  "pruebas": [
+    "exigeDeclaracionPdfYObservacionesComunicadas",
+    "creaSoloVersionNuevaYConservaDocente",
+    "replayNoCreaOtraVersionYNuevaClaveNoReemplaza",
+    "otroEstudianteNoSubeNiConsultaVersiones",
+    "falloSqlEliminaSoloArchivoNuevo"
+  ]
+}

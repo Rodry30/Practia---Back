@@ -1,0 +1,21 @@
+{
+  "unitarias": 5,
+  "http": 9,
+  "compilacionJava21Docker": true,
+  "compilacionAngularProduccion": true,
+  "originalConservado": true,
+  "adjuntoObservacionesSeparado": true,
+  "versionesOriginales": 1,
+  "versionesCorregidas": 1,
+  "revisionesPorVersion": 1,
+  "formalizacionesPorRevision": 1,
+  "comunicacionesPorFormalizacion": 1,
+  "subsanacionesPorComunicacion": 1,
+  "nuevoPdfCreadoEnCU04": true,
+  "fixturesRetiradas": 1,
+  "cuentasTecnicasRetiradas": 1,
+  "archivosRespaldadosYRetirados": 9,
+  "regresionCompletaEjecutada": false,
+  "validacionCriptograficaFirma": false,
+  "pruebaVisualNavegadorRealizada": false
+}

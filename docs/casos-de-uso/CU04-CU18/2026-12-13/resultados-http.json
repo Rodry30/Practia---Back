@@ -1,0 +1,80 @@
+{
+  "fecha": "2026-12-13T18:59:49.214442-05:00",
+  "total": 9,
+  "correctos": 9,
+  "pruebas": [
+    {
+      "prueba": "No subsana antes de comunicar las observaciones",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro rol no presenta la subsanacion del estudiante",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Rechaza mas de un PDF en el envio",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Envios simultaneos identicos crean una sola version 2",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Reintento conserva cargo y otra clave no agrega versiones",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Estudiante consulta ambas versiones y descarga la corregida intacta",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro estudiante no envia ni consulta versiones o archivos ajenos",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Los seis documentos originales y la version entregada al docente permanecen intactos",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Secretaria recibe la version corregida sin adelantar su remision a Comision",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "persistencia": {
+    "estado": "SUBSANACION_PRESENTADA",
+    "docenteId": "656c6bda-7780-4794-9883-5d09e0499548",
+    "versiones": 2,
+    "subsanaciones": 1,
+    "asignaciones": 1,
+    "historial": 6,
+    "outbox": 6,
+    "publicados": 0
+  },
+  "documentosOriginalesConservados": 6,
+  "docenteConservado": true,
+  "originalIntacto": true,
+  "pdfCorregidoIntacto": true,
+  "expedienteId": "b2b7c689-194a-4027-94c0-79abc75639d0",
+  "informeId": "c387553e-385b-4905-b4cb-e520c4fca06b",
+  "versionNuevaId": "392c8853-c476-4be6-943d-2f01dd7b8c24",
+  "subsanacionId": "7ddd06f0-2695-451f-9222-fef76439f0aa",
+  "nota": "Una solicitud tecnica. Pendiente de remision Secretaria -> Comision -> mismo docente, conforme al BPMN. Sin regresion completa ni notificaciones externas."
+}
