@@ -397,3 +397,44 @@ Detalle y evidencia: docs/casos-de-uso/CU04-CU18/README.md y carpeta 2026-12-13.
 - Próxima actualización: representar remisiones Secretaría → Comisión → docente como
   acciones separadas sobre la versión corregida, con historial de entregas y la misma
   asignación. Todavía no están implementadas en esta entrega CU04/CU18.
+
+
+## CU07/CU11 — Remisiones de versiones corregidas (13/12/2026)
+
+Implementado el pendiente de CU04/CU18. Mantener los identificadores CU00–CU22,
+cinco contextos y estilo de ARCHIVOS PRACTIA (Arial, paleta, formas y alineación).
+Guardar .drawio y PNG/SVG cuando se dibuje. TA_2 no se modifica ahora. Detalle:
+docs/casos-de-uso/CU07-CU11-remisiones/README.md y evidencia del 13/12/2026.
+
+- Casos de uso: extender CU07 Secretaría → Comisión y CU11 Comisión → mismo docente
+  para la corrección de CU04/CU18. No volver a CU10 ni exigir otro expediente. Representar
+  las dos confirmaciones, con revisión de la última versión entregada en CU14/CU15.
+- Secuencia: Secretaría consulta bandeja/versión y remite; validar Escuela, estado,
+  docente, versión y hash; TX con bloqueo, cargo COMISION, historial y outbox. Comisión
+  consulta la corrección recibida y remite; exigir cargo anterior; TX con cargo DOCENTE
+  y PENDIENTE_REVISION. Docente abre la última versión entregada y conserva las anteriores
+  en historial. Alt: salto de etapa, acceso adelantado, actor ajeno, replay/conflicto.
+  Los PDF se referencian, no se copian ni adjuntan de nuevo al remitir.
+- Clases: SubsanacionInforme tiene hasta dos RemisionSubsanacion, una por destino;
+  conservar versión, docente, actor, fecha, nota y huella. FK de subsanación+versión+informe
+  y Escuela, todo local a BC03. EnvioInforme inicial permanece inmutable. Agregar puerto,
+  adapter JDBC, use case y controlador de remisión. Las consultas académicas seleccionan
+  la última versión remitida al docente; no tratar la versión más nueva aún no remitida
+  como automáticamente entregada. DTO incluye numeroVersion.
+- Estados: SUBSANACION_PRESENTADA → SUBSANACION_EN_COMISION → PENDIENTE_REVISION,
+  luego CU14/CU12/CU08 y otra subsanación si vuelve a observar. BC02 sigue DERIVADO_COMISION.
+- C4/componentes/DDD: las remisiones académicas se resuelven en BC03, sin nuevo servicio
+  por actor, base compartida o llamadas a BC02 en esta etapa. Un storage practia_files;
+  solo lectura y verificación de archivos ya guardados. No cambiar el C4 a múltiples storages.
+- Seguridad: Comisión no descarga la corrección antes del envío de Secretaría; docente
+  asignado solo accede a versiones entregadas por Comisión. Historial filtrado por etapa,
+  Escuela e identidad del docente. El estudiante conserva su propio historial.
+- Eventos de cada remisión permanecen en outbox. Publicación/correo pendientes; no
+  representar avisos externos entregados, conformidad o firma automática.
+- Despliegue: migración BC03 V8 y actualización de Evaluación/portal Docker. Nuevas
+  bandejas /secretaria/subsanaciones y /comision/subsanaciones, sin puertos nuevos.
+- Trazabilidad: 5 unitarias y 10 HTTP esenciales; una solicitud y dos ciclos. Versiones
+  1/2/3 conservadas, cuatro remisiones, mismo docente, revisión/formalización de v2 y
+  v3 disponible con revisión limpia. Una fila por expediente en bandejas de observaciones.
+  No afirmar regresión completa o pruebas visuales extensas.
+- Próxima rama: CU16 conformidad del docente, CU13 validación de Comisión y CU09 constancia.

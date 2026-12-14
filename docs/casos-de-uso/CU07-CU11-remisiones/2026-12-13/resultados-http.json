@@ -1,0 +1,86 @@
+{
+  "fecha": "2026-12-13T19:21:13.953927-05:00",
+  "total": 10,
+  "correctos": 10,
+  "pruebas": [
+    {
+      "prueba": "Comision no salta Secretaria ni accede a la nueva version antes de remision",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Secretaria ve la correccion en su bandeja pendiente",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Un docente no puede remitir por Secretaria",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Secretaria remite una vez; replay recupera cargo y cambios no reemplazan",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Comision recibe version 2 pero el docente espera segunda remision",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Comision remite al mismo docente sin duplicar ni copiar archivo",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "La revision abre version 2 y el original permanece descargable",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro docente no accede a la version ni a su revision",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Segundo ciclo genera version 3 y vuelve al mismo docente con revision limpia",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Bandejas de varios ciclos muestran una sola fila por expediente",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "persistencia": {
+    "estado": "PENDIENTE_REVISION",
+    "docenteId": "656c6bda-7780-4794-9883-5d09e0499548",
+    "versiones": 3,
+    "revisiones": 2,
+    "subsanaciones": 2,
+    "remisiones": 4,
+    "asignaciones": 1,
+    "historial": 14,
+    "outbox": 14,
+    "publicados": 0,
+    "versionEnvioInicial": "ae7a252c-ff8c-43c2-a8da-cc98cb2e7a2c"
+  },
+  "documentosOriginalesConservados": 6,
+  "docenteConservado": true,
+  "dosCiclosProbados": true,
+  "expedienteId": "8c684b86-2aaa-462b-8f83-5dad6b3fb5e2",
+  "informeId": "e80ab0c3-cd6c-401a-8709-7a1cb18b662b",
+  "nota": "Una solicitud tecnica y dos ciclos para validar la seleccion de version entregada. Sin regresion completa, correos ni publicacion de eventos."
+}

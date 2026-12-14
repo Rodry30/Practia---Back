@@ -18,7 +18,7 @@ import pe.edu.untels.practia.evaluacion.application.port.ArchivoInformePort;
   public static FormalizacionDto desde(FormalizacionObservaciones f){return new FormalizacionDto(f.id(),f.revisionId(),f.versionId(),f.informeId(),f.expedienteId(),f.comisionId(),f.formalizadaEn(),f.observacionComision(),f.observacionesDocente(),f.nombrePdf(),f.tamanio(),"OBSERVACIONES_FORMALIZADAS");}}
  public record Consulta(FormalizacionDto formalizacion){}
  public record Resultado(FormalizacionDto formalizacion,boolean nuevo){}
- private EnvioInforme expediente(Contexto c,UUID id){return envios.buscar(id,c.escuela()).orElseThrow(()->new AsignacionException(404,"INFORME_NO_DISPONIBLE","El informe no está disponible para tu Escuela."));}
+ private EnvioInforme expediente(Contexto c,UUID id){return envios.buscarEntregado(id,c.escuela()).orElseThrow(()->new AsignacionException(404,"INFORME_NO_DISPONIBLE","El informe no está disponible para tu Escuela."));}
  public Consulta consultar(Contexto c,UUID expediente){var e=expediente(c,expediente);var r=revisiones.buscar(e.versionId());return new Consulta(r.flatMap(v->repo.buscar(v.id(),c.escuela())).map(FormalizacionDto::desde).orElse(null));}
  private Resultado anterior(FormalizacionObservaciones old,Comando cmd,Contexto c,String huella){if(!old.id().equals(cmd.formalizacionId())||!old.comisionId().equals(c.actor())||!old.huella().equals(huella))throw new AsignacionException(409,"YA_FORMALIZADA","Esta revisión ya fue formalizada. Actualiza para consultar el registro.");return new Resultado(FormalizacionDto.desde(old),false);}
  public Resultado ejecutar(Contexto c,UUID expediente,Comando cmd){

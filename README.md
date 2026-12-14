@@ -230,3 +230,13 @@ Secretaría consulta la nueva versión en la bandeja Comunicadas. Estado SUBSANA
 pendiente de remisión Secretaría → Comisión → mismo docente conforme al BPMN. Cinco
 unitarias y nueve escenarios HTTP esenciales correctos; Docker actualizado. Detalle:
 Practia - Back/docs/casos-de-uso/CU04-CU18. Diagramas: docs/diagramas-pendientes.md. TA_2 sin cambios.
+
+
+## CU07/CU11 — Remitir informe corregido
+
+Secretaría y Comisión tienen Correcciones pendientes para remitir cada versión al
+siguiente actor, conservando el docente. Tras la segunda remisión, Evaluaciones abre
+la última versión entregada y conserva las anteriores. Se verificaron dos ciclos:
+v1 observada, v2 remitida y revisada, v3 remitida; 5 unitarias y 10 HTTP esenciales
+correctos. Docker actualizado. Detalle: Practia - Back/docs/casos-de-uso/CU07-CU11-remisiones.
+Diagramas: docs/diagramas-pendientes.md. TA_2 sin cambios. Siguiente caso: CU16 conformidad.

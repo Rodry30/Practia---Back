@@ -16,8 +16,8 @@ import pe.edu.untels.practia.evaluacion.application.port.*;
  public record Contexto(UUID actor,UUID escuela){}
  public record Comando(UUID envioId,UUID asignacionId,UUID documentoOrigenId){}
  public record EnvioDto(UUID id,UUID informeId,UUID expedienteId,UUID docenteId,UUID versionId,
-  UUID documentoOrigenId,Instant enviadoEn,String nombre,long tamanio,String estado){
-  public static EnvioDto desde(EnvioInforme e){return new EnvioDto(e.id(),e.informeId(),e.expedienteId(),e.docenteId(),e.versionId(),e.documentoOrigenId(),e.enviadoEn(),e.nombre(),e.tamanio(),e.estado());}}
+  UUID documentoOrigenId,Instant enviadoEn,String nombre,long tamanio,String estado,int numeroVersion){
+  public static EnvioDto desde(EnvioInforme e){return new EnvioDto(e.id(),e.informeId(),e.expedienteId(),e.docenteId(),e.versionId(),e.documentoOrigenId(),e.enviadoEn(),e.nombre(),e.tamanio(),e.estado(),e.numeroVersion());}}
  public record Consulta(EnvioDto envio,InformeOrigenPort.Fuente fuente){}
  public record Resultado(EnvioDto envio,boolean nuevo){}
  public record Pagina(List<EnvioDto> informes,int pagina,int tamanio,boolean hayMas){}

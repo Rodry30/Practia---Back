@@ -1,5 +1,7 @@
 # CU11 — Derivar informe al docente asignado
 
+> Actualización posterior: las remisiones de correcciones Secretaría → Comisión → mismo docente ya están implementadas. Ver [CU07/CU11 remisiones](../CU07-CU11-remisiones/README.md). Se conserva a continuación el alcance original de esta entrega.
+
 > Actualización posterior: CU14 y el registro del PDF con observaciones firmadas de CU15 ya están implementados. Ver [CU14](../CU14/README.md). El contenido siguiente conserva el alcance y la evidencia de la entrega CU11.
 
 ## Propósito y actores

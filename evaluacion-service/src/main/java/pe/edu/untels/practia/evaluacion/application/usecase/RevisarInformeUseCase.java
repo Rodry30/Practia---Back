@@ -20,7 +20,7 @@ import pe.edu.untels.practia.evaluacion.application.port.ArchivoInformePort;
  private EnvioInforme docente(Contexto c,UUID informe){return envios.buscarDocente(informe,c.actor(),c.escuela()).orElseThrow(this::noDisponible);}
  private Consulta consulta(EnvioInforme e){return new Consulta(EnviarInformeUseCase.EnvioDto.desde(e),repo.buscar(e.versionId()).map(RevisionDto::desde).orElse(null));}
  public Consulta consultarDocente(Contexto c,UUID informe){return consulta(docente(c,informe));}
- public Consulta consultarComision(Contexto c,UUID expediente){return consulta(envios.buscar(expediente,c.escuela()).orElseThrow(this::noDisponible));}
+ public Consulta consultarComision(Contexto c,UUID expediente){return consulta(envios.buscarEntregado(expediente,c.escuela()).orElseThrow(this::noDisponible));}
  public static String nombrePdf(String nombre,byte[] bytes){
   if(bytes==null||bytes.length==0)throw new AsignacionException(400,"PDF_REQUERIDO","Adjunta el PDF con las observaciones firmadas.");
   if(bytes.length>EnviarInformeUseCase.MAX_BYTES)throw new AsignacionException(413,"PDF_EXCESIVO","El PDF puede ocupar hasta 10 MB.");
@@ -45,5 +45,5 @@ import pe.edu.untels.practia.evaluacion.application.port.ArchivoInformePort;
  public record Archivo(String nombre,byte[] contenido){}
  private Archivo archivo(EnvioInforme e){var r=repo.buscar(e.versionId()).orElseThrow(()->new AsignacionException(404,"REVISION_NO_DISPONIBLE","Esta versión todavía no tiene un PDF de observaciones registrado."));byte[] b=archivos.leer(r.ruta());if(b.length!=r.tamanio()||!EnviarInformeUseCase.hash(b).equals(r.sha256()))throw new AsignacionException(503,"ARCHIVO_NO_DISPONIBLE","No pudimos verificar el PDF de observaciones.");return new Archivo(r.nombre(),b);}
  public Archivo descargarDocente(Contexto c,UUID informe){return archivo(docente(c,informe));}
- public Archivo descargarComision(Contexto c,UUID expediente){return archivo(envios.buscar(expediente,c.escuela()).orElseThrow(this::noDisponible));}
+ public Archivo descargarComision(Contexto c,UUID expediente){return archivo(envios.buscarEntregado(expediente,c.escuela()).orElseThrow(this::noDisponible));}
 }

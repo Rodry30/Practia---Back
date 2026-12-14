@@ -1,5 +1,7 @@
 # CU04/CU18 — Subsanar informe adjuntando una nueva versión
 
+> Actualización posterior: las remisiones de correcciones Secretaría → Comisión → mismo docente ya están implementadas. Ver [CU07/CU11 remisiones](../CU07-CU11-remisiones/README.md). Se conserva a continuación el alcance original de esta entrega.
+
 Implementado el 13/12/2026. Actor: estudiante titular. Continúa CU08.
 CU04 subsana el informe y utiliza CU18 para adjuntar su nueva versión. No vuelve a
 presentarse CU02 ni se crea otro expediente o una asignación de docente nueva.
