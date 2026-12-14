@@ -1,0 +1,33 @@
+{
+  "total": 10,
+  "errores": 0,
+  "fallos": 0,
+  "suites": [
+    {
+      "suite": "pe.edu.untels.practia.identidad.RegistroYOperacionAdminTest",
+      "total": 5,
+      "errores": 0,
+      "fallos": 0,
+      "pruebas": [
+        "registroFijaEstudianteConPasswordPropiaYReplay",
+        "revocarCualquieraDeLasCuentasInvalidaElContexto",
+        "soloDominioExactoSinSubdominiosNiSufijos",
+        "contextoFirmadoConservaAdministradorYRolDelUsuario",
+        "escuelaNoRegistradaNoCreaCuenta"
+      ]
+    },
+    {
+      "suite": "pe.edu.untels.practia.identidad.GestionUsuariosTest",
+      "total": 5,
+      "errores": 0,
+      "fallos": 0,
+      "pruebas": [
+        "validadorRechazaVersionRevocadaYCuentaInactiva",
+        "altaRequierePersonalYMarcaCambioPorDefecto",
+        "opcionDesmarcadaSeConservaYReplayNoDuplica",
+        "cambioPersonalExigeActualYRevocaSesionAnterior",
+        "desactivarIncrementaVersionSinCambiarRolEscuela"
+      ]
+    }
+  ]
+}

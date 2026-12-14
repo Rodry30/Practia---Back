@@ -1,0 +1,16 @@
+{
+  "unitarias": 10,
+  "http": 17,
+  "compilacionJava21Docker": true,
+  "compilacionAngularProduccion": true,
+  "cuentasTecnicasRetiradas": 6,
+  "escuelasTecnicasRetiradas": 1,
+  "expedientesTecnicosRetirados": 1,
+  "archivosRespaldadosYRetirados": 9,
+  "dominioExactoBackend": true,
+  "rolEstudianteFijo": true,
+  "operacionAdministrativaCuatroActores": true,
+  "regresionCompletaEjecutada": false,
+  "pruebaVisualNavegadorRealizada": false,
+  "verificacionPropiedadCorreoImplementada": false
+}

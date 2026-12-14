@@ -149,3 +149,10 @@ al Administrador es correcto. Renombrar CU24 Crear usuario a Registrarse como es
 asociado al Estudiante. Son objetivos independientes, sin include entre ellos.
 CU24 queda pendiente; CU20–CU22 de IA también. El cambio de contraseña es soporte de
 autenticación y debe representarse con su condición de primer acceso, sin renumerar CU existentes.
+
+
+## Cambio de alcance posterior
+
+El Administrador ya puede operar todos los casos de los actores mediante selección
+de usuario y Escuela. Esta regla reemplaza la restricción inicial descrita arriba.
+Ver [Operación global](OPERACION-GLOBAL.md) y [CU24](../CU24/README.md), ya implementado.

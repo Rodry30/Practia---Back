@@ -671,3 +671,41 @@ fuente .drawio y PNG/SVG después; no afirmar que las imágenes ya se actualizar
   edición con activación/reset y versión; login→cambio obligatorio→nuevo login.
 - Evidencia: docs/casos-de-uso/CU23/2026-12-13, 7 unitarias y 15 HTTP esenciales.
   Sin prueba visual o bootstrap productivo probado. CU24 e IA pendientes.
+
+
+## CU24 y ampliación del Administrador (13/12/2026)
+
+Mantener Arial, paleta, formas y distribución de ARCHIVOS PRACTIA; guardar .drawio y
+PNG/SVG al dibujar después. No se modifica TA_2 ahora. Estas instrucciones sustituyen
+la limitación anterior del Administrador a gestión exclusiva de personal.
+
+- Casos de uso: CU24 Registrarse como estudiante, actor Estudiante antes de tener
+  cuenta y Administrador con acceso al registro. No include CU23↔CU24. Dominio exacto
+  @untels.edu.pe como regla. Registro público y CU00 después, sin login automático.
+- Administrador: representa la capacidad de operar CU de los cuatro actores y Escuelas;
+  indicar selección de usuario/rol como precondición contextual, sin afirmar que los
+  usuarios normales heredan permisos de otros roles. Puede modelarse una especialización
+  de acceso administrativo si se aclara que el contexto seleccionado rige la titularidad;
+  evitar líneas ambiguas que eliminen las restricciones de los actores normales.
+- Secuencia registro: formulario público→Gateway→BC01 controller/use case; nombre,
+  correo normalizado/dominio exacto, Escuela, contraseña; TX/bloqueo/replay/BCrypt,
+  usuario ESTUDIANTE y auditoría, commit201/200; nuevo login. Alternativas400/409/503.
+  No dibujar correo verificado, código enviado o rol elegido por cliente.
+- Secuencia Administrador: sesión real→seleccionar cuenta activa global→BC01 token
+  contextual firmado (usuario/rol/Escuela + admin real y dos versiones)→menú del actor.
+  Gateway verifica ambas cuentas; audita intentos mutadores con admin/usuario/método/ruta,
+  luego dirige al servicio. Registros de negocio mantienen participante seleccionado.
+  Volver al Administrador o vencer contexto conserva solo sesión original vigente.
+- Clases: RegistrarEstudianteUseCase/Comando/Recibo, RegistroEstudianteController;
+  cuenta existente con rol fijo ESTUDIANTE. OperarComoAdministradorUseCase, puerto/JDBC,
+  token contextual y AuditoriaOperacionAdmin, separados de auditoría de cuentas.
+- C4/DDD: registro y emisión/verificación de contextos en BC01; Gateway conserva
+  comprobación viva. Otros contextos validan rol/titularidad/asignación del contexto.
+  Misma infraestructura, sin nuevo microservicio o tabla de estudiantes duplicada.
+- Despliegue: V3 BC01 auditoría, dos rutas de registro públicas y portal /registro;
+  /admin/operar protegido. Tokens en memoria y duración máxima 5 minutos del contexto.
+- UI: Login→Crear cuenta estudiante; nombre/correo/Escuela/contraseña/confirmación→éxito
+  e Iniciar sesión. Admin→selector global→aviso Modo Administrador con usuario/rol y volver.
+- Evidencia: docs/casos-de-uso/CU24 y CU23/OPERACION-GLOBAL.md, 10 unitarias y 17 HTTP.
+  Flujo administrativo hasta constancia y otra Escuela; sin prueba visual, validación
+  de propiedad del correo, IA implementada o regresión completa.

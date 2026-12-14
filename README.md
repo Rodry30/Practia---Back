@@ -309,3 +309,14 @@ No crea estudiantes ni concede permisos académicos al Administrador. CU24 pendi
 Demo local: administrador@practia.local con DEMO_PASSWORD del .env, sin exponerla aquí.
 Producción: bootstrap explícito, documentado en backend docs/casos-de-uso/CU23/.
 Detalle, evidencia e instrucciones guardados; TA_2 sin cambios.
+
+
+### CU24 y acceso global del Administrador
+
+Registro público /registro desde Login: nombre, Escuela y contraseña propia; el backend
+acepta únicamente dominio exacto @untels.edu.pe y fija el rol ESTUDIANTE. No verifica
+propiedad del buzón por correo. El Administrador puede operar todos los CU implementados
+mediante /admin/operar, seleccionando usuario/Escuela con contexto firmado y auditado,
+aviso visible y retorno a su cuenta. Esta ampliación sustituye su restricción académica
+inicial. Detalle/pruebas: backend docs/casos-de-uso/CU24/ y CU23/OPERACION-GLOBAL.md.
+Diagramas pendientes guardados; TA_2 sin cambios. Quedan CU20–CU22 de IA.

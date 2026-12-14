@@ -12,7 +12,7 @@ public class SecurityConfig {
     @Bean SecurityWebFilterChain security(ServerHttpSecurity http, UrlBasedCorsConfigurationSource cors) {
         return http.csrf(ServerHttpSecurity.CsrfSpec::disable)
           .cors(c -> c.configurationSource(cors))
-          .authorizeExchange(a -> a.pathMatchers("/actuator/health","/actuator/health/**","/api/auth/login","/api/auth/jwks.json").permitAll().anyExchange().authenticated())
+          .authorizeExchange(a -> a.pathMatchers("/actuator/health","/actuator/health/**","/api/auth/login","/api/auth/jwks.json","/api/auth/registro/escuelas","/api/auth/registro/estudiantes").permitAll().anyExchange().authenticated())
           .oauth2ResourceServer(o -> o.jwt(j -> {})).build();
     }
     @Bean ReactiveJwtDecoder jwtDecoder(@Value("${JWK_SET_URI:http://localhost:8081/api/auth/jwks.json}") String uri, @Value("${JWT_ISSUER:practia}") String issuer) {

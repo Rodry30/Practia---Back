@@ -1,7 +1,7 @@
 package pe.edu.untels.practia.identidad.interfaces.rest;
 import org.springframework.http.*;import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;import org.springframework.dao.*;
-@RestControllerAdvice(assignableTypes={GestionUsuariosController.class,PasswordController.class})
+@RestControllerAdvice(assignableTypes={GestionUsuariosController.class,PasswordController.class,RegistroEstudianteController.class,OperacionAdministradorController.class})
 public class GestionUsuariosExceptionHandler {
  public record Error(String codigo,String mensaje){}
  private ResponseEntity<Error> error(int s,String c,String m){return ResponseEntity.status(s).cacheControl(CacheControl.noStore()).body(new Error(c,m));}

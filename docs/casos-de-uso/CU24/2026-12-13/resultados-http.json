@@ -1,0 +1,119 @@
+{
+  "fecha": "2026-12-13T21:38:06.766442-05:00",
+  "total": 17,
+  "correctos": 17,
+  "pruebas": [
+    {
+      "prueba": "Servidor rechaza dominio ajeno subdominio y sufijo impostor",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Registro publico normaliza correo y fija ESTUDIANTE sin aceptar rol inyectado",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Replay de registro no duplica cuenta y correo repetido se rechaza",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Estudiante registrado ingresa y consulta requisitos",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Estudiante normal no obtiene contexto administrativo",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Administrador abre los cuatro roles incluso personal con cambio inicial pendiente",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Contexto de estudiante no anida delegaciones ni cambia contraseñas ajenas",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Administrador opera tambien en otra Escuela",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Administrador presenta solicitud en contexto del estudiante titular",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Administrador revisa requisitos y deriva en contexto de Secretaria",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Administrador asigna y envia informe en contexto de Comision",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Administrador registra conformidad en contexto del docente asignado",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Administrador valida y emite constancia atravesando BC03 y BC02",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Administrador descarga la constancia en contexto del estudiante",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Auditoria conserva Administrador real y usuarios de los cuatro actores",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Desactivar titular invalida contexto administrativo del estudiante",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Revocar Administrador invalida todos sus contextos previos",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "cuentasTecnicas": 6,
+  "expedienteId": "7e8857fc-775d-4c41-bfef-25490965fd6f",
+  "informeId": "d9f369d1-b48e-4021-9bcc-af5e7dc94ac0",
+  "auditoriaAdministrativa": {
+    "aperturas": 5,
+    "intentos": 10,
+    "usuarios": 5
+  },
+  "flujoOperadoPorAdministrador": "Presentacion → requisitos → derivacion → asignacion → envio → conformidad → validacion → emision → descarga",
+  "nota": "Una solicitud tecnica operada en los cuatro roles, otra Escuela y revocacion. Sin correo, verificacion de propiedad de correo o firma criptografica; sin regresion completa o prueba visual."
+}
