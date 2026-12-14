@@ -8,11 +8,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import pe.edu.untels.practia.identidad.infrastructure.persistence.*;
 @Configuration @ConditionalOnProperty(name="practia.demo.enabled",havingValue="true")
 public class DemoUsersConfig {
-    @Bean CommandLineRunner demoUsers(UsuarioJpaRepository users, PasswordEncoder encoder, @Value("${practia.demo.password}") String password) {
+    @Bean CommandLineRunner demoUsers(UsuarioJpaRepository users, PasswordEncoder encoder, @Value("${practia.demo.password}") String password, org.springframework.jdbc.core.JdbcTemplate jdbc) {
         return args -> {
             if (password.length()<12) throw new IllegalStateException("DEMO_PASSWORD debe contener al menos 12 caracteres");
             var escuela=UUID.fromString("00000000-0000-0000-0000-000000000001");
-            for (String rol : new String[]{"ESTUDIANTE","SECRETARIA","COMISION","DOCENTE"}) {
+            jdbc.update("INSERT INTO escuela_acceso(id,nombre) VALUES(?,?) ON CONFLICT(id) DO NOTHING",escuela,"Escuela del prototipo");
+            for (String rol : new String[]{"ESTUDIANTE","SECRETARIA","COMISION","DOCENTE","ADMINISTRADOR"}) {
                 String email=rol.toLowerCase(java.util.Locale.ROOT)+"@practia.local";
                 if (users.findByEmailIgnoreCase(email).isEmpty()) users.save(new UsuarioEntity(UUID.randomUUID(),email,encoder.encode(password),"Demo "+rol,rol,escuela));
             }

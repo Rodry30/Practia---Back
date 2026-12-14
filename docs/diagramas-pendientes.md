@@ -632,3 +632,42 @@ cinco contextos; guardar .drawio y PNG/SVG cuando se dibuje. TA_2 sin cambios ah
   ante envío incierto conservar texto/ID para replay. Sin guardar borrador tras recarga.
 - Trazabilidad: docs/casos-de-uso/CU19 y evidencia 2026-12-13: 5 unitarias y 13 HTTP,
   sin afirmar prueba visual, polling de navegador, notificación externa o regresión total.
+
+
+## CU23 — Gestión de personal y cambio inicial (13/12/2026)
+
+Conservar Arial, paleta y formas de ARCHIVOS PRACTIA. TA_2 no se modifica. Generar
+fuente .drawio y PNG/SVG después; no afirmar que las imágenes ya se actualizaron.
+
+- Casos de uso: nuevo actor Administrador → CU23 Gestionar usuarios. Subflujos: crear
+  personal, consultar, editar datos, activar/desactivar y restablecer contraseña.
+  Solo Secretaría, Comisión y Docente; alcance todas las Escuelas. No permisos de
+  trámites académicos ni registro de estudiantes dentro de CU23.
+- CU24: mantener numeración y renombrar Crear usuario a Registrarse como estudiante.
+  Actor Estudiante, pendiente de implementación. No include CU23↔CU24. CU00 debe incluir
+  al nuevo actor Administrador como quinto rol autenticado.
+- Cambio de contraseña: representar soporte para todos los roles; primer acceso con
+  bandera activa debe cambiar antes de funciones. Puede ser extend de Iniciar sesión
+  bajo condición cambio requerido, con obligatoriedad especificada en flujo/regla.
+  No poner include incondicional desde todos los CU ni asignar nueva numeración sin revisar catálogo.
+- Secuencia alta: Admin → Angular → Gateway → Identidad/gestor; sesión vigente/admin,
+  validaciones, TX/bloqueo/replay, BCrypt, usuario/auditoría, commit 201/200. Entrega
+  personal fuera del sistema; sin correo ni contraseñas en respuesta/auditoría.
+- Secuencia primer acceso: login → JWT/flag → cambio-clave; funciones bloqueadas403;
+  clave actual+nueva → TX/version++/flagfalse/auditoría → logout → nuevo login.
+- Secuencia desactivación/reset: bloqueo de usuario/versión esperada, cambio/version++,
+  auditoría/commit. Próxima solicitud con token anterior Gateway→Identidad/sesion401;
+  no enrutar al servicio destino. Una operación ya en curso puede terminar.
+- Clases: Cuenta/Usuario con rol ADMINISTRADOR, versionToken y cambiarPassword;
+  EscuelaAcceso, AuditoriaCuenta, GestionUsuariosUseCase/Port/JDBC, controladores de
+  gestión y password; validador vivo y filtro de cambio requerido. Rol/Escuela inmutables
+  en edición del personal. Sin relación SQL entre bases de contextos.
+- C4/DDD/componentes: todo CU23 en BC01, mismo PostgreSQL. Gateway consulta BC01 por
+  REST para vigencia antes de cada API protegida. Mantener servicios internos privados.
+  Timeout/fallo de Identidad deniega acceso; no hay caché ni nuevo microservicio.
+- Despliegue: Identidad V2, Gateway y portal actualizados; bootstrap de administrador
+  por entorno, distinto del demo. Sin secretos literales en diagramas/repositorio.
+- UI: rol/catálogo Escuela/contraseña inicial y casilla marcada por defecto editable;
+  edición con activación/reset y versión; login→cambio obligatorio→nuevo login.
+- Evidencia: docs/casos-de-uso/CU23/2026-12-13, 7 unitarias y 15 HTTP esenciales.
+  Sin prueba visual o bootstrap productivo probado. CU24 e IA pendientes.

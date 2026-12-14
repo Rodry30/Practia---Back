@@ -1,0 +1,30 @@
+{
+  "total": 7,
+  "errores": 0,
+  "fallos": 0,
+  "suites": [
+    {
+      "suite": "pe.edu.untels.practia.identidad.GestionUsuariosTest",
+      "total": 5,
+      "errores": 0,
+      "fallos": 0,
+      "pruebas": [
+        "validadorRechazaVersionRevocadaYCuentaInactiva",
+        "altaRequierePersonalYMarcaCambioPorDefecto",
+        "opcionDesmarcadaSeConservaYReplayNoDuplica",
+        "cambioPersonalExigeActualYRevocaSesionAnterior",
+        "desactivarIncrementaVersionSinCambiarRolEscuela"
+      ]
+    },
+    {
+      "suite": "pe.edu.untels.practia.identidad.LoginUseCaseTest",
+      "total": 2,
+      "errores": 0,
+      "fallos": 0,
+      "pruebas": [
+        "credencialesInvalidasNoEmitenToken",
+        "loginEmiteTokenVerificableSinExponerClavePrivada"
+      ]
+    }
+  ]
+}

@@ -10,6 +10,8 @@ public class UsuarioEntity {
     @Column(nullable=false) public String rol;
     @Column(name="escuela_id", nullable=false) public UUID escuelaId;
     @Column(nullable=false) public boolean activo;
+    @Column(name="version_token",nullable=false) public long versionToken;
+    @Column(name="cambiar_password",nullable=false) public boolean cambiarPassword;
     protected UsuarioEntity() {}
     public UsuarioEntity(UUID id, String email, String hash, String nombre, String rol, UUID escuela) {
         this.id=id; this.email=email; this.passwordHash=hash; this.nombre=nombre; this.rol=rol; this.escuelaId=escuela; this.activo=true;

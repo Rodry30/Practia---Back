@@ -8,6 +8,6 @@ public class CuentaAccesoJpaAdapter implements CuentaAccesoRepository {
  private final UsuarioJpaRepository users;
  public CuentaAccesoJpaAdapter(UsuarioJpaRepository users) { this.users=users; }
  @Override public Optional<CuentaAcceso> findByEmailIgnoreCase(String email) {
-  return users.findByEmailIgnoreCase(email).map(u->new CuentaAcceso(u.id,u.passwordHash,u.nombre,u.rol,u.escuelaId,u.activo));
+  return users.findByEmailIgnoreCase(email).map(u->new CuentaAcceso(u.id,u.passwordHash,u.nombre,u.rol,u.escuelaId,u.activo,u.versionToken,u.cambiarPassword));
  }
 }

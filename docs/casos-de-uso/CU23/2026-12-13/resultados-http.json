@@ -1,0 +1,103 @@
+{
+  "fecha": "2026-12-13T21:22:17.353383-05:00",
+  "total": 15,
+  "correctos": 15,
+  "pruebas": [
+    {
+      "prueba": "Sin sesion no se gestiona usuarios",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Estudiante no tiene permisos administrativos",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Administrador no puede ejecutar operaciones de Secretaria",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Alta de Secretaria exige cambio por defecto y no expone contraseña",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Replay recupera cuenta sin duplicar y correo o datos distintos se rechazan",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "No crea estudiantes ni administradores por CU23",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Desmarcar cambio permite al docente acceder directamente",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Administrador crea Comision de otra Escuela",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Primer ingreso exige cambio tambien en backend antes de funciones",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Contraseña actual incorrecta no cambia la cuenta",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Cambiar contraseña desbloquea funciones y revoca token y clave anteriores",
+      "esperado": 204,
+      "obtenido": 204,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Desactivar bloquea login y token previo en otro microservicio",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Reactivar y restablecer contraseña vuelve a exigir cambio y revoca sesiones",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Version anterior no sobrescribe cambios administrativos",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Lista global paginada y auditoria sin secretos",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "cuentasTecnicas": 3,
+  "escuelasTecnicas": 1,
+  "auditorias": 7,
+  "revocacionEnGatewayVerificada": true,
+  "cambioInicialObligatorioVerificado": true,
+  "nota": "Tres cuentas tecnicas del personal; ninguna solicitud o archivo de negocio modificado. Sin prueba visual ni regresion completa."
+}

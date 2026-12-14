@@ -30,6 +30,11 @@ practia:
   identity:
     key-directory: ${JWT_KEY_DIRECTORY:./.local/keys}
     token-minutes: ${JWT_TOKEN_MINUTES:30}
+  admin:
+    bootstrap-enabled: ${ADMIN_BOOTSTRAP_ENABLED:false}
+    email: ${ADMIN_BOOTSTRAP_EMAIL:}
+    password: ${ADMIN_BOOTSTRAP_PASSWORD:}
+    escuela-id: ${ADMIN_BOOTSTRAP_ESCUELA_ID:00000000-0000-0000-0000-000000000001}
   demo:
     enabled: ${DEMO_ENABLED:false}
     password: ${DEMO_PASSWORD:}

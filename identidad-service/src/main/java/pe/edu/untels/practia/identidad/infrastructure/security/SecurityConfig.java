@@ -16,13 +16,14 @@ public class SecurityConfig {
         var converter = new JwtAuthenticationConverter(); converter.setJwtGrantedAuthoritiesConverter(roles);
         return http.csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(a -> a.requestMatchers("/actuator/health", "/actuator/health/**", "/api/auth/login", "/api/auth/jwks.json").permitAll().requestMatchers("/api/auth/docentes", "/api/auth/docentes/**").hasRole("COMISION").anyRequest().authenticated())
-            .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter))).build();
+            .authorizeHttpRequests(a -> a.requestMatchers("/actuator/health", "/actuator/health/**", "/api/auth/login", "/api/auth/jwks.json").permitAll().requestMatchers("/api/auth/admin", "/api/auth/admin/**").hasRole("ADMINISTRADOR").requestMatchers("/api/auth/docentes", "/api/auth/docentes/**").hasRole("COMISION").anyRequest().authenticated())
+            .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter)))
+            .addFilterAfter(new CambioPasswordFilter(),org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.class).build();
     }
     @Bean
-    JwtDecoder jwtDecoder(IdentityKeys keys, @Value("${practia.security.issuer}") String issuer) {
+    JwtDecoder jwtDecoder(IdentityKeys keys, @Value("${practia.security.issuer}") String issuer, CuentaVigenteValidator vigente) {
         var decoder = NimbusJwtDecoder.withPublicKey(keys.publicKey()).build();
-        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(issuer));
+        decoder.setJwtValidator(new org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator<>(JwtValidators.createDefaultWithIssuer(issuer),vigente));
         return decoder;
     }
 }

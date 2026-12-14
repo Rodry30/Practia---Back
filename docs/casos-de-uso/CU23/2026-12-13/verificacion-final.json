@@ -1,0 +1,15 @@
+{
+  "unitarias": 7,
+  "http": 15,
+  "compilacionJava21Docker": true,
+  "compilacionAngularProduccion": true,
+  "cuentasTecnicasRetiradas": 3,
+  "escuelasTecnicasRetiradas": 1,
+  "auditoriasTecnicasRespaldadasYRetiradas": 7,
+  "cuentaAdministradorDemoDisponible": true,
+  "datosNegocioModificados": false,
+  "cambioInicialObligatorio": true,
+  "revocacionGateway": true,
+  "regresionCompletaEjecutada": false,
+  "pruebaVisualNavegadorRealizada": false
+}

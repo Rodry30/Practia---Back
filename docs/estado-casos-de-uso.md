@@ -1,6 +1,6 @@
 # Estado actual de casos de uso — Practia
 
-Actualizado el 13/12/2026 después de CU19. Implementado significa alcance de negocio
+Actualizado el 13/12/2026 después de CU23. Implementado significa alcance de negocio
 documentado y comprobado en cada entrega, sin implicar puesta en producción o avisos externos.
 Las referencias a pendientes en entregas antiguas se conservan como registro histórico.
 
@@ -26,9 +26,11 @@ Las referencias a pendientes en entregas antiguas se conservan como registro his
 | CU20 | Solicitar revisión preliminar con IA | Pendiente |
 | CU21 | Consultar análisis preliminar de IA | Pendiente |
 | CU22 | Incorporar hallazgos de IA a revisión formal | Pendiente |
+| CU23 | Gestionar cuentas de Secretaría, Comisión y Docente | Implementado; Administrador global |
+| CU24 | Registrarse como estudiante | Pendiente, separado del gestor de personal |
 
-Total CU00–CU22: 20 con alcance principal implementado, 3 pendientes.
-Orden siguiente: CU20/CU21 → CU22.
+Total CU00–CU24: 21 con alcance principal implementado, 4 pendientes.
+Pendientes: CU24 y CU20/CU21/CU22. Cambio de contraseña personal implementado como soporte de autenticación en CU23.
 
 Complementos pendientes: publicación outbox/consumo idempotente, entrega de notificaciones,
 proveedor real de IA y su configuración, formatos oficiales, configuración de despliegue

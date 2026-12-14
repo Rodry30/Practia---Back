@@ -22,9 +22,9 @@ public class LoginUseCase {
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Credenciales incorrectas"));
         var now=Instant.now(); var expires=now.plusSeconds(minutes*60);
         var claims=JwtClaimsSet.builder().issuer(issuer).subject(user.id().toString()).issuedAt(now).expiresAt(expires)
-            .claim("roles",List.of(user.rol())).claim("nombre",user.nombre()).claim("escuela_id",user.escuelaId().toString()).build();
+            .claim("version_token",user.versionToken()).claim("cambiar_password",user.cambiarPassword()).claim("roles",List.of(user.rol())).claim("nombre",user.nombre()).claim("escuela_id",user.escuelaId().toString()).build();
         var header=JwsHeader.with(SignatureAlgorithm.RS256).keyId("practia-local-v1").build();
         String token=encoder.encode(JwtEncoderParameters.from(header,claims)).getTokenValue();
-        return Map.of("accessToken",token,"tokenType","Bearer","expiresIn",minutes*60,"nombre",user.nombre(),"rol",user.rol());
+        return Map.of("accessToken",token,"tokenType","Bearer","expiresIn",minutes*60,"nombre",user.nombre(),"rol",user.rol(),"cambiarPassword",user.cambiarPassword());
     }
 }

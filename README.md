@@ -296,3 +296,16 @@ cada 8 segundos en pantalla visible y reintentos sin duplicar mensajes. Solo par
 de la misma Escuela; las observaciones formales se mantienen en Revisión. Texto en
 PostgreSQL BC03, sin archivos nuevos. Detalle y evidencia: backend docs/casos-de-uso/CU19/.
 Diagramas registrados para después; TA_2 sin cambios. Quedan CU20–CU22 y notificaciones.
+
+
+### CU23 — Gestión de usuarios del personal
+
+ADMINISTRADOR gestiona cuentas de Secretaría/Comisión/Docente de todas las Escuelas
+en /admin/usuarios. Crear/editar datos, activar/desactivar y restablecer contraseña.
+Casilla Pedir cambiar contraseña al iniciar sesión marcada por defecto y desmarcable;
+si está activa debe completarse /cambiar-clave antes de las funciones. Los cambios de
+acceso invalidan los JWT anteriores mediante versión y verificación viva del Gateway.
+No crea estudiantes ni concede permisos académicos al Administrador. CU24 pendiente.
+Demo local: administrador@practia.local con DEMO_PASSWORD del .env, sin exponerla aquí.
+Producción: bootstrap explícito, documentado en backend docs/casos-de-uso/CU23/.
+Detalle, evidencia e instrucciones guardados; TA_2 sin cambios.

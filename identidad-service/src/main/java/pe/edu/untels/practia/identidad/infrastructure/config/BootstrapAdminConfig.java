@@ -1,0 +1,10 @@
+package pe.edu.untels.practia.identidad.infrastructure.config;
+import java.util.*;import org.springframework.context.annotation.*;import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;import org.springframework.beans.factory.annotation.Value;
+import org.springframework.jdbc.core.JdbcTemplate;import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.transaction.PlatformTransactionManager;import org.springframework.transaction.support.TransactionTemplate;
+import pe.edu.untels.practia.identidad.application.usecase.GestionUsuariosUseCase;
+@Configuration @ConditionalOnProperty(name="practia.admin.bootstrap-enabled",havingValue="true")
+public class BootstrapAdminConfig {
+ @Bean CommandLineRunner bootstrapAdmin(JdbcTemplate jdbc,PasswordEncoder encoder,PlatformTransactionManager manager,@Value("${practia.admin.email}") String email,@Value("${practia.admin.password}") String password,@Value("${practia.admin.escuela-id}") UUID escuela){return args->{GestionUsuariosUseCase.validarPassword(password);String correo=email.strip().toLowerCase(Locale.ROOT);if(!correo.contains("@"))throw new IllegalStateException("Configura el correo del administrador inicial.");new TransactionTemplate(manager).executeWithoutResult(s->{jdbc.query("SELECT pg_advisory_xact_lock(230023)",r->{return null;});if(Boolean.TRUE.equals(jdbc.queryForObject("SELECT EXISTS(SELECT 1 FROM usuario WHERE rol='ADMINISTRADOR')",Boolean.class)))return;jdbc.update("INSERT INTO escuela_acceso(id,nombre) VALUES(?,?) ON CONFLICT(id) DO NOTHING",escuela,"Escuela "+escuela);UUID id=UUID.randomUUID();jdbc.update("INSERT INTO usuario(id,email,password_hash,nombre,rol,escuela_id,cambiar_password) VALUES(?,?,?,'Administrador inicial','ADMINISTRADOR',?,true)",id,correo,encoder.encode(password),escuela);jdbc.update("INSERT INTO auditoria_cuenta(id,usuario_id,accion,datos) VALUES(?,?,'BOOTSTRAP','{}'::jsonb)",UUID.randomUUID(),id);});};}
+}
