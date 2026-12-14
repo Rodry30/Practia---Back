@@ -1,0 +1,16 @@
+{
+  "unitarias": 5,
+  "http": 13,
+  "compilacionJava21Docker": true,
+  "compilacionAngularProduccion": true,
+  "flujoAcademicoSinMutaciones": true,
+  "conversaciones": 1,
+  "mensajesOriginales": 2,
+  "eventosChatPendientes": 2,
+  "fixturesRetiradas": 1,
+  "cuentasTecnicasRetiradas": 1,
+  "archivosRespaldadosYRetirados": 7,
+  "regresionCompletaEjecutada": false,
+  "pruebaVisualNavegadorRealizada": false,
+  "pruebaPollingNavegadorRealizada": false
+}

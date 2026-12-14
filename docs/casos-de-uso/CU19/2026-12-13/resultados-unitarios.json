@@ -1,0 +1,13 @@
+{
+  "suite": "pe.edu.untels.practia.evaluacion.ChatInformeTest",
+  "total": 5,
+  "errores": 0,
+  "fallos": 0,
+  "pruebas": [
+    "historialAcotadoOrdenadoYCursorValidado",
+    "falloDePersistenciaRevierteLaTransaccion",
+    "replayNoDuplicaYOtroContenidoConflicta",
+    "vacioExcesivoOControlNoSePersisten",
+    "ajenoNoConsultaMensajesNiEscribe"
+  ]
+}

@@ -1,6 +1,6 @@
 # Estado actual de casos de uso — Practia
 
-Actualizado el 13/12/2026 después de CU03. Implementado significa alcance de negocio
+Actualizado el 13/12/2026 después de CU19. Implementado significa alcance de negocio
 documentado y comprobado en cada entrega, sin implicar puesta en producción o avisos externos.
 Las referencias a pendientes en entregas antiguas se conservan como registro histórico.
 
@@ -22,13 +22,13 @@ Las referencias a pendientes en entregas antiguas se conservan como registro his
 | CU13 | Registrar validación de Comisión | Implementado |
 | CU14 / CU15 | Revisar informe y registrar observaciones | Implementado con PDF de observaciones firmado declarado |
 | CU16 | Registrar conformidad del informe | Implementado |
-| CU19 | Intercambiar mensajes sobre el informe | Pendiente |
+| CU19 | Intercambiar mensajes sobre el informe | Implementado: texto privado por informe |
 | CU20 | Solicitar revisión preliminar con IA | Pendiente |
 | CU21 | Consultar análisis preliminar de IA | Pendiente |
 | CU22 | Incorporar hallazgos de IA a revisión formal | Pendiente |
 
-Total CU00–CU22: 19 con alcance principal implementado, 4 pendientes.
-Orden siguiente: CU19 → CU20/CU21 → CU22.
+Total CU00–CU22: 20 con alcance principal implementado, 3 pendientes.
+Orden siguiente: CU20/CU21 → CU22.
 
 Complementos pendientes: publicación outbox/consumo idempotente, entrega de notificaciones,
 proveedor real de IA y su configuración, formatos oficiales, configuración de despliegue

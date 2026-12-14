@@ -597,3 +597,38 @@ fuente .drawio y PNG/SVG cuando se elaboren las imágenes.
   fallo académico, además del límite de 200 hitos por contexto.
 - Pruebas/trazabilidad: docs/casos-de-uso/CU03 y evidencia 2026-12-13. 5 unitarias y
   12 HTTP; no afirmar prueba visual, regresión completa o caída real de BC03 probada.
+
+
+## CU19 — Chat estudiante/docente asignado (13/12/2026)
+
+Mantener Arial, paleta, formas y alineación de ARCHIVOS PRACTIA. Conservar CU19 y los
+cinco contextos; guardar .drawio y PNG/SVG cuando se dibuje. TA_2 sin cambios ahora.
+
+- Casos de uso: Estudiante y docente asignado comparten CU19 Intercambiar mensajes
+  sobre el informe. Precondición CU11 enviado; chat de coordinación separado de
+  CU14/CU15/CU12/CU08. No incluir Secretaría/Comisión como participantes ni adjuntos.
+- Secuencia de envío: actor → Angular → Gateway → ChatInformeController →
+  ChatInformeUseCase; propiedad/escuela/envío, texto, TX/bloqueo expediente,
+  revalidar, recuperar ID o crear conversación y mensaje/outbox, commit 201/200.
+  Alternativas 401/403/404, 400, 409 y rollback. Actor tomado del JWT.
+- Secuencia de lectura: GET no crea conversación; carga últimos 50 o cursor antes/
+  después, respuesta ordenada y mezcla por ID. Consulta periódica cada 8 segundos
+  solo mientras pantalla esté visible; sin WebSocket, presencia o lectura confirmada.
+  No adelantar cursor con respuesta POST: recuperar novedades desde último conocido.
+- Clases: Informe 1—0..1 Conversacion, Conversacion 1—0..* Mensaje; participantes
+  derivados de Informe/AsignacionCalificador. Mensaje ID, secuencia, remitente,
+  texto y fecha; immutable desde API. Agregar ChatInformeUseCase, ChatInformePort,
+  JDBC y controlador. No nueva entidad de archivo o un servicio Chat independiente.
+- C4/DDD: chat dentro de BC03 Evaluación, misma base evaluacion_db. Angular consulta
+  por Gateway; outbox MensajeInformeEnviado pendiente hacia Notificaciones. No dibujar
+  correo entregado, socket o sexto contexto. Los PDF usan el volumen existente y
+  no participan del envío de texto.
+- Despliegue: Evaluación V11 agrega secuencia/índice/constraint a mensaje, sin nuevo
+  contenedor o puerto. Portal Angular independiente con /chat y /chat/{expedienteId}.
+- Estados: chat no modifica etapas del informe ni el expediente; persiste entre
+  correcciones y validación, sin cierre automático al emitir constancia en BC02.
+- UI: bandeja de informes enviados → conversación privada con mensajes propios/recibidos,
+  fecha, texto de hasta 2000, anteriores y actualización. Estado vacío y errores;
+  ante envío incierto conservar texto/ID para replay. Sin guardar borrador tras recarga.
+- Trazabilidad: docs/casos-de-uso/CU19 y evidencia 2026-12-13: 5 unitarias y 13 HTTP,
+  sin afirmar prueba visual, polling de navegador, notificación externa o regresión total.

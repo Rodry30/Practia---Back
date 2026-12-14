@@ -1,0 +1,95 @@
+{
+  "fecha": "2026-12-13T20:52:32.798945-05:00",
+  "total": 13,
+  "correctos": 13,
+  "pruebas": [
+    {
+      "prueba": "Sin sesion no se consulta el chat",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Secretaria no participa en el chat privado",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Chat no disponible antes del envio al docente",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Ambos participantes ven el chat vacio sin crear conversacion al leer",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Texto vacio excesivo o con controles no se guarda",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Envio simultaneo identico registra un mensaje y recupera el mismo cargo",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Identificador reutilizado con otros datos no reemplaza el mensaje",
+      "esperado": 409,
+      "obtenido": 409,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Docente responde en texto y el estudiante recibe la misma respuesta",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Historial incremental y anterior mantienen orden y perspectiva del participante",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro estudiante no consulta ni envia ni lista conversaciones ajenas",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otro docente de la Escuela no participa en la conversacion",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Otra Escuela no accede aunque conozca el enlace",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "CORRECTO"
+    },
+    {
+      "prueba": "Cursores y paginacion invalidos se rechazan",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "CORRECTO"
+    }
+  ],
+  "expedienteId": "f1e89a25-9a8f-411a-b696-19853834b90e",
+  "informeId": "32c87d13-9d7e-4f6e-ae42-91e500b38723",
+  "persistenciaChat": {
+    "conversaciones": 1,
+    "mensajes": 2,
+    "eventosChat": 2,
+    "publicados": 0
+  },
+  "flujoAcademicoSinMutaciones": true,
+  "nota": "Una fixture tecnica enviada al docente. Dos mensajes originales y replay concurrente. Sin regresion completa, correo o notificacion entregada."
+}
