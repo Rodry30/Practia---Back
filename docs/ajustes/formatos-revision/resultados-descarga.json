@@ -1,0 +1,16 @@
+[
+  {
+    "actor": "docente",
+    "http": 200,
+    "word_nativo": true,
+    "macro": false,
+    "contenido_coincide": true
+  },
+  {
+    "actor": "comision",
+    "http": 200,
+    "word_nativo": true,
+    "macro": false,
+    "contenido_coincide": true
+  }
+]
