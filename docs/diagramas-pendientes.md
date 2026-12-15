@@ -764,3 +764,11 @@ Secuencia CU20: cola PostgreSQL, worker, generateContent, JSON validado y proced
 Alternativas: sin clave, cuota 429, bloqueo o truncamiento; revisión manual siempre disponible.
 CU21 conserva proveedor/modelo y CU22 incorporación explícita del docente.
 Detalle: casos-de-uso/CU20-CU21-CU22/GEMINI.md. TA_2 sin cambios.
+
+
+## Avisos internos — 15/12/2026
+
+Actualizar C4/componentes/secuencia con outbox -> RabbitMQ -> BC04, consumo idempotente,
+API autenticada, contador y lectura por usuario. Ver ajustes/notificaciones-internas/README.md.
+Los apartados anteriores son evidencia histórica: ahora sí existen publicadores y consumidor de avisos.
+Correo continúa pendiente. TA_2 sin cambios.

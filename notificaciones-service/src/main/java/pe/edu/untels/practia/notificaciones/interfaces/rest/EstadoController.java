@@ -5,5 +5,5 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/notificaciones")
 public class EstadoController {
     @GetMapping("/estado")
-    public Map<String, String> estado() { return Map.of("servicio", "notificaciones-service", "estado", "BASE_DISPONIBLE", "alcance", "Estructura inicial; casos de negocio pendientes"); }
+    public Map<String, String> estado() { return Map.of("servicio", "notificaciones-service", "estado", "AVISOS_INTERNOS", "alcance", "Bandeja, contador y lectura por usuario y Escuela; correo pendiente"); }
 }

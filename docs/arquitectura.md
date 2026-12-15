@@ -9,13 +9,15 @@
 | BC-05 Asistencia de Revisión con IA | asistencia-ia-service | Trabajos, hallazgos, trazabilidad |
 
 El Gateway enruta a Identidad, Expedientes, Evaluación y Notificaciones.
-Evaluación será el coordinador del análisis de IA. El servicio de IA deberá obtener
+Evaluación coordina el análisis de IA. El servicio de IA obtiene
 la versión autorizada mediante Evaluación; nunca leer directamente el almacenamiento.
 El chat pertenece a Evaluación y solo admite estudiante y docente asignado.
 Los mensajes no reemplazan las observaciones formales. Ningún análisis modifica
 la calificación ni el estado del expediente automáticamente.
 
-El proyecto es una base estructural: las integraciones de negocio descritas todavía
-no están implementadas. El proveedor de IA se encuentra detrás de RevisionIaPort.
-Las tablas Outbox y las colas preparan el desarrollo posterior; no existe aún un
-publicador ni consumidores de negocio. No hay transacciones entre bases de datos.
+Los casos principales están implementados como prototipo. BC05 usa Gemini Flash-Lite
+configurable detrás de RevisionIaPort, con revisión humana obligatoria.
+BC02, BC03 y BC05 publican avisos desde sus outbox a RabbitMQ con confirmación.
+BC04 consume idempotentemente y conserva avisos y lecturas por usuario/rol/Escuela.
+No hay acceso entre bases de contextos ni transacciones distribuidas. Correo pendiente.
+Detalle y evidencia: ajustes/notificaciones-internas/README.md.

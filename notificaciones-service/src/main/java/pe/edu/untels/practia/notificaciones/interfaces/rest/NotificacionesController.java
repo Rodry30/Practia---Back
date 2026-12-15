@@ -1,0 +1,12 @@
+package pe.edu.untels.practia.notificaciones.interfaces.rest;
+import java.util.*;import org.springframework.web.bind.annotation.*;import org.springframework.security.core.annotation.AuthenticationPrincipal;import org.springframework.security.oauth2.jwt.Jwt;import org.springframework.http.*;import org.springframework.web.server.ResponseStatusException;
+import pe.edu.untels.practia.notificaciones.application.usecase.NotificacionesService;
+@RestController @RequestMapping("/api/notificaciones") public class NotificacionesController {
+ private final NotificacionesService service;public NotificacionesController(NotificacionesService s){service=s;}
+ private NotificacionesService.Contexto ctx(Jwt j){try{var roles=j.getClaimAsStringList("roles");if(roles==null||roles.size()!=1||!Set.of("ESTUDIANTE","SECRETARIA","COMISION","DOCENTE","ADMINISTRADOR").contains(roles.getFirst()))throw new IllegalArgumentException();return new NotificacionesService.Contexto(UUID.fromString(j.getSubject()),UUID.fromString(j.getClaimAsString("escuela_id")),roles.getFirst());}catch(Exception ex){throw new ResponseStatusException(HttpStatus.FORBIDDEN,"La sesión no permite consultar avisos.");}}
+ @GetMapping public ResponseEntity<NotificacionesService.Bandeja> listar(@AuthenticationPrincipal Jwt j,@RequestParam(defaultValue="0") int pagina,@RequestParam(defaultValue="false") boolean soloNoLeidas){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.listar(ctx(j),pagina,soloNoLeidas));}
+ @GetMapping("/no-leidas") public ResponseEntity<Map<String,Long>> contar(@AuthenticationPrincipal Jwt j){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(Map.of("noLeidas",service.noLeidas(ctx(j))));}
+ @PutMapping("/{id}/lectura") public ResponseEntity<Void> leer(@AuthenticationPrincipal Jwt j,@PathVariable UUID id){service.leer(ctx(j),id);return ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build();}
+ @PutMapping("/lectura") public ResponseEntity<Void> todas(@AuthenticationPrincipal Jwt j){service.leerTodas(ctx(j));return ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build();}
+ @ExceptionHandler(ResponseStatusException.class) ResponseEntity<Map<String,String>> error(ResponseStatusException e){return ResponseEntity.status(e.getStatusCode()).cacheControl(CacheControl.noStore()).body(Map.of("mensaje",Objects.requireNonNullElse(e.getReason(),"Aviso no disponible.")));}
+}

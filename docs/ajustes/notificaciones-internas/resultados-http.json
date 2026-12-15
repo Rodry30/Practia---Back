@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "Eventos nuevos entregados por outbox y RabbitMQ",
+    "Destino enlaza al tramite del propietario",
+    "Otro estudiante no ve avisos personales",
+    "Otra Escuela no recibe avisos de Secretaria",
+    "Sin sesion no hay acceso",
+    "No se puede leer un aviso ajeno",
+    "No se puede leer un aviso de otra Escuela",
+    "Lectura propia y repetida idempotentes",
+    "Contador baja al leer",
+    "Filtro de no leidas",
+    "Evento repetido no duplica ni vuelve a poner no leida"
+  ],
+  "result": "PASS",
+  "accounts": "cuatro cuentas y dos Escuelas temporales; sin informes reales",
+  "secretary_notice": "82bd9cea-d69c-449e-b88e-8e979ee60430"
+}
