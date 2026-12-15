@@ -3,7 +3,7 @@ import java.util.List;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import pe.edu.untels.practia.asistenciaia.application.port.RevisionIaPort;
-@Component @ConditionalOnProperty(name="practia.ai.provider",havingValue="simulated",matchIfMissing=true)
+@Component @ConditionalOnProperty(name="practia.ai.provider",havingValue="simulated")
 public class SimulatedRevisionIaAdapter implements RevisionIaPort {
     @Override public Resultado analizar(String textoInforme, String guia) {
         if (textoInforme==null || textoInforme.isBlank() || guia==null || guia.isBlank())

@@ -33,9 +33,13 @@ practia:
     issuer: ${JWT_ISSUER:practia}
     jwk-set-uri: ${JWK_SET_URI:http://localhost:8081/api/auth/jwks.json}
   ai:
-    provider: ${AI_PROVIDER:openai}
+    provider: ${AI_PROVIDER:gemini}
     api-key: ${OPENAI_API_KEY:}
     model: ${AI_MODEL:}
     base-url: ${AI_BASE_URL:https://api.openai.com/v1}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.8-flash}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
   clients:
     evaluacion: ${EVALUACION_URL:http://localhost:8083}

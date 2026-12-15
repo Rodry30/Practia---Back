@@ -334,7 +334,8 @@ conservados. Detalle/evidencia en backend docs/ajustes/retirar-guia-comision/.
 Docente → Asistente de revisión o Revisar informe → Primera revisión con IA. Solicitud,
 estados/resultados, selección y texto adaptado; la revisión formal conserva procedencia
 de hallazgos cuando el docente la registra con su PDF firmado. Sin aprobación automática.
-Proveedor real OpenAI configurable, clave/modelo pendientes: OPENAI_API_KEY y AI_MODEL
+Proveedor real Gemini configurable, clave pendiente: GEMINI_API_KEY (modelo GEMINI_MODEL).
+Configuración: docs/casos-de-uso/CU20-CU21-CU22/GEMINI.md
 en .env del backend y recrear asistencia-ia-service. Sin resultados simulados como reales.
 Detalle, activación, límites, pruebas y diagramas: backend docs/casos-de-uso/CU20-CU21-CU22/.
 8 unitarias,16 HTTP y1 worker aislado; cero llamadas externas. TA_2 sin cambios.

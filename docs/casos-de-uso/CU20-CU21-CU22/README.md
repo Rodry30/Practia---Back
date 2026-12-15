@@ -6,15 +6,11 @@ BC05 Asistencia IA conserva el análisis y ejecuta el proveedor. TA_2 sin cambio
 
 ## Estado real y decisión de proveedor
 
-Usuario eligió proveedor real configurable con clave pendiente. Se implementa adaptador
-OpenAI Responses API con salida JSON estructurada y store=false. No hay modelo elegido
-por defecto, clave en Git, llamada real durante validación o fallback automático simulado.
-AI_PROVIDER=openai está configurado; faltan OPENAI_API_KEY y AI_MODEL para uso real.
-El adaptador simulado previo se conserva para compatibilidad, sin utilizarse en este flujo.
-
-Documentación oficial consultada: [quickstart](https://developers.openai.com/api/docs/quickstart)
-y [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
-PDFBox [3.0.8](https://pdfbox.apache.org/download.html) extrae el texto en BC05.
+Gemini es el proveedor predeterminado, con modelo configurable gemini-3.8-flash.
+La clave GEMINI_API_KEY queda pendiente. OpenAI se conserva como alternativa explícita.
+BC05 depende de RevisionIaPort; los adaptadores se seleccionan por AI_PROVIDER.
+No hay análisis simulado como respaldo automático cuando falta clave o falla la API.
+Ver [configuración Gemini](GEMINI.md) y sus pruebas esenciales.
 
 ## Acceso y reglas comunes
 
@@ -131,10 +127,10 @@ Gateway conserva control de sesión/Administrador de las entregas anteriores.
 
 En .env del backend (sin compartir ni confirmar claves en Git):
 
-    AI_PROVIDER=openai
-    OPENAI_API_KEY=<clave privada de tu proyecto>
-    AI_MODEL=<modelo de tu cuenta compatible con Responses y Structured Outputs>
-    AI_BASE_URL=https://api.openai.com/v1
+    AI_PROVIDER=gemini
+    GEMINI_API_KEY=<clave privada de tu proyecto>
+    GEMINI_MODEL=<modelo de tu cuenta compatible con Responses y Structured Outputs>
+    GEMINI_BASE_URL=https://generativelanguage.googleapis.com/v1beta
 
 Después de completar clave y modelo:
 
@@ -153,10 +149,11 @@ y cuenta configurados. No se ofrecen estimaciones de coste o garantías de exact
 | Sin clave no simular | Configuración explícita y 503 | Unitaria sin clave y HTTP sin trabajo |
 | PDF real y texto acotado | PDFBox, marcas de página, límites y no OCR | Unitarias PDF válido/vacío/inválido; worker aislado |
 | Procesar durable sin duplicar | Estado, intento_id, reclamo SQL, replay | Worker aislado: fallo, reintento, completado y replay |
-| Resultados verificables | Responses store=false, JSON schema y validación | Contrato HTTP local e incompleto/criterio inválido |
+| Resultados verificables | Gemini generateContent + JSON Schema y validación; OpenAI Responses alternativo | Contrato HTTP local, bloqueo, cuota y respuesta incompleta/inválida |
 | Selección humana trazable | Snapshot BC03 + incorporación/revisión en TX | HTTP selección, replay, inválida409 con rollback y registro201 |
 | Original y revisión manual conservados | Archivos separados y procedencia local | HTTP descarga original intacta y procedencia Comisión |
 
+Validación histórica del flujo (2026-12-13; OpenAI con servidor local):
 8 unitarias nuevas, 16 escenarios HTTP de aplicación y 1 flujo completo de worker
 aislado correctos; compilación Java21 y Angular producción en Docker. Sin regresión
 completa ni prueba visual de navegador. Cero llamadas a OpenAI real y cero consumo API.
@@ -175,3 +172,6 @@ de credenciales, no se presenta como comprobación ya realizada.
 
 Instrucciones en ../../diagramas-pendientes.md. Se mantienen cinco contextos, un solo
 volumen de PDF y decisiones finales humanas; no se modifica TA_2.
+
+Actualización Gemini (2026-12-14): 11 pruebas del módulo IA y compilación Angular
+correctas. Sin llamadas a proveedores reales. Ver RESULTADOS-GEMINI.md.

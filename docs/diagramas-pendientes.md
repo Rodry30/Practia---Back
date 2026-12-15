@@ -755,3 +755,12 @@ guardar .drawio y PNG/SVG. Eliminar referencias a IA operativa simulada de la ve
   sin IA. Mostrar proveedor pendiente de configuración; no inventar resultados.
 - Trazabilidad: docs/casos-de-uso/CU20-CU21-CU22. 8 unitarias,16 HTTP y1 worker aislado;
   sin llamada real OpenAI, prueba visual o regresión completa. Credenciales reales pendientes.
+
+
+## Proveedor Gemini — CU20/CU21/CU22
+
+Gemini API externo conectado por HTTPS a BC05. RevisionIaPort selecciona Gemini u OpenAI.
+Secuencia CU20: cola PostgreSQL, worker, generateContent, JSON validado y procedencia.
+Alternativas: sin clave, cuota 429, bloqueo o truncamiento; revisión manual siempre disponible.
+CU21 conserva proveedor/modelo y CU22 incorporación explícita del docente.
+Detalle: casos-de-uso/CU20-CU21-CU22/GEMINI.md. TA_2 sin cambios.
