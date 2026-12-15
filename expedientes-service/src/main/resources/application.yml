@@ -36,6 +36,7 @@ management:
       show-details: never
 practia:
   clients:
+    identidad: ${IDENTIDAD_URL:http://localhost:8081}
     evaluacion: ${EVALUACION_URL:http://localhost:8083}
   security:
     issuer: ${JWT_ISSUER:practia}

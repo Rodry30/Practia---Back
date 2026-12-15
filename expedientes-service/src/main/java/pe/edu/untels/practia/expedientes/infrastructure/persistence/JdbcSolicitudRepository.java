@@ -1,5 +1,6 @@
 package pe.edu.untels.practia.expedientes.infrastructure.persistence;
 import java.util.*;
+import pe.edu.untels.practia.expedientes.infrastructure.config.CatalogoEscuelaProvisioner;
 import java.time.*;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -8,8 +9,8 @@ import org.springframework.stereotype.Repository;
 import pe.edu.untels.practia.expedientes.domain.model.SolicitudConstancia;
 import pe.edu.untels.practia.expedientes.domain.repository.SolicitudRepository;
 @Repository public class JdbcSolicitudRepository implements SolicitudRepository {
- private final JdbcTemplate jdbc;public JdbcSolicitudRepository(JdbcTemplate jdbc){this.jdbc=jdbc;}
- public Optional<SolicitudConstancia.Politica> politica(UUID escuela){return jdbc.query("SELECT * FROM politica_presentacion WHERE escuela_id=?",(rs,n)->new SolicitudConstancia.Politica(escuela,rs.getString("version"),rs.getString("fuente"),rs.getBoolean("confirmado_institucionalmente"),Arrays.asList((String[])rs.getArray("tipos_requeridos").getArray())),escuela).stream().findFirst();}
+ private final JdbcTemplate jdbc;private final CatalogoEscuelaProvisioner escuelas;public JdbcSolicitudRepository(JdbcTemplate jdbc,CatalogoEscuelaProvisioner escuelas){this.jdbc=jdbc;this.escuelas=escuelas;}
+ public Optional<SolicitudConstancia.Politica> politica(UUID escuela){escuelas.asegurar(escuela);return jdbc.query("SELECT * FROM politica_presentacion WHERE escuela_id=?",(rs,n)->new SolicitudConstancia.Politica(escuela,rs.getString("version"),rs.getString("fuente"),rs.getBoolean("confirmado_institucionalmente"),Arrays.asList((String[])rs.getArray("tipos_requeridos").getArray())),escuela).stream().findFirst();}
  public void bloquearEnvio(UUID estudiante,UUID escuela,UUID clave){jdbc.query("SELECT pg_advisory_xact_lock(hashtextextended(?,0))",rs->{return null;},estudiante+":"+escuela+":"+clave);}
  public Optional<SolicitudConstancia> porClave(UUID estudiante,UUID escuela,UUID clave){return buscar("SELECT * FROM expediente WHERE estudiante_id=? AND escuela_id=? AND clave_envio=?",estudiante,escuela,clave);}
  public Optional<SolicitudConstancia> propia(UUID id,UUID estudiante,UUID escuela){return buscar("SELECT * FROM expediente WHERE id=? AND estudiante_id=? AND escuela_id=? AND clave_envio IS NOT NULL",id,estudiante,escuela);}

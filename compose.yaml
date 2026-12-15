@@ -83,6 +83,7 @@ services:
       DB_USER: expedientes_app
       DB_PASSWORD: ${EXPEDIENTES_DB_PASSWORD:?Configura EXPEDIENTES_DB_PASSWORD}
       EVALUACION_URL: http://evaluacion-service:8083
+      IDENTIDAD_URL: http://identidad-service:8081
       CATALOGO_DEMO_ENABLED: ${DEMO_ENABLED:-false}
       STORAGE_ROOT: /app/archivos
     volumes:

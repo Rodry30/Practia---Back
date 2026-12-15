@@ -1,0 +1,15 @@
+{
+  "verificaciones": [
+    "Cinco Escuelas iniciales disponibles en el registro público",
+    "Administrador crea y edita Escuelas con control de concurrencia",
+    "Registro público y alta de alumno por Administrador conservan Escuela y dominio; alumno no administra",
+    "Escuelas nuevas reciben catálogo independiente y política de cinco PDF sin la Guía",
+    "Reemplazo de Secretaría revoca sesión e inicio de sesión del responsable anterior",
+    "Una Secretaría y una Comisión habilitadas por Escuela; reemplazo de Comisión revoca la sesión anterior",
+    "Docentes solo de su Escuela; deshabilitados sin sesión ni elegibilidad, también por acceso directo",
+    "Secretaría recibe solo expedientes de su Escuela; acceso cruzado devuelve 404",
+    "Comisión consulta derivados de su Escuela y rechaza expedientes ajenos",
+    "Escuela deshabilitada fuera del registro; filtros reales por Escuela, rol y habilitación"
+  ],
+  "datosTemporalesEliminados": true
+}
