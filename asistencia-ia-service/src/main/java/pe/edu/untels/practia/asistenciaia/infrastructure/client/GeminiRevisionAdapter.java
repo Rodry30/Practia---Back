@@ -20,7 +20,7 @@ public class GeminiRevisionAdapter implements RevisionIaPort {
     private static final Set<String> CRITERIOS = Set.of("Estructura", "Claridad", "Coherencia", "Evidencia", "Referencias");
 
     public GeminiRevisionAdapter(@Value("${practia.ai.gemini.api-key:}") String key,
-            @Value("${practia.ai.gemini.model:gemini-3.8-flash}") String model,
+            @Value("${practia.ai.gemini.model:gemini-3.5-flash-lite}") String model,
             @Value("${practia.ai.gemini.base-url:https://generativelanguage.googleapis.com/v1beta}") String base) {
         this.key = key.trim();
         this.model = model.trim();

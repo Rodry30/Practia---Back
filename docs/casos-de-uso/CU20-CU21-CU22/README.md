@@ -6,8 +6,9 @@ BC05 Asistencia IA conserva el análisis y ejecuta el proveedor. TA_2 sin cambio
 
 ## Estado real y decisión de proveedor
 
-Gemini es el proveedor predeterminado, con modelo configurable gemini-3.8-flash.
-La clave GEMINI_API_KEY queda pendiente. OpenAI se conserva como alternativa explícita.
+Gemini es el proveedor predeterminado, con modelo configurable gemini-3.5-flash-lite.
+En instalaciones nuevas la clave GEMINI_API_KEY queda pendiente; en el entorno local
+ya está configurada y el análisis real con Flash-Lite se completó (ver FLASH-LITE.md). OpenAI se conserva como alternativa explícita.
 BC05 depende de RevisionIaPort; los adaptadores se seleccionan por AI_PROVIDER.
 No hay análisis simulado como respaldo automático cuando falta clave o falla la API.
 Ver [configuración Gemini](GEMINI.md) y sus pruebas esenciales.

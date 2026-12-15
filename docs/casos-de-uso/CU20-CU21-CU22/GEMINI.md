@@ -7,7 +7,7 @@ En Practia - Back/.env (no versionado):
 ```dotenv
 AI_PROVIDER=gemini
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-3.8-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 GEMINI_BASE_URL=https://generativelanguage.googleapis.com/v1beta
 ```
 
@@ -20,8 +20,8 @@ docker compose up -d --build asistencia-ia-service
 ```
 
 Gemini se selecciona aunque la clave esté vacía: la configuración devuelve
-disponible=false y permite continuar manualmente. No se ha validado una llamada
-real mientras la clave siga pendiente. La disponibilidad depende de modelo,
+disponible=false y permite continuar manualmente. Con la clave local configurada se verificó una llamada real y un análisis completo
+con Flash-Lite; ver FLASH-LITE.md. En instalaciones nuevas la clave queda pendiente. La disponibilidad depende de modelo,
 país, cuenta y cuotas de AI Studio; no se activa facturación automáticamente.
 El nivel gratuito puede usar contenido para mejorar productos: utilizar informes
 anonimizados en demostraciones y revisar las condiciones antes de enviar datos reales.
@@ -62,3 +62,8 @@ Compilación Angular para validar el aviso y consentimiento. Resultados en RESUL
 
 Fuentes: https://aistudio.google.com/docs/structured-output y
 https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta
+
+
+Actualización verificada: FLASH-LITE.md registra el análisis real completado y
+los cinco hallazgos visibles. Las pruebas de integración iniciales sin clave son
+evidencia histórica, no el estado actual del entorno local.
