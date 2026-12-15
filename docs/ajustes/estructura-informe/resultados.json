@@ -1,0 +1,10 @@
+{
+  "http": 200,
+  "word_editable": true,
+  "contenido_coincide": true,
+  "macro": false,
+  "paginas_revisadas": 6,
+  "compilacion_angular": "correcta",
+  "formato": "orientativo, no oficial",
+  "pruebas_backend": "no requeridas; sin cambios de backend"
+}
