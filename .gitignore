@@ -7,3 +7,4 @@
 .idea/
 .vscode/
 *.log
+infrastructure/postgres/seeds/*.local.json

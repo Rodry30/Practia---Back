@@ -339,3 +339,14 @@ Configuración: docs/casos-de-uso/CU20-CU21-CU22/GEMINI.md
 en .env del backend y recrear asistencia-ia-service. Sin resultados simulados como reales.
 Detalle, activación, límites, pruebas y diagramas: backend docs/casos-de-uso/CU20-CU21-CU22/.
 8 unitarias,16 HTTP y1 worker aislado; cero llamadas externas. TA_2 sin cambios.
+
+## Carga de las cuentas actuales
+
+El script de usuarios permite cargar los nueve perfiles actuales con DEMO_PASSWORD y cambio obligatorio al ingresar, sin incluir transacciones. El listado local de cuentas se copia por separado al instalar en otra máquina.
+
+```powershell
+.\scripts\cargar-usuarios.ps1 -Validar
+.\scripts\cargar-usuarios.ps1
+```
+
+La carga aplicada restablece la contraseña de las cuentas del listado que ya existan. Consulta [las instrucciones de carga](infrastructure/postgres/seeds/README.md).
