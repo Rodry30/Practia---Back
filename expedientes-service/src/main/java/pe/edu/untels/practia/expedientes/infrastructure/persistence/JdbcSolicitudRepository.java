@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import pe.edu.untels.practia.expedientes.domain.model.SolicitudConstancia;
 import pe.edu.untels.practia.expedientes.domain.repository.SolicitudRepository;
 @Repository public class JdbcSolicitudRepository implements SolicitudRepository {
- private final JdbcTemplate jdbc;private final CatalogoEscuelaProvisioner escuelas;public JdbcSolicitudRepository(JdbcTemplate jdbc,CatalogoEscuelaProvisioner escuelas){this.jdbc=jdbc;this.escuelas=escuelas;}
+ private final JdbcTemplate jdbc;private final CatalogoEscuelaProvisioner escuelas;private final NumeracionEscuela numeracion;public JdbcSolicitudRepository(JdbcTemplate jdbc,CatalogoEscuelaProvisioner escuelas,NumeracionEscuela numeracion){this.jdbc=jdbc;this.escuelas=escuelas;this.numeracion=numeracion;}
  public Optional<SolicitudConstancia.Politica> politica(UUID escuela){escuelas.asegurar(escuela);return jdbc.query("SELECT * FROM politica_presentacion WHERE escuela_id=?",(rs,n)->new SolicitudConstancia.Politica(escuela,rs.getString("version"),rs.getString("fuente"),rs.getBoolean("confirmado_institucionalmente"),Arrays.asList((String[])rs.getArray("tipos_requeridos").getArray())),escuela).stream().findFirst();}
  public void bloquearEnvio(UUID estudiante,UUID escuela,UUID clave){jdbc.query("SELECT pg_advisory_xact_lock(hashtextextended(?,0))",rs->{return null;},estudiante+":"+escuela+":"+clave);}
  public Optional<SolicitudConstancia> porClave(UUID estudiante,UUID escuela,UUID clave){return buscar("SELECT * FROM expediente WHERE estudiante_id=? AND escuela_id=? AND clave_envio=?",estudiante,escuela,clave);}
@@ -21,7 +21,8 @@ import pe.edu.untels.practia.expedientes.domain.repository.SolicitudRepository;
   var docs=jdbc.query("SELECT * FROM documento_expediente WHERE expediente_id=? ORDER BY tipo",(r,n)->new SolicitudConstancia.Documento(r.getObject("id",UUID.class),r.getString("tipo"),r.getString("nombre_original"),r.getLong("tamanio"),r.getString("sha256"),r.getString("ruta_archivo")),id);
   return new SolicitudConstancia(id,rs.getString("numero"),rs.getObject("estudiante_id",UUID.class),rs.getObject("escuela_id",UUID.class),rs.getString("estado"),rs.getTimestamp("creado_en").toInstant(),rs.getString("asunto"),rs.getString("politica_version"),rs.getObject("clave_envio",UUID.class),rs.getString("huella_envio"),docs);
  }
- public String siguienteNumero(){return "PRA-"+Year.now(ZoneOffset.UTC).getValue()+"-"+String.format("%06d",jdbc.queryForObject("SELECT nextval('numero_solicitud_seq')",Long.class));}
+ public String siguienteNumero(UUID escuela){return numeracion.siguiente(escuela);}
+
  public void guardar(SolicitudConstancia s){
   jdbc.update("INSERT INTO expediente(id,estudiante_id,escuela_id,estado,creado_en,numero,clave_envio,huella_envio,asunto,politica_version) VALUES(?,?,?,?,?,?,?,?,?,?)",s.id(),s.estudianteId(),s.escuelaId(),s.estado(),java.sql.Timestamp.from(s.presentadoEn()),s.numero(),s.claveEnvio(),s.huella(),s.asunto(),s.politicaVersion());
   for(var d:s.documentos())jdbc.update("INSERT INTO documento_expediente(id,expediente_id,tipo,ruta_archivo,nombre_original,tamanio,sha256) VALUES(?,?,?,?,?,?,?)",d.id(),s.id(),d.tipo(),d.archivoRef(),d.nombre(),d.tamanio(),d.sha256());

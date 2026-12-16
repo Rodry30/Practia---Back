@@ -34,7 +34,7 @@ import pe.edu.untels.practia.expedientes.domain.repository.SolicitudRepository;
    TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization(){@Override public void afterCompletion(int completion){if(completion==STATUS_ROLLED_BACK)archivos.eliminarEnvioRevertido(id);}});
    var docs=new ArrayList<SolicitudConstancia.Documento>();
    for(var a:c.adjuntos()) {UUID doc=UUID.randomUUID();String ref=archivos.guardar(id,doc,a.contenido());docs.add(new SolicitudConstancia.Documento(doc,a.tipo(),a.nombre(),a.contenido().length,a.sha256(),ref));}
-   var solicitud=new SolicitudConstancia(id,repo.siguienteNumero(),ctx.usuarioId(),ctx.escuelaId(),"PRESENTADO",Instant.now(),c.asunto().trim(),politica.version(),c.claveEnvio(),huella,docs);
+   var solicitud=new SolicitudConstancia(id,repo.siguienteNumero(ctx.escuelaId()),ctx.usuarioId(),ctx.escuelaId(),"PRESENTADO",Instant.now(),c.asunto().trim(),politica.version(),c.claveEnvio(),huella,docs);
    repo.guardar(solicitud);
    return new Resultado(SolicitudRecibidaDto.desde(solicitud),true);
   });

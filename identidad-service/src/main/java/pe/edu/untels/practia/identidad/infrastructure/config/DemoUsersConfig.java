@@ -15,7 +15,8 @@ public class DemoUsersConfig {
             jdbc.update("INSERT INTO escuela_acceso(id,nombre) VALUES(?,?) ON CONFLICT(id) DO NOTHING",escuela,"Escuela del prototipo");
             for (String rol : new String[]{"ESTUDIANTE","SECRETARIA","COMISION","DOCENTE","ADMINISTRADOR"}) {
                 String email=rol.toLowerCase(java.util.Locale.ROOT)+"@practia.local";
-                if (users.findByEmailIgnoreCase(email).isEmpty()) users.save(new UsuarioEntity(UUID.randomUUID(),email,encoder.encode(password),"Demo "+rol,rol,escuela));
+                boolean rolRegistrado=Boolean.TRUE.equals(jdbc.queryForObject("SELECT EXISTS(SELECT 1 FROM usuario WHERE rol=? AND (?='ADMINISTRADOR' OR escuela_id=?))",Boolean.class,rol,rol,escuela));
+                if (!rolRegistrado && users.findByEmailIgnoreCase(email).isEmpty()) users.save(new UsuarioEntity(UUID.randomUUID(),email,encoder.encode(password),"Demo "+rol,rol,escuela));
             }
         };
     }

@@ -7,6 +7,6 @@ public interface SolicitudRepository {
  Optional<SolicitudConstancia> porClave(UUID estudianteId,UUID escuelaId,UUID clave);
  Optional<SolicitudConstancia> propia(UUID id,UUID estudianteId,UUID escuelaId);
  Optional<SolicitudConstancia> porEscuela(UUID id,UUID escuelaId);
- String siguienteNumero();
+ String siguienteNumero(UUID escuelaId);
  void guardar(SolicitudConstancia solicitud);
 }

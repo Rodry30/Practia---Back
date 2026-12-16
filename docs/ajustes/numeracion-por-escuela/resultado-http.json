@@ -1,0 +1,12 @@
+{
+  "verificaciones": [
+    "Migración conserva todos los trámites, UUID y números anteriores; nuevos números únicos",
+    "Referencias de expedientes existentes contienen número interno y nombre del estudiante",
+    "Envíos simultáneos reciben correlativos distintos; otra Escuela inicia su propio 000001",
+    "Reintento idéntico devuelve el mismo trámite y no consume un nuevo número",
+    "Estudiante solo identifica sus trámites; docente sin asignación y Comisión sin derivación no reciben referencias",
+    "Docente asignado identifica su informe recibido con número y nombre",
+    "Administrador identifica trámites de ambas Escuelas con sus titulares correctos"
+  ],
+  "limpiezaCompletada": true
+}
