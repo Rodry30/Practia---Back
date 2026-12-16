@@ -340,13 +340,14 @@ en .env del backend y recrear asistencia-ia-service. Sin resultados simulados co
 Detalle, activación, límites, pruebas y diagramas: backend docs/casos-de-uso/CU20-CU21-CU22/.
 8 unitarias,16 HTTP y1 worker aislado; cero llamadas externas. TA_2 sin cambios.
 
-## Carga de las cuentas actuales
+## Carga automática de las cuentas iniciales
 
-El script de usuarios permite cargar los nueve perfiles actuales con DEMO_PASSWORD y cambio obligatorio al ingresar, sin incluir transacciones. El listado local de cuentas se copia por separado al instalar en otra máquina.
+Docker Compose habilita la carga automática del listado local de nueve cuentas durante el primer inicio de Identidad. Usa DEMO_PASSWORD y exige cambiarla al ingresar. Una marca persistente en inicializacion_usuarios evita repetir la carga y conserva las contraseñas, habilitación y cambios posteriores.
 
 ```powershell
-.\scripts\cargar-usuarios.ps1 -Validar
-.\scripts\cargar-usuarios.ps1
+docker compose up -d --build
 ```
 
-La carga aplicada restablece la contraseña de las cuentas del listado que ya existan. Consulta [las instrucciones de carga](infrastructure/postgres/seeds/README.md).
+En otra máquina, copia también infrastructure/postgres/seeds/usuarios-actuales.local.json antes del primer arranque. INITIAL_USERS_ENABLED=false permite desactivar esta modalidad. Detalle y diagramas pendientes: [carga automática de usuarios](docs/ajustes/carga-usuarios-automatica/README.md).
+
+El script manual de restablecimiento sigue disponible por separado; no se ejecuta en cada arranque. Consulta [sus instrucciones](infrastructure/postgres/seeds/README.md).

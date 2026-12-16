@@ -61,6 +61,8 @@ services:
       JWT_KEY_DIRECTORY: /app/keys
       JWT_TOKEN_MINUTES: ${JWT_TOKEN_MINUTES:-30}
       DEMO_ENABLED: ${DEMO_ENABLED:-false}
+      INITIAL_USERS_ENABLED: ${INITIAL_USERS_ENABLED:-true}
+      INITIAL_USERS_FILE: /app/seed/usuarios-actuales.local.json
       DEMO_PASSWORD: ${DEMO_PASSWORD:-}
       ADMIN_BOOTSTRAP_ENABLED: ${ADMIN_BOOTSTRAP_ENABLED:-false}
       ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-}
@@ -68,6 +70,7 @@ services:
       ADMIN_BOOTSTRAP_ESCUELA_ID: ${ADMIN_BOOTSTRAP_ESCUELA_ID:-00000000-0000-0000-0000-000000000001}
     volumes:
       - identity_keys:/app/keys
+      - ./infrastructure/postgres/seeds:/app/seed:ro
     depends_on:
       postgres:
         condition: service_healthy

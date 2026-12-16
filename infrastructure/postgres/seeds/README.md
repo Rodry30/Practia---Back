@@ -1,5 +1,11 @@
 # Carga inicial de los usuarios actuales
 
+## Carga automática de una sola ejecución
+
+Con Docker Compose, la carga automática está habilitada por defecto y se ejecuta al iniciar Identidad. Procesa este listado una vez y confirma la marca usuarios-actuales-v1 en la base de datos. Los siguientes arranques conservan cuentas y contraseñas; no necesitan ejecutar el script manual. El JSON local debe copiarse antes de la primera puesta en marcha en otra máquina. Consulta el [detalle de la carga automática](../../../docs/ajustes/carga-usuarios-automatica/README.md).
+
+## Herramienta manual de carga y restablecimiento
+
 El listado local `infrastructure/postgres/seeds/usuarios-actuales.local.json` contiene los nueve perfiles existentes al preparar esta carga: UUID, correo, nombre, rol, Escuela y habilitación. No contiene contraseñas, hashes, versiones de sesión ni transacciones. Los perfiles pertenecen a dos de las cinco Escuelas iniciales.
 
 La contraseña inicial de todas las cuentas será la configurada en `DEMO_PASSWORD` de `.env` o del entorno. El SQL genera un hash BCrypt con sal diferente por cuenta y marca `cambiar_password=true`. Las cuentas deshabilitadas siguen deshabilitadas; deberán habilitarse para ingresar. Se conservan los correos del listado: la contraseña predeterminada no sustituye el nombre de usuario.

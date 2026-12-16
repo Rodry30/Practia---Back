@@ -1,0 +1,9 @@
+{
+  "verificaciones": [
+    "Primer arranque: nueve perfiles cargados, contraseña inicial con sal individual y cambio obligatorio; una marca confirmada",
+    "Segundo arranque: conserva contraseña, nombre, habilitación y eliminación de cuenta; no agrega usuarios demo ni administrador",
+    "La marca permite reiniciar aunque el listado ya no esté disponible o cambie la contraseña predeterminada",
+    "Las nueve cuentas de la base real permanecen intactas"
+  ],
+  "limpiezaCompletada": true
+}
